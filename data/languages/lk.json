@@ -1,0 +1,18 @@
+{
+  "id": "lk",
+  "name": "Sinhala (phonetic)",
+  "nameSr": "sinhala",
+  "form": "ansi",
+  "source": "xkeyboard-config: lk",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": ["`", "~"], "Digit1": ["1", "!"], "Digit2": ["2", "@"], "Digit3": ["3", "#"], "Digit4": ["4", "$"], "Digit5": ["5", "%"], "Digit6": ["6", "^"],
+    "Digit7": ["7", "&"], "Digit8": ["8", "*"], "Digit9": ["9", "("], "Digit0": ["0", ")"], "Minus": ["-", "_"], "Equal": ["=", "+"], "KeyQ": ["ඍ", "ඎ"],
+    "KeyW": ["ඇ", "ඈ"], "KeyE": ["එ", "ඒ"], "KeyR": ["ර", "◌්"], "KeyT": ["ත", "ථ"], "KeyY": ["ය", "◌්"], "KeyU": ["උ", "ඌ"], "KeyI": ["ඉ", "ඊ"],
+    "KeyO": ["ඔ", "ඕ"], "KeyP": ["ප", "ඵ"], "BracketLeft": ["[", "{"], "BracketRight": ["]", "}"], "KeyA": ["අ", "ආ"], "KeyS": ["ස", "ශ"], "KeyD": ["ද", "ධ"],
+    "KeyF": "ෆ", "KeyG": ["ග", "ඝ"], "KeyH": ["හ", "ඃ"], "KeyJ": ["ජ", "ඣ"], "KeyK": ["ක", "ඛ"], "KeyL": ["ල", "ළ"], "Semicolon": [";", ":"],
+    "Quote": ["'", "\""], "KeyZ": ["ඤ", "ඥ"], "KeyX": ["ඳ", "ඬ"], "KeyC": ["ච", "ඡ"], "KeyV": "ව", "KeyB": ["බ", "භ"], "KeyN": ["න", "ණ"],
+    "KeyM": ["ම", "ඹ"], "Comma": [",", "<"], "Period": [".", ">"], "Slash": ["/", "?"], "Backslash": ["\\", "|"]
+  }
+}

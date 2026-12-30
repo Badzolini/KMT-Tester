@@ -1,0 +1,14 @@
+{
+  "id": "system76",
+  "brand": "System76",
+  "series": {
+    "System76": [
+      {"years": "", "keyboard": "system76-15in-102", "pad": "none", "status": "source", "models": ["Adder WS (addw1)", "Adder WS (addw2)", "Adder WS (addw3)", "Bonobo WS (bonw14)", "Bonobo WS (bonw15)", "Darter Pro (darp5)", "Darter Pro (darp6)", "Darter Pro (darp7)", "Darter Pro (darp8)", "Gazelle (gaze15)", "Gazelle (gaze16-3050)", "Gazelle (gaze16-3060-b)", "Gazelle (gaze16-3060)", "Gazelle (gaze17-3050)", "Gazelle (gaze17-3060-b)", "Gazelle (gaze18)", "Gazelle (gaze20)", "Oryx Pro (oryp10)", "Oryx Pro (oryp5)", "Oryx Pro (oryp6)", "Oryx Pro (oryp7)", "Oryx Pro (oryp8)", "Oryx Pro (oryp9)", "Serval WS (serw13)"]},
+      {"years": "", "keyboard": "system76-18h9lha04", "pad": "none", "status": "source", "models": ["Adder WS (addw4)", "Oryx Pro (oryp11)", "Oryx Pro (oryp12)"]},
+      {"years": "", "keyboard": "system76-14in-83", "pad": "none", "status": "source", "models": ["Darter Pro (darp10-b)", "Darter Pro (darp11-b)", "Galago Pro (galp5)", "Galago Pro (galp6)", "Galago Pro (galp7)", "Lemur Pro (lemp10)", "Lemur Pro (lemp11)", "Lemur Pro (lemp12)", "Lemur Pro (lemp13-b)", "Lemur Pro (lemp9)"]},
+      {"years": "", "keyboard": "system76-18h9lha05", "pad": "none", "status": "source", "models": ["Darter Pro (darp10)", "Darter Pro (darp11)", "Darter Pro (darp9)"]},
+      {"years": "", "keyboard": "system76-14in-86", "pad": "none", "status": "source", "models": ["Galago Pro (galp3-c)", "Galago Pro (galp4)"]},
+      {"years": "", "keyboard": "system76-14in-81", "pad": "none", "status": "source", "models": ["Lemur Pro (lemp13)"]}
+    ]
+  }
+}

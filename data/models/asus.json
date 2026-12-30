@@ -1,0 +1,48 @@
+{
+  "id": "asus",
+  "brand": "ASUS",
+  "series": {
+    "TUF Gaming": [
+      {"years": "", "keyboard": "asus-fa506i", "pad": "none", "status": "source", "models": ["FA506I", "FA506N", "FA506Q"]},
+      {"years": "", "keyboard": "asus-fa507", "pad": "none", "status": "source", "models": ["FA507", "FA607NUG", "FA617NS", "FA617NT", "FA617XS", "FA617XT", "FA707NU", "FA707XI"]},
+      {"years": "", "keyboard": "asus-fa608", "pad": "none", "status": "source", "models": ["FA608PM", "FA608UH", "FA608WI", "FA608WV"]},
+      {"years": "", "keyboard": "asus-fa506i", "pad": "none", "status": "source", "models": ["FX506", "FX507VV", "FX507Z", "FX516P", "FX517Z", "FX607J", "FX607V", "FX608JH", "FX608JM", "FX608JP", "FX617X"]},
+      {"years": "", "keyboard": "asus-fa507", "pad": "none", "status": "source", "models": ["FX507VU"]},
+      {"years": "", "keyboard": "asus-fx505d", "pad": "none", "status": "source", "models": ["FX505", "FX705D", "FX706H"]}
+    ],
+    "ROG Strix": [
+      {"years": "", "keyboard": "asus-g512", "pad": "none", "status": "source", "models": ["G512L"]},
+      {"years": "", "keyboard": "asus-g513i", "pad": "none", "status": "source", "models": ["G513I", "G513Q", "G513RC"]},
+      {"years": "", "keyboard": "asus-g513i-rgb", "pad": "none", "status": "source", "models": ["G513QR", "G513R", "G513RW"]},
+      {"years": "", "keyboard": "asus-g533q-rgb", "pad": "none", "status": "source", "models": ["G533Q", "G533QS", "G533Z"]},
+      {"years": "", "keyboard": "asus-gx502", "pad": "none", "status": "source", "models": ["G531G", "G531GW", "G532"]},
+      {"years": "", "keyboard": "asus-g513i-rgb", "pad": "none", "status": "source", "models": ["G614JIR"]},
+      {"years": "", "keyboard": "asus-g614pr-rgb", "pad": "none", "status": "source", "models": ["G614PR"]},
+      {"years": "", "keyboard": "asus-g634j-rgb", "pad": "none", "status": "source", "models": ["G614FM", "G614FP", "G614FR", "G614J", "G614JI", "G614JJ", "G614JU", "G614JZ", "G614PH", "G614PM", "G614PP", "G614PW", "G615JHR", "G615JM", "G615JPR", "G615LM", "G615LP", "G615LR", "G615LW", "G634J"]},
+      {"years": "", "keyboard": "asus-g635l-rgb", "pad": "none", "status": "source", "models": ["G635L"]},
+      {"years": "", "keyboard": "asus-g513i-rgb", "pad": "none", "status": "source", "models": ["G733C", "G733QS", "G733Z"]},
+      {"years": "", "keyboard": "asus-g533q", "pad": "none", "status": "source", "models": ["G731", "G731G", "G731GV", "G731GW"]},
+      {"years": "", "keyboard": "asus-g733pz-rgb", "pad": "none", "status": "source", "models": ["G713PI", "G733P"]},
+      {"years": "", "keyboard": "asus-ga401q", "pad": "none", "status": "source", "models": ["G712LV", "G712LW", "G713P", "G713RM", "G713RW"]},
+      {"years": "", "keyboard": "asus-gl503", "pad": "none", "status": "source", "models": ["G712LI", "G712LU"]},
+      {"years": "", "keyboard": "asus-gx502", "pad": "none", "status": "source", "models": ["G713IC", "G713QC", "G713QE", "G713QM", "G713QR", "G713RC", "G713RS", "G733Q"]},
+      {"years": "", "keyboard": "asus-g634j-rgb", "pad": "none", "status": "source", "models": ["G814FP"]},
+      {"years": "", "keyboard": "asus-g814ji-rgb", "pad": "none", "status": "source", "models": ["G814J", "G814PP", "G815L", "G834J", "G835L"]}
+    ],
+    "ROG Zephyrus": [
+      {"years": "", "keyboard": "asus-ga401q", "pad": "none", "status": "source", "models": ["GA401I", "GA401Q", "GA402N", "GA402NU-0002", "GA402R", "GA402X", "GA402XV-NC012", "GA403U", "GA403UM", "GA403UV", "GA403WM", "GA403WR", "GA403WW", "GA503Q", "GA503QE", "GA503R", "GA605W"]},
+      {"years": "", "keyboard": "asus-fa507", "pad": "none", "status": "source", "models": ["GM501G"]},
+      {"years": "", "keyboard": "asus-ga401q", "pad": "none", "status": "source", "models": ["GU603H", "GU603V", "GU603Z", "GU604V", "GU605C", "GU605M", "GU606"]},
+      {"years": "", "keyboard": "asus-gx502", "pad": "none", "status": "source", "models": ["GU502GU", "GU502GV", "GU502L"]},
+      {"years": "", "keyboard": "asus-gx502", "pad": "none", "status": "source", "models": ["GX502"]}
+    ],
+    "ROG (GL)": [
+      {"years": "", "keyboard": "asus-g512", "pad": "none", "status": "source", "models": ["GL531"]},
+      {"years": "", "keyboard": "asus-g533q", "pad": "none", "status": "source", "models": ["GL553V"]},
+      {"years": "", "keyboard": "asus-gl503", "pad": "none", "status": "source", "models": ["GL503", "GL503V", "GL504G", "GL703G", "GL704GM"]}
+    ],
+    "ROG Flow": [
+      {"years": "", "keyboard": "asus-ga401q", "pad": "none", "status": "source", "models": ["GV601R", "GV601V", "GV604V"]}
+    ]
+  }
+}

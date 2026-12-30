@@ -1,0 +1,18 @@
+{
+  "id": "my",
+  "name": "Malay (Jawi, Arabic Keyboard)",
+  "nameSr": "malajski (džavi)",
+  "form": "ansi",
+  "source": "xkeyboard-config: my",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Digit1": ["١", "!"], "Digit2": ["٢", "@"], "Digit3": ["٣", "#"], "Digit4": ["٤", "$"], "Digit5": ["٥", "٪"], "Digit6": ["٦", "^"], "Digit7": ["٧", "&"],
+    "Digit8": ["٨", "*"], "Digit9": ["٩", ")"], "Digit0": ["٠", "("], "Minus": ["-", "_"], "Equal": ["=", "+"], "KeyQ": ["ض", "چ"], "KeyW": ["ص", "ڠ"],
+    "KeyE": ["ث", "ڬ"], "KeyR": ["ق", "ـ"], "KeyT": ["ف", "ﻹ"], "KeyY": ["غ", "إ"], "KeyU": ["ع", "`"], "KeyI": ["ه", "÷"], "KeyO": ["خ", "×"],
+    "KeyP": ["ک", "؛"], "BracketLeft": ["ج", "<"], "BracketRight": ["د", ">"], "KeyA": ["ش", "ۏ"], "KeyS": ["س", "ڨ"], "KeyD": ["ي", "]"], "KeyF": ["ب", "["],
+    "KeyG": ["ل", "ﻷ"], "KeyH": ["ا", "أ"], "KeyJ": ["ت", "ـ"], "KeyK": ["ن", "،"], "KeyL": ["م", "/"], "Semicolon": ["ک", ":"], "Quote": ["ط", "\""],
+    "KeyZ": ["ئ", "~"], "KeyX": ["ء", "ڽ"], "KeyC": ["ؤ", "}"], "KeyV": ["ر", "{"], "KeyB": ["ﻻ", "ﻵ"], "KeyN": ["ى", "آ"], "KeyM": ["ة", "'"],
+    "Comma": ["و", "‌"], "Period": ["ز", "."], "Slash": ["ظ", "؟"], "Backslash": ["\\", "|"]
+  }
+}

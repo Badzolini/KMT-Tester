@@ -1,0 +1,18 @@
+{
+  "id": "mn",
+  "name": "Mongolian",
+  "nameSr": "mongolski",
+  "form": "ansi",
+  "source": "xkeyboard-config: mn",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": ["=", "+"], "Digit1": ["1", "№"], "Digit2": ["2", "-"], "Digit3": ["3", "\""], "Digit4": ["4", "₮"], "Digit5": ["5", ":"], "Digit6": ["6", "."],
+    "Digit7": ["7", "_"], "Digit8": ["8", ","], "Digit9": ["9", "%"], "Digit0": ["0", "?"], "Minus": "Е", "Equal": "Щ", "KeyQ": "Ф",
+    "KeyW": "Ц", "KeyE": "У", "KeyR": "Ж", "KeyT": "Э", "KeyY": "Н", "KeyU": "Г", "KeyI": "Ш",
+    "KeyO": "Ү", "KeyP": "З", "BracketLeft": "К", "BracketRight": "Ъ", "KeyA": "Й", "KeyS": "Ы", "KeyD": "Б",
+    "KeyF": "Ө", "KeyG": "А", "KeyH": "Х", "KeyJ": "Р", "KeyK": "О", "KeyL": "Л", "Semicolon": "Д",
+    "Quote": "П", "KeyZ": "Я", "KeyX": "Ч", "KeyC": "Ё", "KeyV": "С", "KeyB": "М", "KeyN": "И",
+    "KeyM": "Т", "Comma": "Ь", "Period": "В", "Slash": "Ю", "Backslash": ["!", "|"]
+  }
+}

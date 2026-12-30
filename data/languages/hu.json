@@ -1,0 +1,18 @@
+{
+  "id": "hu",
+  "name": "Hungarian",
+  "nameSr": "mađarski",
+  "form": "iso",
+  "source": "xkeyboard-config: hu",
+  "license": "MIT",
+  "glyphs": true,
+  "letters": {
+    "Backquote": ["0", "§"], "Digit1": ["1", "'"], "Digit2": ["2", "\""], "Digit3": ["3", "+"], "Digit4": ["4", "!"], "Digit5": ["5", "%"], "Digit6": ["6", "/"],
+    "Digit7": ["7", "="], "Digit8": ["8", "("], "Digit9": ["9", ")"], "Digit0": "Ö", "Minus": "Ü", "Equal": "Ó", "KeyQ": "Q",
+    "KeyW": "W", "KeyE": "E", "KeyR": "R", "KeyT": "T", "KeyY": "Z", "KeyU": "U", "KeyI": "I",
+    "KeyO": "O", "KeyP": "P", "BracketLeft": "Ő", "BracketRight": "Ú", "KeyA": "A", "KeyS": "S", "KeyD": "D",
+    "KeyF": "F", "KeyG": "G", "KeyH": "H", "KeyJ": "J", "KeyK": "K", "KeyL": "L", "Semicolon": "É",
+    "Quote": "Á", "KeyZ": "Y", "KeyX": "X", "KeyC": "C", "KeyV": "V", "KeyB": "B", "KeyN": "N",
+    "KeyM": "M", "Comma": [",", "?"], "Period": [".", ":"], "Slash": ["-", "_"], "Backslash": "Ű", "IntlBackslash": "Í"
+  }
+}

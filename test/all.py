@@ -1,0 +1,75 @@
+"""Every model in every shape, every language, and the main flows. Needs: pip install playwright, and Chrome."""
+import json,sys,os,shutil
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+F=(Path(__file__).resolve().parent.parent/'dist/keyboard-tester.html').as_uri(); CH=os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium')
+bad=[]; 
+def ok(n,v,info=''):
+    print(('ok   ' if v else 'FAIL ')+n,info if not v else ''); 
+    if not v: bad.append(n)
+SCAN='''()=>{ const k=[...document.querySelectorAll('#kb .k')].map(b=>({c:b.dataset.c||b.dataset.code||b.className,r:b.getBoundingClientRect(),iso:b.classList.contains('iso')})), o=[];
+ const z=document.getElementById('kb').getBoundingClientRect();
+ for(let i=0;i<k.length;i++){ const a=k[i].r; if(a.left<z.left-2||a.right>z.right+2||a.top<z.top-2||a.bottom>z.bottom+2) o.push('outside '+k[i].c); if(a.width<8||a.height<8) o.push('tiny '+k[i].c);
+  for(let j=i+1;j<k.length;j++){ if(k[i].iso||k[j].iso) continue; const b=k[j].r, x=Math.min(a.right,b.right)-Math.max(a.left,b.left), y=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top); if(x>5&&y>5) o.push(k[i].c+'/'+k[j].c); } }
+ if(document.documentElement.scrollWidth>innerWidth+1) o.push('horizontal scroll'); return o; }'''
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=CH,args=['--no-sandbox']); c=b.new_context(viewport={'width':1600,'height':900},accept_downloads=True); g=c.new_page(); er=[]; net=[]
+    g.on('pageerror',lambda e:er.append(e.stack[:300])); g.on('request',lambda r:net.append(r.url) if not r.url.startswith(('file:','blob:','data:')) else 0)
+    g.goto(F); st=lambda **k:(g.evaluate("k=>localStorage.setItem('kbtest',JSON.stringify(k))",k),g.reload())
+    MO=json.loads(g.evaluate("()=>JSON.stringify(DATA.models)")); LA=g.evaluate("()=>Object.keys(DATA.languages)"); seen={}
+    for m in MO:
+        for s in m['series'].values():
+            for q in s: seen.setdefault((q['keyboard'],q['pad']),m['id']+'/'+q['models'][0])
+    n=0; fails=[]
+    for (k,pad),m in seen.items():
+        for f in ('ansi','iso','jis','abnt2'):
+            st(ui='sr',lap=m,lform=f); n+=1; r=g.evaluate(SCAN)
+            if r: fails.append((k,f,r[:4]))
+    ok(f'{n} keyboard and shape combinations draw cleanly',not fails,json.dumps(fails[:25]))
+    fails=[]
+    for d in ('100','1800','96','80','75e','75c','65e','65c','60','50','40'):
+        for f in ('ansi','iso','jis','abnt2'):
+            st(ui='en',size=d,dform=f); r=g.evaluate(SCAN)
+            if r: fails.append((d,f,r[:4]))
+    ok('desktop sizes in every shape',not fails,json.dumps(fails[:20]))
+    fails=[]; st(ui='sr',lap='lenovo-thinkpad/T14 Gen 5')
+    for l in LA:
+        g.select_option('#lang',l); r=g.evaluate(SCAN); t=g.evaluate("()=>[...document.querySelectorAll('#kb .k')].filter(b=>b.scrollWidth>b.clientWidth+3).length")
+        if r or t>2: fails.append((l,r[:3],t))
+    ok(f'{len(LA)} languages',not fails,json.dumps(fails[:20]))
+    fails=[]
+    for w,h in ((1366,768),(1920,1080),(1024,700),(700,900),(390,800)):
+        g.set_viewport_size({'width':w,'height':h})
+        for m in ('hp/ProBook 450 G5','asus/G533Q','lenovo-thinkpad/W701'):
+            if not g.evaluate("m=>1",m): continue
+            st(ui='sr',lap=m); r=g.evaluate(SCAN)
+            if r: fails.append((w,m,r[:3]))
+    ok('screen sizes',not fails,json.dumps(fails)); g.set_viewport_size({'width':1600,'height':900})
+    # pretraga i izbor
+    st(ui='sr'); g.fill('#find','probook 6460'); ok('search finds one model',g.locator('#menu .chip').count()==1); g.keyboard.press('Enter'); ok('Enter picks it','6460b' in g.inner_text('#lapoff')); ok('photo badge','fotografiji' in g.inner_text('#status'))
+    ok('typing in search is not counted',g.evaluate("()=>document.querySelectorAll('#kb .k.ok').length")==0)
+    g.fill('#find','zzz'); ok('no match text','Nema' in g.inner_text('#menu')); g.keyboard.press('Escape')
+    g.select_option('#brand','dell'); ok('brand opens its models','Latitude E6430' in g.inner_text('#menu')); g.click('#menu .chip:has-text("Latitude E6430") >> nth=0'); ok('mouse picks a Dell','E6430' in g.inner_text('#lapoff'))
+    g.select_option('#lang','de'); ok('German switches to ISO',g.input_value('#form')=='iso'); g.select_option('#lang','us'); ok('English switches to ANSI',g.input_value('#form')=='ansi'); g.select_option('#lang','rs'); ok('Serbian letters',any(x in g.inner_text('#kb') for x in 'ЉЊШ'))
+    # kucanje i izvestaj
+    for k in ('q','w','e'): g.keyboard.press(k)
+    ok('typing lights keys',g.evaluate("()=>document.querySelectorAll('#kb .k.ok').length")==3)
+    with g.expect_download() as d: g.click('#report')
+    t=Path(d.value.path()).read_text(encoding='utf8'); ok('report',d.value.suggested_filename.startswith('Dell-Latitude-E6430') and '3 / ' in t,t); print(t)
+    # editor
+    st(ui='sr',lap='dell/Latitude 5400'); N=g.locator('#kb .k').count(); g.click('#edit'); bx=lambda i:g.locator('#kb .k').nth(i).bounding_box(); q=bx(30); g.mouse.click(q['x']+20,q['y']+20); was=g.input_value('#edCode')
+    g.keyboard.press('F9'); ok('real key assigns its code',g.input_value('#edCode')=='F9',g.input_value('#edCode')); g.click('#edSave'); ok('duplicate code is refused','Isti kod' in g.inner_text('#hint'),g.inner_text('#hint')); g.click('#edUndo'); 
+    g.click('#edAdd'); ok('key added',g.locator('#kb .k').count()==N+1); g.click('#edExport'); ok('key without a code is refused','nema kod' in g.inner_text('#hint')); g.click('#edDel'); ok('key deleted',g.locator('#kb .k').count()==N)
+    q=bx(0); g.mouse.move(q['x']+15,q['y']+15); g.mouse.down(); g.mouse.move(q['x']+15,q['y']+400,steps=6); g.mouse.up(); ok('drag moves a key',float(g.input_value('#edY'))>3,g.input_value('#edY')); g.click('#edUndo')
+    g.fill('#edName','Dell Latitude 5420 test'); g.locator('#edName').blur()
+    with g.expect_download() as d: g.click('#edExport')
+    P=d.value.path(); j=json.loads(Path(P).read_text(encoding='utf8')); ok('JSON export',j['id']=='dell-latitude-5420-test' and len(j['keys'])==N,str(j)[:300])
+    g.set_input_files('#edFileIn',{'name':'x.json','mimeType':'application/json','buffer':b'{"keys":[["<img src=x>",0,0,1,1]]}'}); g.wait_for_timeout(100); ok('bad file refused','nije raspored' in g.inner_text('#hint'))
+    g.set_input_files('#edFileIn',{'name':'x.json','mimeType':'application/json','buffer':Path(P).read_bytes()}); g.wait_for_timeout(100); ok('JSON import',g.locator('#kb .k').count()==N and g.input_value('#edName')=='Dell Latitude 5420 test')
+    g.click('#edSave'); g.wait_for_timeout(100); ok('layout saved','5420 test' in g.inner_text('#lapoff')); g.reload(); ok('still there after reload','5420 test' in g.inner_text('#lapoff')); g.keyboard.press('a'); ok('saved layout can be tested',g.locator('#kb .k.ok').count()==1)
+    g.click('#edit'); g.click('#edRemove'); g.wait_for_timeout(100); ok('layout deleted',g.evaluate("()=>localStorage.getItem('kbtest-mine')")=='{}' and g.locator('#lapoff').is_hidden())
+    # stare postavke iz prve verzije
+    st(ui='sr',lap='T480',llang='de',lang='cy',size='80'); ok('old saved settings still open','T480' in g.inner_text('#lapoff')); g.click('#lapoff'); ok('old Cyrillic setting',g.input_value('#lang')=='rs')
+    ok('no page errors',not er,str(er[:3])); ok('no network requests',not net,str(net[:3]))
+    b.close()
+print('FAILED:' if bad else 'ALL OK',bad or ''); sys.exit(bool(bad))

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+Keyboard tester for technicians. GPL-3.0-or-later, no warranty.
+Data includes work from: pop-os/keyboard-configurator (GPL-3.0-or-later), tuxedocomputers/keyboard-layouts (CC-BY-4.0, converted),
+asusctl (MPL-2.0, converted), QMK and Framework firmware (GPL-2.0-or-later), xkeyboard-config (MIT and similar),
+SzaZo-Halycomp/keyboard_tester (MIT, Copyright (c) 2026 SzaZo-Halycomp). Full texts are in LICENSES/ of the project.
+-->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tester tastature i miša</title>
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<main id="page">
+  <div class="top">
+    <label><span data-t="layout"></span><select id="size"></select></label>
+    <label><span data-t="letters"></span><select id="lang"></select></label>
+    <label><span data-t="form"></span><select id="form"><option value="ansi">ANSI</option><option value="iso">ISO</option><option value="jis">JIS</option><option value="abnt2">ABNT2</option></select></label>
+    <label><span data-t="uiLang"></span><select id="ui"><option value="sr">Srpski</option><option value="en">English</option></select></label>
+    <button class="btn" id="media" type="button" data-t="media"></button>
+    <button class="btn" id="edit" type="button" data-t="edit"></button>
+    <button class="btn" id="report" type="button" data-t="report"></button>
+    <button class="btn" id="full" type="button"></button>
+  </div>
+
+  <div class="lapbar" id="lapbar">
+    <span data-t="laptop"></span><select id="brand" aria-label="Brand"></select><div id="series"></div><input type="search" id="find" autocomplete="off" spellcheck="false">
+    <span class="mark" id="status" hidden></span>
+    <button class="btn" id="lapoff" type="button" hidden><span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+    <div class="menu" id="menu" hidden></div>
+  </div>
+
+  <section class="shell" aria-labelledby="shT">
+    <h2 id="shT">Shell</h2>
+    <div class="log" id="log"></div>
+  </section>
+
+  <div class="desk" id="case">
+    <div class="scroll"><div class="case"><div class="kb"><div class="in" id="kb"></div></div></div></div>
+    <div class="mouse" id="mouse" role="img">
+      <svg viewBox="0 0 140 216">
+        <path class="body" d="M9 104V152A61 61 0 0 0 131 152V104Z"/>
+        <path class="m" data-m="MouseLeft" d="M8 98V56A48 48 0 0 1 56 8V98Z"/>
+        <path class="m" data-m="MouseRight" d="M84 8A48 48 0 0 1 132 56V98H84Z"/>
+        <path class="m" data-m="WheelUp" d="M60 34V13a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v21Z"/><path class="wh" d="M65 24l5-5 5 5"/>
+        <path class="m" data-m="MouseMiddle" d="M60 38H80V68H60Z"/>
+        <path class="m" data-m="WheelDown" d="M60 72H80V93a5 5 0 0 1-5 5H65a5 5 0 0 1-5-5Z"/><path class="wh" d="M65 82l5 5 5-5"/>
+        <rect class="m" data-m="MouseForward" x="16" y="111" width="14" height="28" rx="3"/>
+        <rect class="m" data-m="MouseBack" x="16" y="143" width="14" height="28" rx="3"/>
+      </svg>
+      <p id="rate"></p>
+      <p id="lock"></p>
+      <i class="dot" id="dot"></i>
+    </div>
+    <form class="ed" id="ed" hidden onsubmit="return false">
+      <h2><span data-t="edTitle" style="font:inherit;color:inherit"></span><span id="edN"></span></h2>
+      <input type="text" id="edName" maxlength="80" data-ph="edName">
+      <label><span data-t="edCodeL"></span><select id="edCode"></select></label>
+      <div class="g4"><label><span data-t="edW"></span><input type="text" id="edW" inputmode="decimal"></label><label><span data-t="edH"></span><input type="text" id="edH" inputmode="decimal"></label><label><span data-t="edX"></span><input type="text" id="edX" inputmode="decimal"></label><label><span data-t="edY"></span><input type="text" id="edY" inputmode="decimal"></label></div>
+      <label><input type="checkbox" id="edSoft"><span data-t="edSoftL"></span></label>
+      <div class="row"><button class="btn" id="edAdd" type="button" data-t="edAdd"></button><button class="btn" id="edDel" type="button" data-t="edDel"></button><button class="btn" id="edUndo" type="button" data-t="edUndo"></button></div>
+      <div class="row"><button class="btn main" id="edSave" type="button" data-t="edSave"></button><button class="btn" id="edExport" type="button" data-t="edExport"></button><button class="btn" id="edImport" type="button" data-t="edImport"></button><button class="btn" id="edRemove" type="button" data-t="edRemove" hidden></button><button class="btn" id="edCancel" type="button" data-t="edCancel"></button></div>
+      <input type="file" id="edFileIn" accept=".json,application/json" hidden>
+    </form>
+  </div>
+  <p class="hint" id="hint"></p>
+
+  <div class="bench">
+    <section>
+      <div class="last" id="last"></div>
+      <dl>
+        <dt data-t="code"></dt><dd id="code"></dd>
+        <dt data-t="held"></dt><dd id="hold"></dd>
+        <dt data-t="times"></dt><dd id="cnt"></dd>
+        <dt data-t="nowL"></dt><dd><span id="now">0</span>, <span data-t="maxL"></span> <span id="max">0</span></dd>
+        <dt data-t="doneL"></dt><dd id="done"></dd>
+      </dl>
+    </section>
+    <section>
+      <h2 data-t="issues"></h2>
+      <ul id="issues"></ul>
+      <p class="sens" data-t="sens"></p>
+    </section>
+    <section class="extra" id="extra" hidden><h2 data-t="extra"></h2><div></div></section>
+  </div>
+</main>
+<script>
+const DATA=/*DATA*/;
+/*JS*/
+</script>
+</body>
+</html>

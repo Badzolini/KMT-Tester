@@ -1,0 +1,18 @@
+{
+  "id": "af",
+  "name": "Dari",
+  "nameSr": "dari",
+  "form": "ansi",
+  "source": "xkeyboard-config: af",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": ["‍", "÷"], "Digit1": ["۱", "!"], "Digit2": ["۲", "٬"], "Digit3": ["۳", "٫"], "Digit4": ["۴", ""], "Digit5": ["۵", "٪"], "Digit6": ["۶", "×"],
+    "Digit7": ["۷", "،"], "Digit8": ["۸", "*"], "Digit9": ["۹", ")"], "Digit0": ["۰", "("], "Minus": ["-", "ـ"], "Equal": ["=", "+"], "KeyQ": ["ض", "◌ْ"],
+    "KeyW": ["ص", "◌ٌ"], "KeyE": ["ث", "◌ٍ"], "KeyR": ["ق", "◌ً"], "KeyT": ["ف", "◌ُ"], "KeyY": ["غ", "◌ِ"], "KeyU": ["ع", "◌َ"], "KeyI": ["ه", "◌ّ"],
+    "KeyO": ["خ", "]"], "KeyP": ["ح", "["], "BracketLeft": ["ج", "}"], "BracketRight": ["چ", "{"], "KeyA": ["ش", "ؤ"], "KeyS": ["س", "ئ"], "KeyD": ["ی", "ي"],
+    "KeyF": ["ب", "إ"], "KeyG": ["ل", "أ"], "KeyH": ["ا", "آ"], "KeyJ": ["ت", "ة"], "KeyK": ["ن", "»"], "KeyL": ["م", "«"], "Semicolon": ["ک", ":"],
+    "Quote": ["گ", "؛"], "KeyZ": ["ظ", "ك"], "KeyX": ["ط", "◌ٓ"], "KeyC": ["ز", "ژ"], "KeyV": ["ر", "◌ٰ"], "KeyB": ["ذ", "‌"], "KeyN": ["د", "◌ٔ"],
+    "KeyM": ["پ", "ء"], "Comma": ["و", ">"], "Period": [".", "<"], "Slash": ["/", "؟"], "Backslash": ["\\", "|"]
+  }
+}

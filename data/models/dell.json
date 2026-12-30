@@ -1,0 +1,20 @@
+{
+  "id": "dell",
+  "brand": "Dell",
+  "series": {
+    "Latitude E": [
+      {"years": "2008–2013", "keyboard": "dell-latitude-e6x", "pad": "old", "status": "estimate", "models": ["Latitude E4300", "Latitude E4310", "Latitude E5400", "Latitude E5410", "Latitude E5420", "Latitude E5430", "Latitude E6220", "Latitude E6230", "Latitude E6320", "Latitude E6330", "Latitude E6400", "Latitude E6410", "Latitude E6420", "Latitude E6430", "Latitude E6430s", "Latitude E6440"], "verified": {"Latitude E6430": "photo"}}
+    ],
+    "Latitude 5000": [
+      {"years": "2015–2018", "keyboard": "dell-latitude-7490", "pad": "old", "status": "estimate", "models": ["Latitude E5450", "Latitude E5470", "Latitude 5480", "Latitude 5490", "Latitude 5280", "Latitude 5290"]},
+      {"years": "2019–2020", "keyboard": "dell-latitude-5400", "pad": "old", "status": "estimate", "models": ["Latitude 5400", "Latitude 5410", "Latitude 5401", "Latitude 5411", "Latitude 5300", "Latitude 5310"]},
+      {"years": "2019–2020", "keyboard": "dell-latitude-5500", "pad": "old", "status": "estimate", "models": ["Latitude 5500", "Latitude 5510", "Latitude 5501", "Latitude 5511"], "verified": {"Latitude 5500": "photo"}}
+    ],
+    "Latitude 7000": [
+      {"years": "2015–2018", "keyboard": "dell-latitude-7490", "pad": "old", "status": "estimate", "models": ["Latitude E7250", "Latitude E7450", "Latitude E7270", "Latitude E7470", "Latitude 7280", "Latitude 7290", "Latitude 7380", "Latitude 7390", "Latitude 7480", "Latitude 7490"], "verified": {"Latitude 7490": "photo"}}
+    ],
+    "Precision": [
+      {"years": "2019–2020", "keyboard": "dell-latitude-5500", "pad": "old", "status": "estimate", "models": ["Precision 3540", "Precision 3541", "Precision 3550", "Precision 3551"]}
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "lenovo-ideapad",
+  "brand": "Lenovo IdeaPad",
+  "series": {
+    "IdeaPad 5": [
+      {"years": "2020–2021", "keyboard": "lenovo-ideapad-15", "pad": "none", "status": "estimate", "models": ["IdeaPad 5 15IIL05", "IdeaPad 5 15ARE05", "IdeaPad 5 15ITL05", "IdeaPad 5 15ALC05"], "verified": {"IdeaPad 5 15ALC05": "photo"}}
+    ],
+    "IdeaPad 3": [
+      {"years": "2020–2021", "keyboard": "lenovo-ideapad-15", "pad": "none", "status": "estimate", "models": ["IdeaPad 3 15IIL05", "IdeaPad 3 15ARE05", "IdeaPad 3 15ITL6", "IdeaPad 3 15ALC6"]}
+    ]
+  }
+}

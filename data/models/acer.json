@@ -1,0 +1,15 @@
+{
+  "id": "acer",
+  "brand": "Acer",
+  "series": {
+    "Aspire 5": [
+      {"years": "2019–2022", "keyboard": "acer-aspire-15", "pad": "none", "status": "estimate", "models": ["A515-54", "A515-55", "A515-56", "A515-57"], "verified": {"A515-56": "photo"}}
+    ],
+    "Aspire 3": [
+      {"years": "2020–2022", "keyboard": "acer-aspire-15", "pad": "none", "status": "estimate", "models": ["A315-23", "A315-34", "A315-56", "A315-58"]}
+    ],
+    "Extensa": [
+      {"years": "2020–2022", "keyboard": "acer-aspire-15", "pad": "none", "status": "estimate", "models": ["Extensa 215-52", "Extensa 215-54"]}
+    ]
+  }
+}

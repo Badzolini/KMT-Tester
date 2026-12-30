@@ -1,0 +1,143 @@
+{
+  "id": "lenovo-thinkpad",
+  "brand": "Lenovo ThinkPad",
+  "series": {
+    "T": [
+      {"years": "2000–2001", "keyboard": "thinkpad-classic-2000", "pad": "tp", "status": "estimate", "models": ["T20", "T21", "T22"]},
+      {"years": "2001", "keyboard": "thinkpad-classic-nowin", "pad": "tp", "status": "estimate", "models": ["T23"]},
+      {"years": "2002–2005", "keyboard": "thinkpad-classic-nowin", "pad": "old", "status": "estimate", "models": ["T30", "T40", "T40p", "T41", "T41p", "T42", "T42p", "T43", "T43p"], "verified": {"T42": "photo"}},
+      {"years": "2006–2008", "keyboard": "thinkpad-classic", "pad": "old", "status": "estimate", "models": ["T60", "T60p", "T61", "T61p", "T400", "T500"], "verified": {"T60": "source", "T61": "source"}},
+      {"years": "2009–2011", "keyboard": "thinkpad-classic-tall", "pad": "old", "status": "estimate", "models": ["T400s", "T410", "T410s", "T420", "T420s", "T510", "T520"]},
+      {"years": "2012", "keyboard": "thinkpad-2012", "pad": "old", "status": "estimate", "models": ["T430", "T430s", "T530"]},
+      {"years": "2012", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["T430u"]},
+      {"years": "2013–2014", "keyboard": "thinkpad-precision", "pad": "five", "status": "estimate", "models": ["T431s", "T440", "T440s", "T440p"], "verified": {"T440p": "photo"}},
+      {"years": "2013–2014", "keyboard": "thinkpad-precision-numpad-launch", "pad": "five", "status": "estimate", "models": ["T540p"], "verified": {"T540p": "photo"}},
+      {"years": "2015–2016", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["T450", "T450s", "T460", "T460s", "T460p"]},
+      {"years": "2015–2016", "keyboard": "thinkpad-precision-numpad-launch", "pad": "click", "status": "estimate", "models": ["T550", "T560"]},
+      {"years": "2017–2019", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["T470", "T470s", "T470p", "T480", "T480s", "T490", "T490s", "T495", "T495s"], "verified": {"T470p": "photo"}},
+      {"years": "2017–2019", "keyboard": "thinkpad-precision-numpad", "pad": "click", "status": "estimate", "models": ["T570", "T580", "T590"], "verified": {"T580": "photo"}},
+      {"years": "2017", "keyboard": "thinkpad-classic-tall", "pad": "click", "status": "estimate", "models": ["ThinkPad 25"]},
+      {"years": "2020–2023", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["T14 Gen 1", "T14 Gen 2", "T14 Gen 3", "T14 Gen 4", "T14s Gen 1", "T14s Gen 2", "T14s Gen 3", "T14s Gen 4"]},
+      {"years": "2020–2023", "keyboard": "thinkpad-precision-numpad", "pad": "click", "status": "estimate", "models": ["T15 Gen 1", "T15 Gen 2", "T15p Gen 1", "T15p Gen 2", "T15p Gen 3", "T16 Gen 1", "T16 Gen 2"]},
+      {"years": "2020–2021", "keyboard": "thinkpad-precision-numpad", "pad": "ws", "status": "estimate", "models": ["T15g Gen 1", "T15g Gen 2"]},
+      {"years": "2024–2025", "keyboard": "thinkpad-2024", "pad": "click", "status": "estimate", "models": ["T14 Gen 5", "T14 Gen 6", "T14s Gen 5", "T14s Gen 6", "T14s 2-in-1 Gen 1", "T1g Gen 8"], "verified": {"T14 Gen 5": "photo"}},
+      {"years": "2024–2025", "keyboard": "thinkpad-2024-numpad", "pad": "click", "status": "estimate", "models": ["T16 Gen 3", "T16 Gen 4", "T16g Gen 3"], "verified": {"T16 Gen 3": "photo"}},
+      {"years": "2026", "keyboard": "thinkpad-2024", "pad": "click", "status": "estimate", "models": ["T14 Gen 7", "T14s Gen 7", "T14s 2-in-1 Gen 2", "T1g Gen 9"], "verified": {"T14 Gen 7": "photo"}},
+      {"years": "2026", "keyboard": "thinkpad-2024-numpad", "pad": "click", "status": "estimate", "models": ["T16 Gen 5"]}
+    ],
+    "X": [
+      {"years": "2000–2001", "keyboard": "thinkpad-classic-2000", "pad": "tp", "status": "estimate", "models": ["X20", "X21"]},
+      {"years": "2001–2005", "keyboard": "thinkpad-classic-nowin", "pad": "tp", "status": "estimate", "models": ["X22", "X23", "X24", "X30", "X31", "X32", "X40", "X41", "X41 Tablet"]},
+      {"years": "2006–2009", "keyboard": "thinkpad-classic", "pad": "tp", "status": "estimate", "models": ["X60", "X60s", "X60 Tablet", "X61", "X61s", "X61 Tablet", "X200", "X200s", "X200 Tablet"]},
+      {"years": "2008–2010", "keyboard": "thinkpad-classic", "pad": "old", "status": "estimate", "models": ["X300", "X301", "X201", "X201s", "X201 Tablet"]},
+      {"years": "2010–2011", "keyboard": "thinkpad-edge-small", "pad": "old", "status": "estimate", "models": ["X100e", "X120e"]},
+      {"years": "2011", "keyboard": "thinkpad-edge-small", "pad": "click", "status": "estimate", "models": ["X121e"]},
+      {"years": "2011", "keyboard": "thinkpad-classic-tall", "pad": "click", "status": "estimate", "models": ["X220", "X220 Tablet"], "verified": {"X220": "photo"}},
+      {"years": "2012", "keyboard": "thinkpad-2012", "pad": "click", "status": "estimate", "models": ["X230", "X230 Tablet"]},
+      {"years": "2012–2014", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["X130e", "X131e", "X140e"]},
+      {"years": "2013–2014", "keyboard": "thinkpad-precision", "pad": "five", "status": "estimate", "models": ["X230s", "X240", "X240s"]},
+      {"years": "2015–2019", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["X250", "X260", "X270", "X280", "X380 Yoga", "X390", "X390 Yoga", "X395"]},
+      {"years": "2020–2023", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["X13 Gen 1", "X13 Gen 2", "X13 Gen 3", "X13 Gen 4", "X13 Yoga Gen 1", "X13 Yoga Gen 2", "X13 Yoga Gen 3", "X13 Yoga Gen 4"]},
+      {"years": "2024–2025", "keyboard": "thinkpad-2024", "pad": "click", "status": "estimate", "models": ["X13 Gen 5", "X13 Gen 6", "X13 2-in-1 Gen 5"]},
+      {"years": "2026", "keyboard": "thinkpad-2024", "pad": "click", "status": "estimate", "models": ["X13 Gen 7"]}
+    ],
+    "X1": [
+      {"years": "2011", "keyboard": "thinkpad-2012", "pad": "click", "status": "estimate", "models": ["X1"]},
+      {"years": "2012", "keyboard": "thinkpad-2012", "pad": "click", "status": "estimate", "models": ["X1 Carbon Gen 1"]},
+      {"years": "2014", "keyboard": "thinkpad-adaptive", "pad": "five", "status": "estimate", "models": ["X1 Carbon Gen 2"]},
+      {"years": "2015–2019", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["X1 Carbon Gen 3", "X1 Carbon Gen 4", "X1 Carbon Gen 5", "X1 Carbon Gen 6", "X1 Carbon Gen 7", "X1 Yoga Gen 1", "X1 Yoga Gen 2", "X1 Yoga Gen 3", "X1 Yoga Gen 4", "X1 Extreme Gen 1", "X1 Extreme Gen 2"]},
+      {"years": "2020–2023", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["X1 Carbon Gen 8", "X1 Carbon Gen 9", "X1 Carbon Gen 10", "X1 Carbon Gen 11", "X1 Yoga Gen 5", "X1 Yoga Gen 6", "X1 Yoga Gen 7", "X1 Yoga Gen 8", "X1 Extreme Gen 3", "X1 Extreme Gen 4", "X1 Extreme Gen 5", "X1 Nano Gen 1", "X1 Nano Gen 2", "X1 Nano Gen 3"]},
+      {"years": "2021", "keyboard": "thinkpad-precision", "pad": "five", "status": "estimate", "models": ["X1 Titanium Yoga"]},
+      {"years": "2024", "keyboard": "thinkpad-fingerprint", "pad": "click", "status": "estimate", "models": ["X1 Carbon Gen 12", "X1 2-in-1 Gen 9"]},
+      {"years": "2025", "keyboard": "thinkpad-copilot-fingerprint", "pad": "click", "status": "estimate", "models": ["X1 Carbon Gen 13", "X1 2-in-1 Gen 10"], "verified": {"X1 Carbon Gen 13": "photo"}},
+      {"years": "2026", "keyboard": "thinkpad-2026-power", "pad": "click", "status": "estimate", "models": ["X1 Carbon Gen 14", "X1 2-in-1 Gen 11"], "verified": {"X1 Carbon Gen 14": "photo"}}
+    ],
+    "P": [
+      {"years": "2015–2017", "keyboard": "thinkpad-precision-numpad-volume", "pad": "ws", "status": "estimate", "models": ["P50", "P51", "P70", "P71"], "verified": {"P51": "photo"}},
+      {"years": "2015–2017", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["P40 Yoga"]},
+      {"years": "2015–2017", "keyboard": "thinkpad-precision-numpad-launch", "pad": "click", "status": "estimate", "models": ["P50s"]},
+      {"years": "2015–2017", "keyboard": "thinkpad-precision-numpad", "pad": "click", "status": "estimate", "models": ["P51s"]},
+      {"years": "2018–2019", "keyboard": "thinkpad-precision-numpad", "pad": "ws", "status": "estimate", "models": ["P52", "P53", "P72", "P73"]},
+      {"years": "2018–2019", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["P1 Gen 1", "P1 Gen 2", "P43s"]},
+      {"years": "2018–2019", "keyboard": "thinkpad-precision-numpad", "pad": "click", "status": "estimate", "models": ["P52s", "P53s"]},
+      {"years": "2020–2021", "keyboard": "thinkpad-precision-numpad", "pad": "ws", "status": "estimate", "models": ["P15 Gen 1", "P15 Gen 2", "P17 Gen 1", "P17 Gen 2"]},
+      {"years": "2020–2023", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["P1 Gen 3", "P1 Gen 4", "P1 Gen 5", "P1 Gen 6", "P14s Gen 1", "P14s Gen 2", "P14s Gen 3", "P14s Gen 4"]},
+      {"years": "2020–2023", "keyboard": "thinkpad-precision-numpad", "pad": "click", "status": "estimate", "models": ["P15s Gen 1", "P15s Gen 2", "P15v Gen 1", "P15v Gen 2", "P15v Gen 3", "P16 Gen 1", "P16 Gen 2", "P16s Gen 1", "P16s Gen 2", "P16v Gen 1"]},
+      {"years": "2024–2025", "keyboard": "thinkpad-2024", "pad": "click", "status": "estimate", "models": ["P1 Gen 7", "P1 Gen 8", "P14s Gen 5", "P14s Gen 6"]},
+      {"years": "2024–2025", "keyboard": "thinkpad-2024-numpad", "pad": "click", "status": "estimate", "models": ["P16 Gen 3", "P16s Gen 3", "P16s Gen 4", "P16v Gen 2", "P16v Gen 3"]},
+      {"years": "2026", "keyboard": "thinkpad-2024", "pad": "click", "status": "estimate", "models": ["P1 Gen 9", "P14s Gen 7"]},
+      {"years": "2026", "keyboard": "thinkpad-2024-numpad", "pad": "click", "status": "estimate", "models": ["P16s Gen 5"]}
+    ],
+    "W": [
+      {"years": "2008", "keyboard": "thinkpad-classic", "pad": "old", "status": "estimate", "models": ["W500"], "verified": {"W500": "photo"}},
+      {"years": "2008–2010", "keyboard": "thinkpad-classic-numpad", "pad": "old", "status": "estimate", "models": ["W700", "W700ds", "W701", "W701ds"], "verified": {"W701": "photo"}},
+      {"years": "2010–2011", "keyboard": "thinkpad-classic-tall", "pad": "old", "status": "estimate", "models": ["W510", "W520"]},
+      {"years": "2012", "keyboard": "thinkpad-2012", "pad": "old", "status": "estimate", "models": ["W530"]},
+      {"years": "2013", "keyboard": "thinkpad-precision-numpad-launch", "pad": "five", "status": "estimate", "models": ["W540"]},
+      {"years": "2014–2015", "keyboard": "thinkpad-precision-numpad-launch", "pad": "click", "status": "estimate", "models": ["W541", "W550s"]}
+    ],
+    "L": [
+      {"years": "2010–2011", "keyboard": "thinkpad-classic-tall", "pad": "old", "status": "estimate", "models": ["L410", "L412", "L420", "L421", "L510", "L512", "L520"]},
+      {"years": "2012", "keyboard": "thinkpad-2012", "pad": "old", "status": "estimate", "models": ["L430", "L530"]},
+      {"years": "2013", "keyboard": "thinkpad-precision", "pad": "five", "status": "estimate", "models": ["L440"]},
+      {"years": "2013", "keyboard": "thinkpad-precision-numpad-launch", "pad": "five", "status": "estimate", "models": ["L540"]},
+      {"years": "2015–2016", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["L450", "L460"]},
+      {"years": "2015–2016", "keyboard": "thinkpad-precision-numpad-launch", "pad": "click", "status": "estimate", "models": ["L560"]},
+      {"years": "2017–2019", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["L380", "L380 Yoga", "L390", "L390 Yoga", "L470", "L480", "L490"]},
+      {"years": "2017–2019", "keyboard": "thinkpad-precision-numpad", "pad": "click", "status": "estimate", "models": ["L570", "L580", "L590"]},
+      {"years": "2020–2023", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["L13 Gen 1", "L13 Gen 2", "L13 Gen 3", "L13 Gen 4", "L13 Yoga Gen 1", "L13 Yoga Gen 2", "L13 Yoga Gen 3", "L13 Yoga Gen 4", "L14 Gen 1", "L14 Gen 2", "L14 Gen 3", "L14 Gen 4"]},
+      {"years": "2020–2023", "keyboard": "thinkpad-precision-numpad", "pad": "click", "status": "estimate", "models": ["L15 Gen 1", "L15 Gen 2", "L15 Gen 3", "L15 Gen 4"]},
+      {"years": "2024–2026", "keyboard": "thinkpad-2024", "pad": "click", "status": "estimate", "models": ["L13 Gen 5", "L13 Gen 6", "L13 Gen 7", "L13 2-in-1 Gen 5", "L13 2-in-1 Gen 6", "L14 Gen 5", "L14 Gen 6", "L14 Gen 7"]},
+      {"years": "2024–2026", "keyboard": "thinkpad-2024-numpad", "pad": "click", "status": "estimate", "models": ["L16 Gen 1", "L16 Gen 2", "L16 Gen 3"]}
+    ],
+    "E / Edge": [
+      {"years": "2010", "keyboard": "thinkpad-edge", "pad": "old", "status": "estimate", "models": ["Edge 11", "Edge 13", "Edge 14", "Edge 15"]},
+      {"years": "2011", "keyboard": "thinkpad-edge", "pad": "old", "status": "estimate", "models": ["E320", "E325", "E420", "E425", "E420s"]},
+      {"years": "2011", "keyboard": "thinkpad-edge-numpad-launch", "pad": "old", "status": "estimate", "models": ["E520", "E525"], "verified": {"E520": "photo"}},
+      {"years": "2011", "keyboard": "thinkpad-edge-small", "pad": "click", "status": "estimate", "models": ["E120", "E125", "E220s"]},
+      {"years": "2012", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["E130", "E135", "E330", "E335", "E430", "E435", "S430", "Twist S230u"]},
+      {"years": "2012", "keyboard": "thinkpad-precision-numpad-launch", "pad": "click", "status": "estimate", "models": ["E530", "E535"]},
+      {"years": "2013–2014", "keyboard": "thinkpad-precision", "pad": "five", "status": "estimate", "models": ["E431", "E440", "E445"]},
+      {"years": "2013–2014", "keyboard": "thinkpad-precision-numpad-launch", "pad": "five", "status": "estimate", "models": ["E531", "E540", "E545"]},
+      {"years": "2013–2014", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["E145"]},
+      {"years": "2015–2016", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["E450", "E455", "E460", "E465"]},
+      {"years": "2015–2016", "keyboard": "thinkpad-precision-numpad-launch", "pad": "click", "status": "estimate", "models": ["E550", "E555", "E560", "E565"]},
+      {"years": "2017–2019", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["E470", "E475", "E480", "E485", "E490", "E490s", "E495"]},
+      {"years": "2017–2019", "keyboard": "thinkpad-precision-numpad", "pad": "click", "status": "estimate", "models": ["E570", "E575", "E580", "E585", "E590", "E595"]},
+      {"years": "2020–2023", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["E14 Gen 1", "E14 Gen 2", "E14 Gen 3", "E14 Gen 4", "E14 Gen 5"]},
+      {"years": "2020–2023", "keyboard": "thinkpad-precision-numpad", "pad": "click", "status": "estimate", "models": ["E15 Gen 1", "E15 Gen 2", "E15 Gen 3", "E15 Gen 4", "E16 Gen 1"]},
+      {"years": "2024–2026", "keyboard": "thinkpad-2024", "pad": "click", "status": "estimate", "models": ["E14 Gen 6", "E14 Gen 7", "E14 Gen 8"]},
+      {"years": "2024–2026", "keyboard": "thinkpad-2024-numpad", "pad": "click", "status": "estimate", "models": ["E16 Gen 2", "E16 Gen 3", "E16 Gen 4"]}
+    ],
+    "R": [
+      {"years": "2001–2002", "keyboard": "thinkpad-classic-nowin", "pad": "tp", "status": "estimate", "models": ["R30", "R31", "R32"]},
+      {"years": "2003–2005", "keyboard": "thinkpad-classic-nowin", "pad": "old", "status": "estimate", "models": ["R40", "R40e", "R50", "R50e", "R50p", "R51", "R51e", "R52"]},
+      {"years": "2006–2009", "keyboard": "thinkpad-classic", "pad": "old", "status": "estimate", "models": ["R60", "R60e", "R61", "R61i", "R61e", "R400", "R500"]}
+    ],
+    "SL": [
+      {"years": "2008–2009", "keyboard": "thinkpad-classic", "pad": "old", "status": "estimate", "models": ["SL300", "SL400", "SL500"]},
+      {"years": "2009–2010", "keyboard": "thinkpad-classic-tall", "pad": "old", "status": "estimate", "models": ["SL410", "SL510"]}
+    ],
+    "S / Yoga": [
+      {"years": "2013–2014", "keyboard": "thinkpad-precision", "pad": "five", "status": "estimate", "models": ["S240 Yoga", "S431", "S440", "Helix"]},
+      {"years": "2013–2014", "keyboard": "thinkpad-precision-numpad-launch", "pad": "five", "status": "estimate", "models": ["S531", "S540"]},
+      {"years": "2014–2015", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["Yoga 12", "Yoga 14", "Yoga 15"]},
+      {"years": "2015–2017", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["13", "13 Gen 2", "Yoga 260", "Yoga 370", "Yoga 460"]}
+    ],
+    "Z": [
+      {"years": "2005–2007", "keyboard": "thinkpad-classic", "pad": "old", "status": "estimate", "models": ["Z60m", "Z60t", "Z61m", "Z61t", "Z61p"]},
+      {"years": "2022–2023", "keyboard": "thinkpad-fingerprint", "pad": "five", "status": "estimate", "models": ["Z13 Gen 1", "Z13 Gen 2", "Z16 Gen 1", "Z16 Gen 2"]}
+    ],
+    "A": [
+      {"years": "2000–2001", "keyboard": "thinkpad-classic-2000", "pad": "tp", "status": "estimate", "models": ["A20m", "A20p", "A21m", "A21p", "A22m", "A22p"]},
+      {"years": "2001–2002", "keyboard": "thinkpad-classic-nowin", "pad": "tp", "status": "estimate", "models": ["A30", "A30p", "A31", "A31p"]},
+      {"years": "2017–2018", "keyboard": "thinkpad-precision", "pad": "click", "status": "estimate", "models": ["A275", "A285", "A475", "A485"]}
+    ],
+    "G": [
+      {"years": "2003–2005", "keyboard": "thinkpad-classic-nowin", "pad": "tp", "status": "estimate", "models": ["G40", "G41"]}
+    ],
+    "600": [
+      {"years": "1998–2000", "keyboard": "thinkpad-600", "pad": "tp", "status": "source", "models": ["560Z", "600", "600E"]}
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "la",
+  "name": "Lao",
+  "nameSr": "laoski",
+  "form": "ansi",
+  "source": "xkeyboard-config: la",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": "‍", "Digit1": ["ຢ", "໑"], "Digit2": ["ຟ", "໒"], "Digit3": ["ໂ", "໓"], "Digit4": ["ຖ", "໔"], "Digit5": ["◌ຸ", "໌"], "Digit6": ["◌ູ", "ຼ"],
+    "Digit7": ["ຄ", "໕"], "Digit8": ["ຕ", "໖"], "Digit9": ["ຈ", "໗"], "Digit0": ["ຂ", "໘"], "Minus": ["ຊ", "໙"], "Equal": "ໍ", "KeyQ": "ົ",
+    "KeyW": ["ໄ", "໐"], "KeyE": "ຳ", "KeyR": ["ພ", "_"], "KeyT": ["ະ", "+"], "KeyY": "ິ", "KeyU": "ີ", "KeyI": ["ຣ", "ຮ"],
+    "KeyO": "ນ", "KeyP": ["ຍ", "ຽ"], "BracketLeft": ["ບ", "-"], "BracketRight": ["ລ", "}"], "KeyA": "ັ", "KeyS": ["ຫ", ";"], "KeyD": ["ກ", "."],
+    "KeyF": ["ດ", ","], "KeyG": ["ເ", ":"], "KeyH": ["◌້", "◌໊"], "KeyJ": ["◌່", "◌໋"], "KeyK": ["າ", "!"], "KeyL": ["ສ", "?"], "Semicolon": ["ວ", "%"],
+    "Quote": ["ງ", "="], "KeyZ": ["ຜ", "₭"], "KeyX": ["ປ", "("], "KeyC": ["ແ", "ຯ"], "KeyV": "ອ", "KeyB": "ຶ", "KeyN": "ື",
+    "KeyM": ["ທ", "ໆ"], "Comma": ["ມ", "`"], "Period": ["ໃ", "$"], "Slash": ["ຝ", ")"], "Backslash": ["ໜ", "ໝ"]
+  }
+}

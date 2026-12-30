@@ -1,0 +1,15 @@
+{
+  "id": "other",
+  "brand": "Other",
+  "nameSr": "Drugi laptop",
+  "series": {
+    "Any laptop": [
+      {"years": "13\"", "keyboard": "generic-13", "pad": "none", "status": "estimate", "models": ["Small laptop, no Home and End"]},
+      {"years": "14\"", "keyboard": "generic-14", "pad": "none", "status": "estimate", "models": ["14 inch, PgUp and PgDn next to the arrows"]},
+      {"years": "14\"", "keyboard": "generic-14-column", "pad": "none", "status": "estimate", "models": ["14 inch, Home to End column on the right"]},
+      {"years": "15\"", "keyboard": "generic-15-numpad4", "pad": "none", "status": "estimate", "models": ["15 inch, 4 column keypad"]},
+      {"years": "15\"", "keyboard": "generic-15-numpad3", "pad": "none", "status": "estimate", "models": ["15 inch, 3 column keypad"]},
+      {"years": "15\"", "keyboard": "generic-15-clevo", "pad": "none", "status": "estimate", "models": ["15 inch, full size arrows and 4 column keypad"]}
+    ]
+  }
+}

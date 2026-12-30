@@ -1,0 +1,18 @@
+{
+  "id": "np",
+  "name": "Nepali",
+  "nameSr": "nepalski",
+  "form": "ansi",
+  "source": "xkeyboard-config: np",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": ["ऽ", "◌़"], "Digit1": ["१", "!"], "Digit2": ["२", "@"], "Digit3": ["३", "#"], "Digit4": ["४", "$"], "Digit5": ["५", "%"], "Digit6": ["६", "^"],
+    "Digit7": ["७", "&"], "Digit8": ["८", "*"], "Digit9": ["९", "("], "Digit0": ["०", ")"], "Minus": ["-", "◌॒"], "Equal": ["‍", "‌"], "KeyQ": ["ट", "ठ"],
+    "KeyW": ["ौ", "औ"], "KeyE": ["े", "ै"], "KeyR": ["र", "ृ"], "KeyT": ["त", "थ"], "KeyY": ["य", "ञ"], "KeyU": ["ु", "ू"], "KeyI": ["ि", "ी"],
+    "KeyO": ["ो", "ओ"], "KeyP": ["प", "फ"], "BracketLeft": ["इ", "ई"], "BracketRight": ["ए", "ऐ"], "KeyA": ["ा", "आ"], "KeyS": ["स", "श"], "KeyD": ["द", "ध"],
+    "KeyF": ["उ", "ऊ"], "KeyG": ["ग", "घ"], "KeyH": ["ह", "अ"], "KeyJ": ["ज", "झ"], "KeyK": ["क", "ख"], "KeyL": ["ल", "॥"], "Semicolon": [";", ":"],
+    "Quote": ["'", "\""], "KeyZ": ["ष", "ऋ"], "KeyX": ["ड", "ढ"], "KeyC": ["च", "छ"], "KeyV": ["व", "ँ"], "KeyB": ["ब", "भ"], "KeyN": ["न", "ण"],
+    "KeyM": ["म", "ं"], "Comma": [",", "ङ"], "Period": ["।", "."], "Slash": ["◌्", "?"], "Backslash": ["ॐ", "ः"]
+  }
+}

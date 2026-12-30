@@ -1,0 +1,18 @@
+{
+  "id": "kh",
+  "name": "Khmer (Cambodia)",
+  "nameSr": "kmerski",
+  "form": "ansi",
+  "source": "xkeyboard-config: kh",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": ["«", "»"], "Digit1": ["១", "!"], "Digit2": ["២", "ៗ"], "Digit3": ["៣", "\""], "Digit4": ["៤", "៛"], "Digit5": ["៥", "%"], "Digit6": ["៦", "៍"],
+    "Digit7": ["៧", "័"], "Digit8": ["៨", "៏"], "Digit9": ["៩", "("], "Digit0": ["០", ")"], "Minus": ["ឥ", "៌"], "Equal": ["ឲ", "="], "KeyQ": ["ឆ", "ឈ"],
+    "KeyW": ["ឹ", "ឺ"], "KeyE": ["េ", "ែ"], "KeyR": ["រ", "ឬ"], "KeyT": ["ត", "ទ"], "KeyY": ["យ", "ួ"], "KeyU": ["ុ", "ូ"], "KeyI": ["ិ", "ី"],
+    "KeyO": ["ោ", "ៅ"], "KeyP": ["ផ", "ភ"], "BracketLeft": ["ៀ", "ឿ"], "BracketRight": ["ឪ", "ឧ"], "KeyA": ["ា", "៿"], "KeyS": ["ស", "ៃ"], "KeyD": ["ដ", "ឌ"],
+    "KeyF": ["ថ", "ធ"], "KeyG": ["ង", "អ"], "KeyH": ["ហ", "ះ"], "KeyJ": ["◌្", "ញ"], "KeyK": ["ក", "គ"], "KeyL": ["ល", "ឡ"], "Semicolon": ["ើ", "៾"],
+    "Quote": ["់", "៉"], "KeyZ": ["ឋ", "ឍ"], "KeyX": ["ខ", "ឃ"], "KeyC": ["ច", "ជ"], "KeyV": ["វ", "៽"], "KeyB": ["ប", "ព"], "KeyN": ["ន", "ណ"],
+    "KeyM": ["ម", "ំ"], "Comma": ["៼", "៻"], "Period": ["។", "៕"], "Slash": ["៊", "?"], "Backslash": ["ឮ", "ឭ"]
+  }
+}

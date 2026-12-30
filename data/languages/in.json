@@ -1,0 +1,18 @@
+{
+  "id": "in",
+  "name": "Indian",
+  "nameSr": "hindi",
+  "form": "ansi",
+  "source": "xkeyboard-config: in",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": ["ॊ", "ऒ"], "Digit1": ["१", "ऍ"], "Digit2": ["२", "ॅ"], "Digit3": ["३", "#"], "Digit4": ["४", "$"], "Digit5": ["५", "%"], "Digit6": ["६", "^"],
+    "Digit7": ["७", "&"], "Digit8": ["८", "*"], "Digit9": ["९", "("], "Digit0": ["०", ")"], "Minus": ["-", "ः"], "Equal": ["ृ", "ऋ"], "KeyQ": ["ौ", "औ"],
+    "KeyW": ["ै", "ऐ"], "KeyE": ["ा", "आ"], "KeyR": ["ी", "ई"], "KeyT": ["ू", "ऊ"], "KeyY": ["ब", "भ"], "KeyU": ["ह", "ङ"], "KeyI": ["ग", "घ"],
+    "KeyO": ["द", "ध"], "KeyP": ["ज", "झ"], "BracketLeft": ["ड", "ढ"], "BracketRight": ["◌़", "ञ"], "KeyA": ["ो", "ओ"], "KeyS": ["े", "ए"], "KeyD": ["◌्", "अ"],
+    "KeyF": ["ि", "इ"], "KeyG": ["ु", "उ"], "KeyH": ["प", "फ"], "KeyJ": ["र", "ऱ"], "KeyK": ["क", "ख"], "KeyL": ["त", "थ"], "Semicolon": ["च", "छ"],
+    "Quote": ["ट", "ठ"], "KeyZ": ["ॆ", "ऎ"], "KeyX": ["ं", "ँ"], "KeyC": ["म", "ण"], "KeyV": ["न", "ऩ"], "KeyB": ["व", "ऴ"], "KeyN": ["ल", "ळ"],
+    "KeyM": ["स", "श"], "Comma": [",", "ष"], "Period": [".", "।"], "Slash": ["य", "य़"], "Backslash": ["ॉ", "ऑ"]
+  }
+}

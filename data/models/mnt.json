@@ -1,0 +1,9 @@
+{
+  "id": "mnt",
+  "brand": "MNT",
+  "series": {
+    "MNT": [
+      {"years": "2020–", "keyboard": "mnt-reform", "pad": "none", "status": "source", "models": ["MNT Reform"]}
+    ]
+  }
+}

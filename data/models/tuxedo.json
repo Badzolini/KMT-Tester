@@ -1,0 +1,40 @@
+{
+  "id": "tuxedo",
+  "brand": "TUXEDO",
+  "series": {
+    "InfinityBook": [
+      {"years": "", "keyboard": "tuxedo-ibp14-gen7", "pad": "none", "status": "source", "models": ["InfinityBook Pro 14 Gen 6", "InfinityBook Pro 14 Gen 7", "InfinityBook Pro 14 Gen 8"]},
+      {"years": "", "keyboard": "tuxedo-ibp14-gen9", "pad": "none", "status": "source", "models": ["InfinityBook Pro 14 Gen 9", "InfinityBook Pro 14 Gen 10"]},
+      {"years": "", "keyboard": "system76-15in-102", "pad": "none", "status": "source", "models": ["InfinityBook Pro 15 v4", "InfinityBook Pro 15 v5", "InfinityBook S 17"]},
+      {"years": "", "keyboard": "tuxedo-ibp15-gen9", "pad": "none", "status": "source", "models": ["InfinityBook Pro 15 Gen 9", "InfinityBook Pro 15 Gen 10"]},
+      {"years": "", "keyboard": "tuxedo-ibp16", "pad": "none", "status": "source", "models": ["InfinityBook Pro 16 Gen 7", "InfinityBook Pro 16 Gen 8"]},
+      {"years": "", "keyboard": "tuxedo-ibs14", "pad": "none", "status": "source", "models": ["InfinityBook S 14"]},
+      {"years": "", "keyboard": "tuxedo-flex14", "pad": "none", "status": "source", "models": ["InfinityFlex 14 Gen 1"]}
+    ],
+    "Pulse": [
+      {"years": "", "keyboard": "tuxedo-pulse14-gen1", "pad": "none", "status": "source", "models": ["Pulse 14 Gen 1"]},
+      {"years": "", "keyboard": "tuxedo-pulse14-gen3", "pad": "none", "status": "source", "models": ["Pulse 14 Gen 3", "Pulse 14 Gen 4"]},
+      {"years": "", "keyboard": "tuxedo-pulse15", "pad": "none", "status": "source", "models": ["Pulse 15 Gen 1", "Pulse 15 Gen 2"]}
+    ],
+    "Aura / BM / Gemini": [
+      {"years": "", "keyboard": "tuxedo-aura-14", "pad": "none", "status": "source", "models": ["Aura 14 Gen 3"]},
+      {"years": "", "keyboard": "system76-15in-102", "pad": "none", "status": "source", "models": ["Aura 15 Gen 1", "Aura 15 Gen 3", "BM15 Gen 1", "Gemini 16 Gen 2", "Gemini 17 Gen 3", "Gemini 17 Gen 4"]}
+    ],
+    "Polaris / Sirius": [
+      {"years": "", "keyboard": "tuxedo-polaris15", "pad": "none", "status": "source", "models": ["Polaris 15"]},
+      {"years": "", "keyboard": "tuxedo-polaris17", "pad": "none", "status": "source", "models": ["Polaris 17"]},
+      {"years": "", "keyboard": "tuxedo-sirius16", "pad": "none", "status": "source", "models": ["Sirius 16 Gen 1", "Sirius 16 Gen 2"]}
+    ],
+    "Stellaris": [
+      {"years": "", "keyboard": "tuxedo-stellaris15", "pad": "none", "status": "source", "models": ["Stellaris 15"]},
+      {"years": "", "keyboard": "tuxedo-stellaris15", "pad": "none", "status": "estimate", "models": ["Stellaris 17 Gen 4"]},
+      {"years": "", "keyboard": "tuxedo-ibp15-gen9", "pad": "none", "status": "source", "models": ["Stellaris Slim 15 Gen 6"]},
+      {"years": "", "keyboard": "tuxedo-stellaris16", "pad": "none", "status": "source", "models": ["Stellaris 16 Gen 5", "Stellaris 17 Gen 6"]},
+      {"years": "", "keyboard": "tuxedo-stellaris17-gen3", "pad": "none", "status": "source", "models": ["Stellaris 17 Gen 3"]}
+    ],
+    "XMG / XP": [
+      {"years": "", "keyboard": "tuxedo-xmg-fusion15", "pad": "none", "status": "source", "models": ["Fusion 15"]},
+      {"years": "", "keyboard": "system76-15in-102", "pad": "none", "status": "source", "models": ["XP15", "XP17"]}
+    ]
+  }
+}

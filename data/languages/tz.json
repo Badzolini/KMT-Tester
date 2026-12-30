@@ -1,0 +1,18 @@
+{
+  "id": "tz",
+  "name": "Swahili (Tanzania)",
+  "nameSr": "svahili (Tanzanija)",
+  "form": "ansi",
+  "source": "xkeyboard-config: tz",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": "◌ٰ", "Digit1": "١", "Digit2": "٢", "Digit3": "٣", "Digit4": "٤", "Digit5": ["٥", "٪"], "Digit6": "٦",
+    "Digit7": "٧", "Digit8": "٨", "Digit9": ["٩", "﴾"], "Digit0": ["٠", "﴿"], "Minus": ["-", "ـ"], "Equal": ["=", "+"], "KeyQ": ["ق", "گ"],
+    "KeyW": ["و", "ؤ"], "KeyE": ["◌ٖ", "ع"], "KeyR": ["ر", "ٹ"], "KeyT": ["ت", "ط"], "KeyY": ["ي", "ى"], "KeyU": ["◌ُ", "◌ٌ"], "KeyI": ["◌ِ", "ئ"],
+    "KeyO": ["◌ْ", "◌ٗ"], "KeyP": ["پ", "ة"], "KeyA": ["◌َ", "ا"], "KeyS": ["س", "ص"], "KeyD": ["د", "ض"], "KeyF": ["ف", "◌ً"], "KeyG": ["ڠ", "غ"],
+    "KeyH": ["ه", "ح"], "KeyJ": "ج", "KeyK": ["ك", "◌ٍ"], "KeyL": ["ل", "◌ّ"], "Semicolon": "؛", "Quote": "ء", "KeyZ": ["ز", "ظ"],
+    "KeyX": "خ", "KeyC": ["چ", "ش"], "KeyV": ["ڨ", "ث"], "KeyB": ["ب", "ذ"], "KeyN": "ن", "KeyM": "م", "Comma": ["،", "إ"],
+    "Period": ["۔", "أ"], "Slash": ["", "؟"], "Backslash": ["\\", "|"]
+  }
+}

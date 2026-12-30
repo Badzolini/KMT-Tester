@@ -1,0 +1,18 @@
+{
+  "id": "kz",
+  "name": "Kazakh",
+  "nameSr": "kazaški",
+  "form": "ansi",
+  "source": "xkeyboard-config: kz",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": ["(", ")"], "Digit1": ["\"", "!"], "Digit2": "Ә", "Digit3": "І", "Digit4": "Ң", "Digit5": "Ғ", "Digit6": [",", ";"],
+    "Digit7": [".", ":"], "Digit8": "Ү", "Digit9": "Ұ", "Digit0": "Қ", "Minus": "Ө", "Equal": "Һ", "KeyQ": "Й",
+    "KeyW": "Ц", "KeyE": "У", "KeyR": "К", "KeyT": "Е", "KeyY": "Н", "KeyU": "Г", "KeyI": "Ш",
+    "KeyO": "Щ", "KeyP": "З", "BracketLeft": "Х", "BracketRight": "Ъ", "KeyA": "Ф", "KeyS": "Ы", "KeyD": "В",
+    "KeyF": "А", "KeyG": "П", "KeyH": "Р", "KeyJ": "О", "KeyK": "Л", "KeyL": "Д", "Semicolon": "Ж",
+    "Quote": "Э", "KeyZ": "Я", "KeyX": "Ч", "KeyC": "С", "KeyV": "М", "KeyB": "И", "KeyN": "Т",
+    "KeyM": "Ь", "Comma": "Б", "Period": "Ю", "Slash": ["№", "?"], "Backslash": ["\\", "/"]
+  }
+}

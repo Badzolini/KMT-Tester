@@ -1,0 +1,18 @@
+{
+  "id": "bd",
+  "name": "Bangla",
+  "nameSr": "bengalski",
+  "form": "ansi",
+  "source": "xkeyboard-config: bd",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": ["`", "~"], "Digit1": ["১", "!"], "Digit2": ["২", "@"], "Digit3": ["৩", "#"], "Digit4": ["৪", "$"], "Digit5": ["৫", "%"], "Digit6": ["৬", "^"],
+    "Digit7": ["৭", "&"], "Digit8": ["৮", "*"], "Digit9": ["৯", "("], "Digit0": ["০", ")"], "Minus": ["-", "_"], "Equal": ["=", "+"], "KeyQ": ["ঙ", "ং"],
+    "KeyW": ["য", "য়"], "KeyE": ["ড", "ঢ"], "KeyR": ["প", "ফ"], "KeyT": ["ট", "ঠ"], "KeyY": ["চ", "ছ"], "KeyU": ["জ", "ঝ"], "KeyI": ["হ", "ঞ"],
+    "KeyO": ["গ", "ঘ"], "KeyP": ["ড়", "ঢ়"], "BracketLeft": ["[", "{"], "BracketRight": ["]", "}"], "KeyA": ["ৃ", "ৗ"], "KeyS": ["ু", "ূ"], "KeyD": ["ি", "ী"],
+    "KeyF": ["ব", "ভ"], "KeyG": ["◌্", "।"], "KeyH": ["া", "অ"], "KeyJ": ["ক", "খ"], "KeyK": ["ত", "থ"], "KeyL": ["দ", "ধ"], "Semicolon": [";", ":"],
+    "Quote": ["'", "\""], "KeyZ": ["ঁ", "ঃ"], "KeyX": ["ো", "ৌ"], "KeyC": ["ে", "ৈ"], "KeyV": ["র", "ল"], "KeyB": ["ন", "ণ"], "KeyN": ["স", "ষ"],
+    "KeyM": ["ম", "শ"], "Comma": [",", "<"], "Period": [".", ">"], "Slash": ["/", "?"], "Backslash": ["\\", "|"]
+  }
+}

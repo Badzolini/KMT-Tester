@@ -1,0 +1,18 @@
+{
+  "id": "mm",
+  "name": "Burmese",
+  "nameSr": "burmanski",
+  "form": "ansi",
+  "source": "xkeyboard-config: mm",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": ["`", "ဎ"], "Digit1": ["၁", "ဍ"], "Digit2": ["၂", "ၒ"], "Digit3": ["၃", "ဋ"], "Digit4": ["၄", "$"], "Digit5": ["၅", "%"], "Digit6": ["၆", "^"],
+    "Digit7": ["၇", "ရ"], "Digit8": ["၈", "*"], "Digit9": ["၉", "("], "Digit0": ["၀", ")"], "Minus": ["-", "_"], "Equal": ["=", "+"], "KeyQ": ["ဆ", "ဈ"],
+    "KeyW": ["တ", "ဝ"], "KeyE": ["န", "ဣ"], "KeyR": ["မ", "၎"], "KeyT": ["အ", "ဤ"], "KeyY": ["ပ", "၌"], "KeyU": ["က", "ဥ"], "KeyI": ["င", "၍"],
+    "KeyO": ["သ", "ဿ"], "KeyP": ["စ", "ဏ"], "BracketLeft": ["ဟ", "ဧ"], "BracketRight": ["ဩ", "ဪ"], "KeyA": ["ေ", "ဗ"], "KeyS": ["ျ", "ှ"], "KeyD": ["ိ", "ီ"],
+    "KeyF": ["◌်", "◌္"], "KeyG": ["ါ", "ွ"], "KeyH": ["◌့", "ံ"], "KeyJ": ["ြ", "ဲ"], "KeyK": ["ု", "ဒ"], "KeyL": ["ူ", "ဓ"], "Semicolon": ["း", "ဂ"],
+    "Quote": ["'", "\""], "KeyZ": ["ဖ", "ဇ"], "KeyX": ["ထ", "ဌ"], "KeyC": ["ခ", "ဃ"], "KeyV": ["လ", "ဠ"], "KeyB": ["ဘ", "ယ"], "KeyN": ["ည", "ဉ"],
+    "KeyM": ["ာ", "ဦ"], "Comma": [",", "၊"], "Period": [".", "။"], "Slash": ["/", "?"], "Backslash": ["၏", "\\"]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "framework",
+  "brand": "Framework",
+  "series": {
+    "Framework": [
+      {"years": "2021–", "keyboard": "framework", "pad": "none", "status": "source", "models": ["Framework Laptop 16"]},
+      {"years": "2021–", "keyboard": "framework", "pad": "none", "status": "estimate", "models": ["Framework Laptop 12", "Framework Laptop 13"]}
+    ]
+  }
+}

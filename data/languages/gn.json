@@ -1,0 +1,18 @@
+{
+  "id": "gn",
+  "name": "N'Ko (AZERTY)",
+  "nameSr": "n’ko",
+  "form": "iso",
+  "source": "xkeyboard-config: gn",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": ["◌߬", "~"], "Digit1": ["◌߱", "߁"], "Digit2": ["◌߫", "߂"], "Digit3": ["ߵ", "߃"], "Digit4": ["ߴ", "߄"], "Digit5": ["(", "߅"], "Digit6": ["-", "߆"],
+    "Digit7": ["◌߬", "߇"], "Digit8": ["ߺ", "߈"], "Digit9": ["◌߭", "߉"], "Digit0": ["◌߮", "߀"], "Minus": ")", "Equal": ["=", "+"], "KeyQ": "ߊ",
+    "KeyW": ["ߠ", "<"], "KeyE": ["ߍ", "ߋ"], "KeyR": ["ߙ", "ߚ"], "KeyT": "ߕ", "KeyY": ["ߦ", "ߧ"], "KeyU": ["ߎ", "߶"], "KeyI": "ߌ",
+    "KeyO": ["ߐ", "ߏ"], "KeyP": "ߔ", "BracketLeft": "◌߳", "BracketRight": ["$", "£"], "KeyA": "◌߫", "KeyS": "ߛ", "KeyD": "ߘ",
+    "KeyF": "ߝ", "KeyG": ["ߜ", "߷"], "KeyH": "ߤ", "KeyJ": ["ߖ", "ߨ"], "KeyK": "ߞ", "KeyL": ["ߟ", "ߪ"], "Semicolon": "ߡ",
+    "Quote": ["◌߯", "߸"], "KeyZ": "ߥ", "KeyX": "،", "KeyC": ["ߗ", "ߩ"], "KeyV": "ߢ", "KeyB": "ߓ", "KeyN": ["ߣ", "ߒ"],
+    "KeyM": ["߸", "؟"], "Comma": "؛", "Period": ["،", "/"], "Slash": "߹", "Backslash": ["ߑ", "*"], "IntlBackslash": ["<", ">"]
+  }
+}

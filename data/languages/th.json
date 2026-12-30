@@ -1,0 +1,18 @@
+{
+  "id": "th",
+  "name": "Thai",
+  "nameSr": "tajlandski",
+  "form": "ansi",
+  "source": "xkeyboard-config: th",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": ["_", "%"], "Digit1": ["ๅ", "+"], "Digit2": ["/", "๑"], "Digit3": ["-", "๒"], "Digit4": ["ภ", "๓"], "Digit5": ["ถ", "๔"], "Digit6": ["◌ุ", "◌ู"],
+    "Digit7": ["ึ", "฿"], "Digit8": ["ค", "๕"], "Digit9": ["ต", "๖"], "Digit0": ["จ", "๗"], "Minus": ["ข", "๘"], "Equal": ["ช", "๙"], "KeyQ": ["ๆ", "๐"],
+    "KeyW": ["ไ", "\""], "KeyE": ["ำ", "ฎ"], "KeyR": ["พ", "ฑ"], "KeyT": ["ะ", "ธ"], "KeyY": ["ั", "ํ"], "KeyU": ["ี", "◌๊"], "KeyI": ["ร", "ณ"],
+    "KeyO": ["น", "ฯ"], "KeyP": ["ย", "ญ"], "BracketLeft": ["บ", "ฐ"], "BracketRight": ["ล", ","], "KeyA": ["ฟ", "ฤ"], "KeyS": ["ห", "ฆ"], "KeyD": ["ก", "ฏ"],
+    "KeyF": ["ด", "โ"], "KeyG": ["เ", "ฌ"], "KeyH": ["◌้", "็"], "KeyJ": ["◌่", "◌๋"], "KeyK": ["า", "ษ"], "KeyL": ["ส", "ศ"], "Semicolon": ["ว", "ซ"],
+    "Quote": ["ง", "."], "KeyZ": ["ผ", "("], "KeyX": ["ป", ")"], "KeyC": ["แ", "ฉ"], "KeyV": ["อ", "ฮ"], "KeyB": ["ิ", "◌ฺ"], "KeyN": ["ื", "์"],
+    "KeyM": ["ท", "?"], "Comma": ["ม", "ฒ"], "Period": ["ใ", "ฬ"], "Slash": ["ฝ", "ฦ"], "Backslash": ["ฃ", "ฅ"]
+  }
+}

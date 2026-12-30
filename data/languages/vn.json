@@ -1,0 +1,17 @@
+{
+  "id": "vn",
+  "name": "Vietnamese",
+  "nameSr": "vijetnamski",
+  "form": "ansi",
+  "source": "xkeyboard-config: vn",
+  "license": "MIT",
+  "letters": {
+    "Backquote": ["`", "~"], "Digit1": "Ă", "Digit2": "Â", "Digit3": "Ê", "Digit4": "Ô", "Digit5": ["◌̀", "%"], "Digit6": ["◌̉", "^"],
+    "Digit7": ["◌̃", "&"], "Digit8": ["◌́", "*"], "Digit9": ["◌̣", "("], "Digit0": "Đ", "Minus": ["-", "_"], "Equal": ["₫", "+"], "KeyQ": "Q",
+    "KeyW": "W", "KeyE": "E", "KeyR": "R", "KeyT": "T", "KeyY": "Y", "KeyU": "U", "KeyI": "I",
+    "KeyO": "O", "KeyP": "P", "BracketLeft": "Ư", "BracketRight": "Ơ", "KeyA": "A", "KeyS": "S", "KeyD": "D",
+    "KeyF": "F", "KeyG": "G", "KeyH": "H", "KeyJ": "J", "KeyK": "K", "KeyL": "L", "Semicolon": [";", ":"],
+    "Quote": ["'", "\""], "KeyZ": "Z", "KeyX": "X", "KeyC": "C", "KeyV": "V", "KeyB": "B", "KeyN": "N",
+    "KeyM": "M", "Comma": [",", "<"], "Period": [".", ">"], "Slash": ["/", "?"], "Backslash": ["\\", "|"]
+  }
+}

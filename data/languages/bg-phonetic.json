@@ -1,0 +1,18 @@
+{
+  "id": "bg-phonetic",
+  "name": "Bulgarian, phonetic",
+  "nameSr": "bugarski, fonetski",
+  "form": "iso",
+  "source": "xkeyboard-config: bg(phonetic)",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": "Ч", "Digit1": ["1", "!"], "Digit2": ["2", "@"], "Digit3": ["3", "№"], "Digit4": ["4", "$"], "Digit5": ["5", "%"], "Digit6": ["6", "€"],
+    "Digit7": ["7", "§"], "Digit8": ["8", "*"], "Digit9": ["9", "("], "Digit0": ["0", ")"], "Minus": ["-", "–"], "Equal": ["=", "+"], "KeyQ": "Я",
+    "KeyW": "В", "KeyE": "Е", "KeyR": "Р", "KeyT": "Т", "KeyY": "Ъ", "KeyU": "У", "KeyI": "И",
+    "KeyO": "О", "KeyP": "П", "BracketLeft": "Ш", "BracketRight": "Щ", "KeyA": "А", "KeyS": "С", "KeyD": "Д",
+    "KeyF": "Ф", "KeyG": "Г", "KeyH": "Х", "KeyJ": "Й", "KeyK": "К", "KeyL": "Л", "Semicolon": [";", ":"],
+    "Quote": ["'", "\""], "KeyZ": "З", "KeyX": ["ь", "ѝ"], "KeyC": "Ц", "KeyV": "Ж", "KeyB": "Б", "KeyN": "Н",
+    "KeyM": "М", "Comma": [",", "„"], "Period": [".", "“"], "Slash": ["/", "?"], "Backslash": "Ю", "IntlBackslash": "Ѝ"
+  }
+}

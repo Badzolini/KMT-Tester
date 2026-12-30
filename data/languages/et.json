@@ -1,0 +1,17 @@
+{
+  "id": "et",
+  "name": "Amharic",
+  "nameSr": "amharski",
+  "form": "ansi",
+  "source": "xkeyboard-config: et",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Digit1": ["፩", "፲"], "Digit2": ["፪", "፳"], "Digit3": ["፫", "፴"], "Digit4": ["፬", "፵"], "Digit5": ["፭", "፶"], "Digit6": ["፮", "፷"], "Digit7": ["፯", "፸"],
+    "Digit8": ["፰", "፹"], "Digit9": ["፱", "፺"], "Digit0": ["፻", "፼"], "Minus": ["-", "_"], "Equal": ["=", "+"], "KeyQ": ["ቀ", "ቐ"], "KeyW": "ወ",
+    "KeyR": "ረ", "KeyT": ["ተ", "ጠ"], "KeyY": "የ", "KeyP": ["ፐ", "ጰ"], "BracketLeft": ["ፀ", "ጸ"], "BracketRight": ["ጨ", "ኀ"], "KeyS": ["ሰ", "ሠ"],
+    "KeyD": ["ደ", "ዸ"], "KeyF": "ፈ", "KeyG": ["ገ", "ጘ"], "KeyH": ["ሀ", "ሐ"], "KeyJ": "ጀ", "KeyK": ["ከ", "ኸ"], "KeyL": "ለ",
+    "Semicolon": ["።", "፡"], "Quote": ["፦", "፥"], "KeyZ": ["ዘ", "ዠ"], "KeyX": ["አ", "ዐ"], "KeyC": "ቸ", "KeyV": ["ሸ", "ቨ"], "KeyB": "በ",
+    "KeyN": ["ነ", "ኘ"], "KeyM": "መ", "Comma": "፣", "Period": "፤", "Slash": ["፧", "?"], "Backslash": ["", "‐"]
+  }
+}

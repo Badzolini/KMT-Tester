@@ -1,0 +1,18 @@
+{
+  "id": "bt",
+  "name": "Dzongkha",
+  "nameSr": "dzongkha",
+  "form": "ansi",
+  "source": "xkeyboard-config: bt",
+  "license": "MIT",
+  "latin": true,
+  "letters": {
+    "Backquote": ["༉", "༊"], "Digit1": ["༡", "༄"], "Digit2": ["༢", "༅"], "Digit3": ["༣", "༆"], "Digit4": ["༤", "཈"], "Digit5": ["༥", "༎"], "Digit6": ["༦", "༈"],
+    "Digit7": ["༧", "༸"], "Digit8": ["༨", "༴"], "Digit9": ["༩", "༼"], "Digit0": ["༠", "༽"], "Minus": ["༔", "ཿ"], "Equal": ["།", "༑"], "KeyQ": ["ཀ", "ྐ"],
+    "KeyW": ["ཁ", "ྑ"], "KeyE": ["ག", "ྒ"], "KeyR": ["ང", "ྔ"], "KeyT": ["◌ི", "◌ྀ"], "KeyY": ["◌ུ", "◌྄"], "KeyU": ["◌ེ", "◌ཻ"], "KeyI": ["◌ོ", "◌ཽ"],
+    "KeyO": ["ཅ", "ྕ"], "KeyP": ["ཆ", "ྖ"], "BracketLeft": ["ཇ", "ྗ"], "BracketRight": ["ཉ", "ྙ"], "KeyA": ["ཏ", "ྟ"], "KeyS": ["ཐ", "ྠ"], "KeyD": ["ད", "ྡ"],
+    "KeyF": ["ན", "ྣ"], "KeyG": ["པ", "ྤ"], "KeyH": ["ཕ", "ྥ"], "KeyJ": ["བ", "ྦ"], "KeyK": ["མ", "ྨ"], "KeyL": ["ཙ", "ྩ"], "Semicolon": ["ཚ", "ྪ"],
+    "Quote": ["ཛ", "ྫ"], "KeyZ": ["ཞ", "ྮ"], "KeyX": ["ཟ", "ྯ"], "KeyC": ["འ", "◌ཱ"], "KeyV": ["ཡ", "ྱ"], "KeyB": ["ར", "ྲ"], "KeyN": ["ལ", "ླ"],
+    "KeyM": ["ཤ", "ྴ"], "Comma": ["ས", "ྶ"], "Period": ["ཧ", "ྷ"], "Slash": ["ཨ", "ྸ"], "Backslash": ["ཝ", "ྭ"]
+  }
+}
