@@ -2,6 +2,7 @@
   "id": "tr-f",
   "name": "Turkish F",
   "nameSr": "turski F",
+  "nameDe": "Türkisch F",
   "form": "iso",
   "source": "xkeyboard-config: tr(f)",
   "license": "MIT",

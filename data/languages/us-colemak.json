@@ -2,6 +2,7 @@
   "id": "us-colemak",
   "name": "English, Colemak",
   "nameSr": "engleski, Colemak",
+  "nameDe": "Englisch, Colemak",
   "form": "ansi",
   "source": "xkeyboard-config: us(colemak)",
   "license": "MIT",

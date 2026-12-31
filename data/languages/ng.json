@@ -2,6 +2,7 @@
   "id": "ng",
   "name": "English (Nigeria)",
   "nameSr": "engleski (Nigerija)",
+  "nameDe": "Englisch (Nigeria)",
   "form": "ansi",
   "source": "xkeyboard-config: ng",
   "license": "MIT",

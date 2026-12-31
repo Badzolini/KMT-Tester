@@ -2,6 +2,7 @@
   "id": "bg",
   "name": "Bulgarian",
   "nameSr": "bugarski",
+  "nameDe": "Bulgarisch",
   "form": "iso",
   "source": "xkeyboard-config: bg",
   "license": "MIT",

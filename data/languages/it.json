@@ -2,6 +2,7 @@
   "id": "it",
   "name": "Italian",
   "nameSr": "italijanski",
+  "nameDe": "Italienisch",
   "form": "iso",
   "source": "xkeyboard-config: it",
   "license": "MIT",

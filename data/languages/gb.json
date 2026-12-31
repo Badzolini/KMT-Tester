@@ -2,6 +2,7 @@
   "id": "gb",
   "name": "English (UK)",
   "nameSr": "engleski (Britanija)",
+  "nameDe": "Englisch (UK)",
   "form": "iso",
   "source": "xkeyboard-config: gb",
   "license": "MIT",

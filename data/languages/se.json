@@ -2,6 +2,7 @@
   "id": "se",
   "name": "Swedish",
   "nameSr": "švedski",
+  "nameDe": "Schwedisch",
   "form": "iso",
   "source": "xkeyboard-config: se",
   "license": "MIT",

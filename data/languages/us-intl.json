@@ -2,6 +2,7 @@
   "id": "us-intl",
   "name": "English (US International)",
   "nameSr": "engleski (US International)",
+  "nameDe": "Englisch (US International)",
   "form": "iso",
   "source": "xkeyboard-config: us(intl)",
   "license": "MIT",

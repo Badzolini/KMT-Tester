@@ -2,6 +2,7 @@
   "id": "ca",
   "name": "French (Canada)",
   "nameSr": "francuski (Kanada)",
+  "nameDe": "Französisch (Kanada)",
   "form": "iso",
   "source": "xkeyboard-config: ca",
   "license": "MIT",

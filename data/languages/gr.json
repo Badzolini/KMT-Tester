@@ -2,6 +2,7 @@
   "id": "gr",
   "name": "Greek",
   "nameSr": "grčki",
+  "nameDe": "Griechisch",
   "form": "iso",
   "source": "xkeyboard-config: gr",
   "license": "MIT",

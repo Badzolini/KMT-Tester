@@ -2,6 +2,7 @@
   "id": "tg",
   "name": "French (Togo)",
   "nameSr": "francuski (Togo)",
+  "nameDe": "Französisch (Togo)",
   "form": "iso",
   "source": "xkeyboard-config: tg",
   "license": "MIT",

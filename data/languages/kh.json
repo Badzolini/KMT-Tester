@@ -2,6 +2,7 @@
   "id": "kh",
   "name": "Khmer (Cambodia)",
   "nameSr": "kmerski",
+  "nameDe": "Khmer",
   "form": "ansi",
   "source": "xkeyboard-config: kh",
   "license": "MIT",

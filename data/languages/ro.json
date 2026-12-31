@@ -2,6 +2,7 @@
   "id": "ro",
   "name": "Romanian",
   "nameSr": "rumunski",
+  "nameDe": "Rumänisch",
   "form": "iso",
   "source": "xkeyboard-config: ro",
   "license": "MIT",

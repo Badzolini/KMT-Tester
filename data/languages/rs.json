@@ -1,7 +1,8 @@
 {
   "id": "rs",
-  "name": "Serbian",
+  "name": "Serbian, Cyrillic",
   "nameSr": "srpski, ćirilica",
+  "nameDe": "Serbisch, kyrillisch",
   "form": "iso",
   "desktopForm": "ansi",
   "source": "xkeyboard-config: rs",

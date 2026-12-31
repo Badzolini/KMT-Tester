@@ -2,6 +2,7 @@
   "id": "sy",
   "name": "Arabic (Syria)",
   "nameSr": "arapski (Sirija)",
+  "nameDe": "Arabisch (Syrien)",
   "form": "ansi",
   "source": "xkeyboard-config: sy",
   "license": "MIT",

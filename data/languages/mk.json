@@ -2,6 +2,7 @@
   "id": "mk",
   "name": "Macedonian",
   "nameSr": "makedonski",
+  "nameDe": "Mazedonisch",
   "form": "iso",
   "source": "xkeyboard-config: mk",
   "license": "MIT",

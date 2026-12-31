@@ -2,6 +2,7 @@
   "id": "mn",
   "name": "Mongolian",
   "nameSr": "mongolski",
+  "nameDe": "Mongolisch",
   "form": "ansi",
   "source": "xkeyboard-config: mn",
   "license": "MIT",

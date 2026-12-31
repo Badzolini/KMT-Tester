@@ -2,6 +2,7 @@
   "id": "et",
   "name": "Amharic",
   "nameSr": "amharski",
+  "nameDe": "Amharisch",
   "form": "ansi",
   "source": "xkeyboard-config: et",
   "license": "MIT",

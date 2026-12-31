@@ -2,6 +2,7 @@
   "id": "mm",
   "name": "Burmese",
   "nameSr": "burmanski",
+  "nameDe": "Birmanisch",
   "form": "ansi",
   "source": "xkeyboard-config: mm",
   "license": "MIT",

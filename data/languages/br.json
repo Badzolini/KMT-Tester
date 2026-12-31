@@ -2,6 +2,7 @@
   "id": "br",
   "name": "Portuguese (Brazil)",
   "nameSr": "portugalski (Brazil)",
+  "nameDe": "Portugiesisch (Brasilien)",
   "form": "abnt2",
   "source": "xkeyboard-config: br",
   "license": "MIT",

@@ -2,6 +2,7 @@
   "id": "is",
   "name": "Icelandic",
   "nameSr": "islandski",
+  "nameDe": "Isländisch",
   "form": "iso",
   "source": "xkeyboard-config: is",
   "license": "MIT",

@@ -2,6 +2,7 @@
   "id": "cn",
   "name": "Chinese",
   "nameSr": "kineski",
+  "nameDe": "Chinesisch",
   "form": "ansi",
   "source": "xkeyboard-config: cn",
   "license": "MIT",

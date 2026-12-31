@@ -2,6 +2,7 @@
   "id": "cm",
   "name": "English (Cameroon)",
   "nameSr": "engleski (Kamerun)",
+  "nameDe": "Englisch (Kamerun)",
   "form": "ansi",
   "source": "xkeyboard-config: cm",
   "license": "MIT",

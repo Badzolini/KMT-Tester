@@ -2,6 +2,7 @@
   "id": "latam",
   "name": "Spanish (Latin American)",
   "nameSr": "španski (Latinska Amerika)",
+  "nameDe": "Spanisch (Lateinamerika)",
   "form": "iso",
   "source": "xkeyboard-config: latam",
   "license": "MIT",

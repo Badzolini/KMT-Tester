@@ -2,6 +2,7 @@
   "id": "ee",
   "name": "Estonian",
   "nameSr": "estonski",
+  "nameDe": "Estnisch",
   "form": "iso",
   "source": "xkeyboard-config: ee",
   "license": "MIT",

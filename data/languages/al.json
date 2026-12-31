@@ -2,6 +2,7 @@
   "id": "al",
   "name": "Albanian",
   "nameSr": "albanski",
+  "nameDe": "Albanisch",
   "form": "iso",
   "source": "xkeyboard-config: al",
   "license": "MIT",

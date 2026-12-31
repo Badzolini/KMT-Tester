@@ -2,6 +2,7 @@
   "id": "vn",
   "name": "Vietnamese",
   "nameSr": "vijetnamski",
+  "nameDe": "Vietnamesisch",
   "form": "ansi",
   "source": "xkeyboard-config: vn",
   "license": "MIT",

@@ -2,6 +2,7 @@
   "id": "ca-multix",
   "name": "Canadian Multilingual",
   "nameSr": "kanadski višejezični",
+  "nameDe": "Kanadisch, mehrsprachig",
   "form": "iso",
   "source": "xkeyboard-config: ca(multix)",
   "license": "MIT",

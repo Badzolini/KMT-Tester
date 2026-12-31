@@ -2,6 +2,7 @@
   "id": "dk",
   "name": "Danish",
   "nameSr": "danski",
+  "nameDe": "Dänisch",
   "form": "iso",
   "source": "xkeyboard-config: dk",
   "license": "MIT",

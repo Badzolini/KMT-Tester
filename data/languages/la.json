@@ -2,6 +2,7 @@
   "id": "la",
   "name": "Lao",
   "nameSr": "laoski",
+  "nameDe": "Laotisch",
   "form": "ansi",
   "source": "xkeyboard-config: la",
   "license": "MIT",

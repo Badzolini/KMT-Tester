@@ -2,6 +2,7 @@
   "id": "ge",
   "name": "Georgian",
   "nameSr": "gruzijski",
+  "nameDe": "Georgisch",
   "form": "ansi",
   "source": "xkeyboard-config: ge",
   "license": "MIT",

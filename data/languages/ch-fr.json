@@ -2,6 +2,7 @@
   "id": "ch-fr",
   "name": "French (Switzerland)",
   "nameSr": "francuski (Švajcarska)",
+  "nameDe": "Französisch (Schweiz)",
   "form": "iso",
   "source": "xkeyboard-config: ch(fr)",
   "license": "MIT",

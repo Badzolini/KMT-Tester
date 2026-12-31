@@ -2,6 +2,7 @@
   "id": "jp",
   "name": "Japanese",
   "nameSr": "japanski",
+  "nameDe": "Japanisch",
   "form": "jis",
   "source": "xkeyboard-config: jp",
   "license": "MIT",

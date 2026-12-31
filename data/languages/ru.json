@@ -2,6 +2,7 @@
   "id": "ru",
   "name": "Russian",
   "nameSr": "ruski",
+  "nameDe": "Russisch",
   "form": "ansi",
   "source": "xkeyboard-config: ru",
   "license": "MIT",

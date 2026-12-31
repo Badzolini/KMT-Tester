@@ -2,6 +2,7 @@
   "id": "si",
   "name": "Slovenian",
   "nameSr": "slovenački",
+  "nameDe": "Slowenisch",
   "form": "iso",
   "source": "xkeyboard-config: si",
   "license": "MIT",

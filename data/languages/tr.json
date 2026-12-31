@@ -2,6 +2,7 @@
   "id": "tr",
   "name": "Turkish",
   "nameSr": "turski",
+  "nameDe": "Türkisch",
   "form": "iso",
   "source": "xkeyboard-config: tr",
   "license": "MIT",

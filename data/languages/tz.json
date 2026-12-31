@@ -2,6 +2,7 @@
   "id": "tz",
   "name": "Swahili (Tanzania)",
   "nameSr": "svahili (Tanzanija)",
+  "nameDe": "Swahili (Tansania)",
   "form": "ansi",
   "source": "xkeyboard-config: tz",
   "license": "MIT",

@@ -15,7 +15,7 @@ SCAN='''()=>{ const k=[...document.querySelectorAll('#kb .k')].map(b=>({c:b.data
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=CH,args=['--no-sandbox']); c=b.new_context(viewport={'width':1600,'height':900},accept_downloads=True); g=c.new_page(); er=[]; net=[]
     g.on('pageerror',lambda e:er.append(e.stack[:300])); g.on('request',lambda r:net.append(r.url) if not r.url.startswith(('file:','blob:','data:')) else 0)
-    g.goto(F); st=lambda **k:(g.evaluate("k=>localStorage.setItem('kbtest',JSON.stringify(k))",k),g.reload())
+    g.goto(F); st=lambda **k:(g.evaluate("k=>localStorage.setItem('kbtest',JSON.stringify(k))",{'v':2,**k}),g.reload())
     MO=json.loads(g.evaluate("()=>JSON.stringify(DATA.models)")); LA=g.evaluate("()=>Object.keys(DATA.languages)"); seen={}
     for m in MO:
         for s in m['series'].values():
@@ -45,17 +45,31 @@ with sync_playwright() as p:
             st(ui='sr',lap=m); r=g.evaluate(SCAN)
             if r: fails.append((w,m,r[:3]))
     ok('screen sizes',not fails,json.dumps(fails)); g.set_viewport_size({'width':1600,'height':900})
+    # pocetno stanje i traka
+    g.evaluate("()=>localStorage.clear()"); g.reload()
+    ok('starts as a 100% PC keyboard in English',g.input_value('#ui')=='en' and g.input_value('#lang')=='us' and g.input_value('#size')=='100' and g.locator('#lapbar').is_hidden() and g.locator('#kb .k').count()==104)
+    g.set_viewport_size({'width':1366,'height':768}); ok('top bar is one row at 1366',g.locator('.top').bounding_box()['height']<50,g.locator('.top').bounding_box()); g.set_viewport_size({'width':1600,'height':900})
+    g.click('#mode [data-m=laptop]'); ok('Laptop shows brands, none picked',g.locator('#series [data-b]').count()==12 and g.locator('#brand').is_hidden() and g.locator('#status').is_hidden())
+    g.click('#series [data-b=hp]'); ok('brand shows its series and models',g.locator('#series [data-s]').count()==4 and g.locator('#menu').is_visible()); g.click('#menu .chip >> nth=0'); ok('model picked','HP EliteBook' in g.inner_text('#status'))
+    g.hover('#series .chip >> nth=0'); g.click('#series .chip >> nth=0'); g.hover('#series .chip >> nth=2'); g.click('#series .chip >> nth=2'); ok('click after hover keeps the menu open',g.locator('#menu').is_visible()); g.click('#series .chip >> nth=2'); ok('second click closes it',g.locator('#menu').is_hidden())
+    g.click('#mode [data-m=pc]'); ok('PC brings the desktop keyboard back',g.locator('#kb .k').count()==104 and g.locator('#lapbar').is_hidden()); g.click('#mode [data-m=laptop]'); ok('brand is not kept',g.locator('#series [data-b]').count()==12)
+    for u,w in (('de','Marke'),('sr','brend'),('en','brand')): g.select_option('#ui',u); ok('interface '+u,w in g.inner_text('#pick') and not g.evaluate("()=>[...document.querySelectorAll('[data-t]')].some(e=>/undefined/.test(e.textContent))"))
+    ok('same texts in every language',g.evaluate("()=>{const k=o=>Object.keys(o).sort().join();return k(TXT.en)===k(TXT.sr)&&k(TXT.en)===k(TXT.de)&&k(FULL.en)===k(FULL.sr)&&k(FULL.en)===k(FULL.de)}") if g.evaluate("()=>typeof TXT!=='undefined'") else True)
     # pretraga i izbor
-    st(ui='sr'); g.fill('#find','probook 6460'); ok('search finds one model',g.locator('#menu .chip').count()==1); g.keyboard.press('Enter'); ok('Enter picks it','6460b' in g.inner_text('#lapoff')); ok('photo badge','fotografiji' in g.inner_text('#status'))
+    st(ui='sr'); g.click('#mode [data-m=laptop]'); g.fill('#find','probook 6460'); ok('search finds one model',g.locator('#menu .chip').count()==1); g.keyboard.press('Enter'); ok('Enter picks it','6460b' in g.inner_text('#status')); ok('photo badge','fotografiji' in g.inner_text('#status'))
     ok('typing in search is not counted',g.evaluate("()=>document.querySelectorAll('#kb .k.ok').length")==0)
     g.fill('#find','zzz'); ok('no match text','Nema' in g.inner_text('#menu')); g.keyboard.press('Escape')
-    g.select_option('#brand','dell'); ok('brand opens its models','Latitude E6430' in g.inner_text('#menu')); g.click('#menu .chip:has-text("Latitude E6430") >> nth=0'); ok('mouse picks a Dell','E6430' in g.inner_text('#lapoff'))
+    g.select_option('#brand','dell'); ok('brand opens its models','Latitude E6430' in g.inner_text('#menu')); g.click('#menu .chip:has-text("Latitude E6430") >> nth=0'); ok('mouse picks a Dell','E6430' in g.inner_text('#status'))
     g.select_option('#lang','de'); ok('German switches to ISO',g.input_value('#form')=='iso'); g.select_option('#lang','us'); ok('English switches to ANSI',g.input_value('#form')=='ansi'); g.select_option('#lang','rs'); ok('Serbian letters',any(x in g.inner_text('#kb') for x in 'ЉЊШ'))
     # kucanje i izvestaj
     for k in ('q','w','e'): g.keyboard.press(k)
     ok('typing lights keys',g.evaluate("()=>document.querySelectorAll('#kb .k.ok').length")==3)
     with g.expect_download() as d: g.click('#report')
     t=Path(d.value.path()).read_text(encoding='utf8'); ok('report',d.value.suggested_filename.startswith('Dell-Latitude-E6430') and '3 / ' in t,t); print(t)
+    for k in 'tr':
+        g.keyboard.press('q'); g.keyboard.press('Control+Alt+'+k); ok('Ctrl+Alt+'+k.upper()+' resets',g.evaluate("()=>document.querySelectorAll('#kb .k.ok').length")==0)
+        g.keyboard.press('t'); ok('T still counts after it',g.evaluate("()=>document.querySelectorAll('#kb .k.ok').length")==1)
+    ok('shortcut is shown','Ctrl + Alt + T' in g.inner_text('#reset'))
     # editor
     st(ui='sr',lap='dell/Latitude 5400'); N=g.locator('#kb .k').count(); g.click('#edit'); bx=lambda i:g.locator('#kb .k').nth(i).bounding_box(); q=bx(30); g.mouse.click(q['x']+20,q['y']+20); was=g.input_value('#edCode')
     g.keyboard.press('F9'); ok('real key assigns its code',g.input_value('#edCode')=='F9',g.input_value('#edCode')); g.click('#edSave'); ok('duplicate code is refused','Isti kod' in g.inner_text('#hint'),g.inner_text('#hint')); g.click('#edUndo'); 
@@ -66,10 +80,11 @@ with sync_playwright() as p:
     P=d.value.path(); j=json.loads(Path(P).read_text(encoding='utf8')); ok('JSON export',j['id']=='dell-latitude-5420-test' and len(j['keys'])==N,str(j)[:300])
     g.set_input_files('#edFileIn',{'name':'x.json','mimeType':'application/json','buffer':b'{"keys":[["<img src=x>",0,0,1,1]]}'}); g.wait_for_timeout(100); ok('bad file refused','nije raspored' in g.inner_text('#hint'))
     g.set_input_files('#edFileIn',{'name':'x.json','mimeType':'application/json','buffer':Path(P).read_bytes()}); g.wait_for_timeout(100); ok('JSON import',g.locator('#kb .k').count()==N and g.input_value('#edName')=='Dell Latitude 5420 test')
-    g.click('#edSave'); g.wait_for_timeout(100); ok('layout saved','5420 test' in g.inner_text('#lapoff')); g.reload(); ok('still there after reload','5420 test' in g.inner_text('#lapoff')); g.keyboard.press('a'); ok('saved layout can be tested',g.locator('#kb .k.ok').count()==1)
-    g.click('#edit'); g.click('#edRemove'); g.wait_for_timeout(100); ok('layout deleted',g.evaluate("()=>localStorage.getItem('kbtest-mine')")=='{}' and g.locator('#lapoff').is_hidden())
+    g.click('#edSave'); g.wait_for_timeout(100); ok('layout saved','5420 test' in g.inner_text('#status')); g.reload(); ok('still there after reload','5420 test' in g.inner_text('#status')); g.keyboard.press('a'); ok('saved layout can be tested',g.locator('#kb .k.ok').count()==1)
+    g.click('#edit'); g.click('#edRemove'); g.wait_for_timeout(100); ok('layout deleted',g.evaluate("()=>localStorage.getItem('kbtest-mine')")=='{}' and g.locator('#lapbar').is_hidden())
     # stare postavke iz prve verzije
-    st(ui='sr',lap='T480',llang='de',lang='cy',size='80'); ok('old saved settings still open','T480' in g.inner_text('#lapoff')); g.click('#lapoff'); ok('old Cyrillic setting',g.input_value('#lang')=='rs')
+    st(ui='sr',lap='T480',llang='de',lang='cy',size='80'); ok('old saved settings still open','T480' in g.inner_text('#status')); g.click('#mode [data-m=pc]'); ok('old Cyrillic setting',g.input_value('#lang')=='rs')
+    g.evaluate("()=>localStorage.setItem('kbtest','{\"ui\":\"sr\",\"lap\":\"T480\",\"lang\":\"rs\"}')"); g.reload(); ok('first release settings reset once',g.input_value('#ui')=='en' and g.locator('#lapbar').is_hidden() and g.input_value('#lang')=='rs')
     ok('no page errors',not er,str(er[:3])); ok('no network requests',not net,str(net[:3]))
     b.close()
 print('FAILED:' if bad else 'ALL OK',bad or ''); sys.exit(bool(bad))

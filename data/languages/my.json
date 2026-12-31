@@ -2,6 +2,7 @@
   "id": "my",
   "name": "Malay (Jawi, Arabic Keyboard)",
   "nameSr": "malajski (džavi)",
+  "nameDe": "Malaiisch (Jawi)",
   "form": "ansi",
   "source": "xkeyboard-config: my",
   "license": "MIT",

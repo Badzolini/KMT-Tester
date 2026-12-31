@@ -2,6 +2,7 @@
   "id": "ir",
   "name": "Persian",
   "nameSr": "persijski",
+  "nameDe": "Persisch",
   "form": "ansi",
   "source": "xkeyboard-config: ir",
   "license": "MIT",

@@ -2,6 +2,7 @@
   "id": "bw",
   "name": "Tswana",
   "nameSr": "cvana",
+  "nameDe": "Tswana",
   "form": "ansi",
   "source": "xkeyboard-config: bw",
   "license": "MIT",

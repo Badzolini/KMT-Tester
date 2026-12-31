@@ -2,6 +2,7 @@
   "id": "lv",
   "name": "Latvian",
   "nameSr": "letonski",
+  "nameDe": "Lettisch",
   "form": "iso",
   "source": "xkeyboard-config: lv",
   "license": "MIT",

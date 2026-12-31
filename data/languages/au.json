@@ -2,6 +2,7 @@
   "id": "au",
   "name": "English (Australia)",
   "nameSr": "engleski (Australija)",
+  "nameDe": "Englisch (Australien)",
   "form": "ansi",
   "source": "xkeyboard-config: au",
   "license": "MIT",

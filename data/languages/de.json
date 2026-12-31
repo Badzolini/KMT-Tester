@@ -2,6 +2,7 @@
   "id": "de",
   "name": "German",
   "nameSr": "nemački",
+  "nameDe": "Deutsch",
   "form": "iso",
   "source": "xkeyboard-config: de",
   "license": "MIT",

@@ -2,6 +2,7 @@
   "id": "il",
   "name": "Hebrew",
   "nameSr": "hebrejski",
+  "nameDe": "Hebräisch",
   "form": "ansi",
   "source": "xkeyboard-config: il",
   "license": "MIT",

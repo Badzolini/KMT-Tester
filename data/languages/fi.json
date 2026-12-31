@@ -2,6 +2,7 @@
   "id": "fi",
   "name": "Finnish",
   "nameSr": "finski",
+  "nameDe": "Finnisch",
   "form": "iso",
   "source": "xkeyboard-config: fi",
   "license": "MIT",

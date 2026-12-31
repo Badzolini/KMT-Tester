@@ -2,6 +2,7 @@
   "id": "md",
   "name": "Moldavian",
   "nameSr": "moldavski",
+  "nameDe": "Moldauisch",
   "form": "iso",
   "source": "xkeyboard-config: md",
   "license": "MIT",

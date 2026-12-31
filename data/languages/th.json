@@ -2,6 +2,7 @@
   "id": "th",
   "name": "Thai",
   "nameSr": "tajlandski",
+  "nameDe": "Thailändisch",
   "form": "ansi",
   "source": "xkeyboard-config: th",
   "license": "MIT",

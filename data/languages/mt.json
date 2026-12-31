@@ -2,6 +2,7 @@
   "id": "mt",
   "name": "Maltese",
   "nameSr": "malteški",
+  "nameDe": "Maltesisch",
   "form": "iso",
   "source": "xkeyboard-config: mt",
   "license": "MIT",

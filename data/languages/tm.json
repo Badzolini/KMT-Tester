@@ -2,6 +2,7 @@
   "id": "tm",
   "name": "Turkmen",
   "nameSr": "turkmenski",
+  "nameDe": "Turkmenisch",
   "form": "ansi",
   "source": "xkeyboard-config: tm",
   "license": "MIT",

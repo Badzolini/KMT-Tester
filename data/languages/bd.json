@@ -2,6 +2,7 @@
   "id": "bd",
   "name": "Bangla",
   "nameSr": "bengalski",
+  "nameDe": "Bengalisch",
   "form": "ansi",
   "source": "xkeyboard-config: bd",
   "license": "MIT",

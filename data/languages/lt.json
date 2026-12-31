@@ -2,6 +2,7 @@
   "id": "lt",
   "name": "Lithuanian",
   "nameSr": "litvanski",
+  "nameDe": "Litauisch",
   "form": "iso",
   "source": "xkeyboard-config: lt",
   "license": "MIT",

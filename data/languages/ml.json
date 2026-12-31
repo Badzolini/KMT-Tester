@@ -2,6 +2,7 @@
   "id": "ml",
   "name": "Bambara",
   "nameSr": "bambara",
+  "nameDe": "Bambara",
   "form": "iso",
   "source": "xkeyboard-config: ml",
   "license": "MIT",

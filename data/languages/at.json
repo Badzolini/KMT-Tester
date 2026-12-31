@@ -2,6 +2,7 @@
   "id": "at",
   "name": "German (Austria)",
   "nameSr": "nemački (Austrija)",
+  "nameDe": "Deutsch (Österreich)",
   "form": "iso",
   "source": "xkeyboard-config: at",
   "license": "MIT",

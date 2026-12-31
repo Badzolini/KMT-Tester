@@ -2,6 +2,7 @@
   "id": "ua",
   "name": "Ukrainian",
   "nameSr": "ukrajinski",
+  "nameDe": "Ukrainisch",
   "form": "iso",
   "source": "xkeyboard-config: ua",
   "license": "MIT",

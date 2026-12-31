@@ -2,6 +2,7 @@
   "id": "lk",
   "name": "Sinhala (phonetic)",
   "nameSr": "sinhala",
+  "nameDe": "Singhalesisch",
   "form": "ansi",
   "source": "xkeyboard-config: lk",
   "license": "MIT",

@@ -2,6 +2,7 @@
   "id": "tj",
   "name": "Tajik",
   "nameSr": "tadžički",
+  "nameDe": "Tadschikisch",
   "form": "ansi",
   "source": "xkeyboard-config: tj",
   "license": "MIT",

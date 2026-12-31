@@ -2,6 +2,7 @@
   "id": "pt",
   "name": "Portuguese",
   "nameSr": "portugalski",
+  "nameDe": "Portugiesisch",
   "form": "iso",
   "source": "xkeyboard-config: pt",
   "license": "MIT",

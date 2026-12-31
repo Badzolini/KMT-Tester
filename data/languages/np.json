@@ -2,6 +2,7 @@
   "id": "np",
   "name": "Nepali",
   "nameSr": "nepalski",
+  "nameDe": "Nepalesisch",
   "form": "ansi",
   "source": "xkeyboard-config: np",
   "license": "MIT",

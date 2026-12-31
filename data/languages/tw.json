@@ -2,6 +2,7 @@
   "id": "tw",
   "name": "Taiwanese",
   "nameSr": "tajvanski",
+  "nameDe": "Taiwanisch",
   "form": "ansi",
   "source": "xkeyboard-config: tw",
   "license": "MIT",

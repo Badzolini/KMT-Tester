@@ -2,7 +2,9 @@
 
 One HTML file that tests a laptop or desktop keyboard, its touchpad or mouse, and its pointing stick. It works offline, has no ads, and sends nothing anywhere. Put it on a USB stick and open it in a browser.
 
-**Use it:** download [`dist/keyboard-tester.html`](dist/keyboard-tester.html) and open it. Chrome and Edge catch the most keys, because in full screen they can also hold Alt+Tab and the Windows key.
+### [▶ Open the tester](https://badzolini.github.io/KMT-Tester/dist/keyboard-tester.html)
+
+**Offline:** open [`dist/keyboard-tester.html`](dist/keyboard-tester.html), click **Download raw file**, then open the downloaded file. Chrome and Edge catch the most keys, because in full screen they can also hold Alt+Tab and the Windows key.
 
 ## What it does
 
@@ -13,7 +15,7 @@ One HTML file that tests a laptop or desktop keyboard, its touchpad or mouse, an
 - Saves a text report for the customer.
 - Lets you draw a keyboard that is missing, by pressing its real keys, and export it as JSON.
 
-The interface is in Serbian and English.
+It starts with a full size PC keyboard in English. Switch to **Laptop** to pick a brand and a model. The interface is in English, Serbian and German.
 
 ## What is inside
 

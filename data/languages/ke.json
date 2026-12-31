@@ -2,6 +2,7 @@
   "id": "ke",
   "name": "Swahili (Kenya)",
   "nameSr": "svahili (Kenija)",
+  "nameDe": "Swahili (Kenia)",
   "form": "ansi",
   "source": "xkeyboard-config: ke",
   "license": "MIT",

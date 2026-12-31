@@ -2,6 +2,7 @@
   "id": "sn",
   "name": "Wolof",
   "nameSr": "volof",
+  "nameDe": "Wolof",
   "form": "iso",
   "source": "xkeyboard-config: sn",
   "license": "MIT",

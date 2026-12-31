@@ -2,6 +2,7 @@
   "id": "cz",
   "name": "Czech",
   "nameSr": "češki",
+  "nameDe": "Tschechisch",
   "form": "iso",
   "source": "xkeyboard-config: cz",
   "license": "MIT",

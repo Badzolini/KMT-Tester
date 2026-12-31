@@ -2,6 +2,7 @@
   "id": "iq",
   "name": "Arabic (Iraq)",
   "nameSr": "arapski (Irak)",
+  "nameDe": "Arabisch (Irak)",
   "form": "ansi",
   "source": "xkeyboard-config: iq",
   "license": "MIT",

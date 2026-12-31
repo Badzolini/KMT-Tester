@@ -2,6 +2,7 @@
   "id": "hu",
   "name": "Hungarian",
   "nameSr": "mađarski",
+  "nameDe": "Ungarisch",
   "form": "iso",
   "source": "xkeyboard-config: hu",
   "license": "MIT",

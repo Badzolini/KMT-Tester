@@ -2,6 +2,7 @@
   "id": "gh",
   "name": "English (Ghana)",
   "nameSr": "engleski (Gana)",
+  "nameDe": "Englisch (Ghana)",
   "form": "ansi",
   "source": "xkeyboard-config: gh",
   "license": "MIT",

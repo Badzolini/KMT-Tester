@@ -2,6 +2,7 @@
   "id": "uz",
   "name": "Uzbek",
   "nameSr": "uzbečki",
+  "nameDe": "Usbekisch",
   "form": "ansi",
   "source": "xkeyboard-config: uz",
   "license": "MIT",

@@ -2,6 +2,7 @@
   "id": "ba",
   "name": "Bosnian",
   "nameSr": "bosanski",
+  "nameDe": "Bosnisch",
   "form": "iso",
   "source": "xkeyboard-config: ba",
   "license": "MIT",

@@ -2,6 +2,7 @@
   "id": "pk",
   "name": "Urdu (Pakistan)",
   "nameSr": "urdu",
+  "nameDe": "Urdu",
   "form": "ansi",
   "source": "xkeyboard-config: pk",
   "license": "MIT",

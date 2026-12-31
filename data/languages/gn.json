@@ -2,6 +2,7 @@
   "id": "gn",
   "name": "N'Ko (AZERTY)",
   "nameSr": "n’ko",
+  "nameDe": "N’Ko",
   "form": "iso",
   "source": "xkeyboard-config: gn",
   "license": "MIT",

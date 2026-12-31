@@ -2,6 +2,7 @@
   "id": "me",
   "name": "Montenegrin",
   "nameSr": "crnogorski",
+  "nameDe": "Montenegrinisch",
   "form": "iso",
   "source": "xkeyboard-config: me",
   "license": "MIT",

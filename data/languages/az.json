@@ -2,6 +2,7 @@
   "id": "az",
   "name": "Azerbaijani",
   "nameSr": "azerbejdžanski",
+  "nameDe": "Aserbaidschanisch",
   "form": "ansi",
   "source": "xkeyboard-config: az",
   "license": "MIT",

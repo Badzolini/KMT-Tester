@@ -2,6 +2,7 @@
   "id": "no",
   "name": "Norwegian",
   "nameSr": "norveški",
+  "nameDe": "Norwegisch",
   "form": "iso",
   "source": "xkeyboard-config: no",
   "license": "MIT",

@@ -2,6 +2,7 @@
   "id": "us-dvorak",
   "name": "English, Dvorak",
   "nameSr": "engleski, Dvorak",
+  "nameDe": "Englisch, Dvorak",
   "form": "ansi",
   "source": "xkeyboard-config: us(dvorak)",
   "license": "MIT",

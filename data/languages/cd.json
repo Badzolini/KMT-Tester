@@ -2,6 +2,7 @@
   "id": "cd",
   "name": "French (Democratic Republic of the Congo)",
   "nameSr": "francuski (Kongo)",
+  "nameDe": "Französisch (Kongo)",
   "form": "iso",
   "source": "xkeyboard-config: cd",
   "license": "MIT",

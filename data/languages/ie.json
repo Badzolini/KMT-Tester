@@ -2,6 +2,7 @@
   "id": "ie",
   "name": "Irish",
   "nameSr": "irski",
+  "nameDe": "Irisch",
   "form": "iso",
   "source": "xkeyboard-config: ie",
   "license": "MIT",

@@ -2,6 +2,7 @@
   "id": "za",
   "name": "English (South Africa)",
   "nameSr": "engleski (Južna Afrika)",
+  "nameDe": "Englisch (Südafrika)",
   "form": "ansi",
   "source": "xkeyboard-config: za",
   "license": "MIT",

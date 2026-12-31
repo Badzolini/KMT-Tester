@@ -2,6 +2,7 @@
   "id": "other",
   "brand": "Other",
   "nameSr": "Drugi laptop",
+  "nameDe": "Anderer Laptop",
   "series": {
     "Any laptop": [
       {"years": "13\"", "keyboard": "generic-13", "pad": "none", "status": "estimate", "models": ["Small laptop, no Home and End"]},

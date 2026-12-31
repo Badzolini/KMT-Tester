@@ -2,6 +2,7 @@
   "id": "cz-qwerty",
   "name": "Czech, QWERTY",
   "nameSr": "češki, QWERTY",
+  "nameDe": "Tschechisch, QWERTY",
   "form": "iso",
   "source": "xkeyboard-config: cz(qwerty)",
   "license": "MIT",

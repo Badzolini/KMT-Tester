@@ -2,6 +2,7 @@
   "id": "fo",
   "name": "Faroese",
   "nameSr": "farski",
+  "nameDe": "Färöisch",
   "form": "iso",
   "source": "xkeyboard-config: fo",
   "license": "MIT",

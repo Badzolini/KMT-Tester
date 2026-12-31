@@ -2,6 +2,7 @@
   "id": "fr-bepo",
   "name": "French, BÉPO",
   "nameSr": "francuski, BÉPO",
+  "nameDe": "Französisch, BÉPO",
   "form": "iso",
   "source": "xkeyboard-config: fr(bepo)",
   "license": "MIT",

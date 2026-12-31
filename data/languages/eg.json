@@ -2,6 +2,7 @@
   "id": "eg",
   "name": "Arabic (Egypt)",
   "nameSr": "arapski (Egipat)",
+  "nameDe": "Arabisch (Ägypten)",
   "form": "ansi",
   "source": "xkeyboard-config: eg",
   "license": "MIT",

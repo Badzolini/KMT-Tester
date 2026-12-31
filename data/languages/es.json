@@ -2,6 +2,7 @@
   "id": "es",
   "name": "Spanish",
   "nameSr": "španski",
+  "nameDe": "Spanisch",
   "form": "iso",
   "source": "xkeyboard-config: es",
   "license": "MIT",

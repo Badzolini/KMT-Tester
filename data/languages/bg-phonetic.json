@@ -2,6 +2,7 @@
   "id": "bg-phonetic",
   "name": "Bulgarian, phonetic",
   "nameSr": "bugarski, fonetski",
+  "nameDe": "Bulgarisch, phonetisch",
   "form": "iso",
   "source": "xkeyboard-config: bg(phonetic)",
   "license": "MIT",

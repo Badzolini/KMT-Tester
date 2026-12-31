@@ -2,6 +2,7 @@
   "id": "mv",
   "name": "Dhivehi",
   "nameSr": "dhivehi",
+  "nameDe": "Dhivehi",
   "form": "ansi",
   "source": "xkeyboard-config: mv",
   "license": "MIT",

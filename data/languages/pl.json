@@ -2,6 +2,7 @@
   "id": "pl",
   "name": "Polish",
   "nameSr": "poljski",
+  "nameDe": "Polnisch",
   "form": "ansi",
   "source": "xkeyboard-config: pl",
   "license": "MIT",

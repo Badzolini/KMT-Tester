@@ -2,6 +2,7 @@
   "id": "us-workman",
   "name": "English, Workman",
   "nameSr": "engleski, Workman",
+  "nameDe": "Englisch, Workman",
   "form": "ansi",
   "source": "xkeyboard-config: us(workman)",
   "license": "MIT",

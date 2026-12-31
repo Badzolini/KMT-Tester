@@ -2,6 +2,7 @@
   "id": "hr",
   "name": "Croatian",
   "nameSr": "hrvatski",
+  "nameDe": "Kroatisch",
   "form": "iso",
   "source": "xkeyboard-config: hr",
   "license": "MIT",

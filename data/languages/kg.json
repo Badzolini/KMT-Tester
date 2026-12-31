@@ -2,6 +2,7 @@
   "id": "kg",
   "name": "Kyrgyz",
   "nameSr": "kirgiski",
+  "nameDe": "Kirgisisch",
   "form": "ansi",
   "source": "xkeyboard-config: kg",
   "license": "MIT",

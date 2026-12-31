@@ -2,6 +2,7 @@
   "id": "dz",
   "name": "Berber (Algeria, Latin)",
   "nameSr": "berberski (Alžir)",
+  "nameDe": "Berberisch (Algerien)",
   "form": "iso",
   "source": "xkeyboard-config: dz",
   "license": "MIT",

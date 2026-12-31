@@ -2,6 +2,7 @@
   "id": "epo",
   "name": "Esperanto",
   "nameSr": "esperanto",
+  "nameDe": "Esperanto",
   "form": "ansi",
   "source": "xkeyboard-config: epo",
   "license": "MIT",

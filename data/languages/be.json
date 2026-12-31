@@ -2,6 +2,7 @@
   "id": "be",
   "name": "Belgian",
   "nameSr": "belgijski",
+  "nameDe": "Belgisch",
   "form": "iso",
   "source": "xkeyboard-config: be",
   "license": "MIT",

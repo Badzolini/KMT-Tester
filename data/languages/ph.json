@@ -2,6 +2,7 @@
   "id": "ph",
   "name": "Filipino",
   "nameSr": "filipinski",
+  "nameDe": "Filipino",
   "form": "ansi",
   "source": "xkeyboard-config: ph",
   "license": "MIT",

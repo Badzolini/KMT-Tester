@@ -5,11 +5,11 @@ Data includes work from: pop-os/keyboard-configurator (GPL-3.0-or-later), tuxedo
 asusctl (MPL-2.0, converted), QMK and Framework firmware (GPL-2.0-or-later), xkeyboard-config (MIT and similar),
 SzaZo-Halycomp/keyboard_tester (MIT, Copyright (c) 2026 SzaZo-Halycomp). Full texts are in LICENSES/ of the project.
 -->
-<html lang="sr-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tester tastature i miša</title>
+<title>Keyboard and mouse tester</title>
 <style>
 /*CSS*/
 </style>
@@ -17,20 +17,22 @@ SzaZo-Halycomp/keyboard_tester (MIT, Copyright (c) 2026 SzaZo-Halycomp). Full te
 <body>
 <main id="page">
   <div class="top">
-    <label><span data-t="layout"></span><select id="size"></select></label>
+    <div class="seg" id="mode" role="group"><button type="button" tabindex="-1" data-m="pc">PC</button><button type="button" tabindex="-1" data-m="laptop">Laptop</button></div>
+    <label id="pc"><span data-t="layout"></span><select id="size"></select></label>
     <label><span data-t="letters"></span><select id="lang"></select></label>
     <label><span data-t="form"></span><select id="form"><option value="ansi">ANSI</option><option value="iso">ISO</option><option value="jis">JIS</option><option value="abnt2">ABNT2</option></select></label>
-    <label><span data-t="uiLang"></span><select id="ui"><option value="sr">Srpski</option><option value="en">English</option></select></label>
     <button class="btn" id="media" type="button" data-t="media"></button>
-    <button class="btn" id="edit" type="button" data-t="edit"></button>
-    <button class="btn" id="report" type="button" data-t="report"></button>
-    <button class="btn" id="full" type="button"></button>
+    <div class="tools">
+      <button class="btn" id="edit" type="button" data-t="edit"></button>
+      <button class="btn" id="report" type="button" data-t="report"></button>
+      <button class="btn" id="full" type="button"></button>
+      <select id="ui"><option value="en">English</option><option value="sr">Srpski</option><option value="de">Deutsch</option></select>
+    </div>
   </div>
 
-  <div class="lapbar" id="lapbar">
-    <span data-t="laptop"></span><select id="brand" aria-label="Brand"></select><div id="series"></div><input type="search" id="find" autocomplete="off" spellcheck="false">
-    <span class="mark" id="status" hidden></span>
-    <button class="btn" id="lapoff" type="button" hidden><span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+  <div class="lapbar" id="lapbar" hidden>
+    <span id="pick" data-t="pickB"></span><select id="brand" hidden></select><div id="series"></div><input type="search" id="find" autocomplete="off" spellcheck="false">
+    <span class="mark" id="status" hidden><b></b><span></span></span>
     <div class="menu" id="menu" hidden></div>
   </div>
 
@@ -84,6 +86,7 @@ SzaZo-Halycomp/keyboard_tester (MIT, Copyright (c) 2026 SzaZo-Halycomp). Full te
       <h2 data-t="issues"></h2>
       <ul id="issues"></ul>
       <p class="sens" data-t="sens"></p>
+      <p class="sens" id="reset"></p>
     </section>
     <section class="extra" id="extra" hidden><h2 data-t="extra"></h2><div></div></section>
   </div>

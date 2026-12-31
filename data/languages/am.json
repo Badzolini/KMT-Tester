@@ -2,6 +2,7 @@
   "id": "am",
   "name": "Armenian",
   "nameSr": "jermenski",
+  "nameDe": "Armenisch",
   "form": "ansi",
   "source": "xkeyboard-config: am",
   "license": "MIT",

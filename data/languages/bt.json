@@ -2,6 +2,7 @@
   "id": "bt",
   "name": "Dzongkha",
   "nameSr": "dzongkha",
+  "nameDe": "Dzongkha",
   "form": "ansi",
   "source": "xkeyboard-config: bt",
   "license": "MIT",
