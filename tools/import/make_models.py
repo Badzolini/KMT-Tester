@@ -29,7 +29,7 @@ def put(id,brand,series,**x):
 # ThinkPad
 PHOTO='T42 X220 W500 W701 E520 T540p T440p T470p T580 P51|T14 Gen 5|T14 Gen 7|T16 Gen 3|X1 Carbon Gen 13|X1 Carbon Gen 14'.split('|'); PHOTO=PHOTO[0].split()+PHOTO[1:]
 S={}
-S['600']=[grp('1998–2000','thinkpad-600','tp','560Z,600,600E','source')]
+S['560 / 600']=[grp('1998–2000','thinkpad-600','tp','560Z,600,600E','source')]
 for name,body in re.findall(r"(?:^|\n)'?([^:'\n`]+)'?:`([^`]*)`",raw):
     g=[]
     for l in body.split('\n'):
@@ -39,7 +39,7 @@ for name,body in re.findall(r"(?:^|\n)'?([^:'\n`]+)'?:`([^`]*)`",raw):
         for num,ns in by.items():
             m=exp(','.join(ns)); g.append(grp(y,T[kb+('-'+num if num else '')],pad,m,verified={x:'photo' for x in m if x in PHOTO}|{x:'source' for x in m if x in('T60','T61')}))
     S[name]=g
-old=S.pop('600'); S['600']=old
+old=S.pop('560 / 600'); S['560 / 600']=old
 n=put('lenovo-thinkpad','Lenovo ThinkPad',S)
 put('lenovo-ideapad','Lenovo IdeaPad',{'IdeaPad 5':[grp('2020–2021','lenovo-ideapad-15','none','IdeaPad 5 15IIL05,IdeaPad 5 15ARE05,IdeaPad 5 15ITL05,IdeaPad 5 15ALC05',verified={'IdeaPad 5 15ALC05':'photo'})],'IdeaPad 3':[grp('2020–2021','lenovo-ideapad-15','none','IdeaPad 3 15IIL05,IdeaPad 3 15ARE05,IdeaPad 3 15ITL6,IdeaPad 3 15ALC6')]})
 put('dell','Dell',{'Latitude E':[grp('2008–2013','dell-latitude-e6x','old','E4300,E4310,E5400,E5410,E5420,E5430,E6220,E6230,E6320,E6330,E6400,E6410,E6420,E6430,E6430s,E6440',verified={'E6430':'photo'})],

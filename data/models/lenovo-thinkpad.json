@@ -136,7 +136,7 @@
     "G": [
       {"years": "2003–2005", "keyboard": "thinkpad-classic-nowin", "pad": "tp", "status": "estimate", "models": ["G40", "G41"]}
     ],
-    "600": [
+    "560 / 600": [
       {"years": "1998–2000", "keyboard": "thinkpad-600", "pad": "tp", "status": "source", "models": ["560Z", "600", "600E"]}
     ]
   }
