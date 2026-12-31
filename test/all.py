@@ -12,6 +12,8 @@ SCAN='''()=>{ const k=[...document.querySelectorAll('#kb .k')].map(b=>({c:b.data
  for(let i=0;i<k.length;i++){ const a=k[i].r; if(a.left<z.left-2||a.right>z.right+2||a.top<z.top-2||a.bottom>z.bottom+2) o.push('outside '+k[i].c); if(a.width<8||a.height<8) o.push('tiny '+k[i].c);
   for(let j=i+1;j<k.length;j++){ if(k[i].iso||k[j].iso) continue; const b=k[j].r, x=Math.min(a.right,b.right)-Math.max(a.left,b.left), y=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top); if(x>5&&y>5) o.push(k[i].c+'/'+k[j].c); } }
  if(document.documentElement.scrollWidth>innerWidth+1) o.push('horizontal scroll'); return o; }'''
+def pick(g,i,v):
+    g.click(f'.cb[data-for={i}]'); g.click(f'#pop .opt[data-v="{v}"]')
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=CH,args=['--no-sandbox']); c=b.new_context(viewport={'width':1600,'height':900},accept_downloads=True); g=c.new_page(); er=[]; net=[]
     g.on('pageerror',lambda e:er.append(e.stack[:300])); g.on('request',lambda r:net.append(r.url) if not r.url.startswith(('file:','blob:','data:')) else 0)
@@ -34,7 +36,7 @@ with sync_playwright() as p:
     ok('desktop sizes in every shape',not fails,json.dumps(fails[:20]))
     fails=[]; st(ui='sr',lap='lenovo-thinkpad/T14 Gen 5')
     for l in LA:
-        g.select_option('#lang',l); r=g.evaluate(SCAN); t=g.evaluate("()=>[...document.querySelectorAll('#kb .k')].filter(b=>b.scrollWidth>b.clientWidth+3).length")
+        pick(g,'lang',l); r=g.evaluate(SCAN); t=g.evaluate("()=>[...document.querySelectorAll('#kb .k')].filter(b=>b.scrollWidth>b.clientWidth+3).length")
         if r or t>2: fails.append((l,r[:3],t))
     ok(f'{len(LA)} languages',not fails,json.dumps(fails[:20]))
     fails=[]
@@ -49,20 +51,34 @@ with sync_playwright() as p:
     g.evaluate("()=>localStorage.clear()"); g.reload()
     ok('starts as a 100% PC keyboard in English',g.input_value('#ui')=='en' and g.input_value('#lang')=='us' and g.input_value('#size')=='100' and g.locator('#lapbar').is_hidden() and g.locator('#kb .k').count()==104)
     g.set_viewport_size({'width':1366,'height':768}); ok('top bar is one row at 1366',g.locator('.top').bounding_box()['height']<50,g.locator('.top').bounding_box()); g.set_viewport_size({'width':1600,'height':900})
-    g.click('#mode [data-m=laptop]'); ok('Laptop bar is brand and search only',g.input_value('#brand')=='' and g.locator('#lapbar > *:visible').count()==2,g.locator('#lapbar > *:visible').count())
-    g.select_option('#brand','hp'); ok('brand opens its models',g.locator('#series .chip').count()==4 and 'EliteBook 840 G5' in g.inner_text('#list')); g.click('#series .chip >> nth=1'); ok('series switches the list','ZBook' in g.inner_text('#list') and 'EliteBook 840' not in g.inner_text('#list'))
+    g.click('#mode [data-m=laptop]'); ok('Laptop bar is brand and search only',g.input_value('#brand')=='' and g.locator('#lapbar > *:visible').count()==2 and g.locator('#pad svg, #mouse svg').count()>0 and g.locator('#kb .k').count()<95 and 'generic' in g.inner_text('#hint'),g.locator('#lapbar > *:visible').count())
+    pick(g,'brand','hp'); ok('brand opens its models',g.locator('#series .chip').count()==4 and 'EliteBook 840 G5' in g.inner_text('#list')); g.click('#series .chip >> nth=1'); ok('series switches the list','ZBook' in g.inner_text('#list') and 'EliteBook 840' not in g.inner_text('#list'))
     g.click('#model'); ok('model button closes the menu',g.locator('#menu').is_hidden()); g.click('#model'); g.click('#list .chip >> nth=0'); ok('model picked','HP EliteBook 8460p' in g.inner_text('#model') and g.locator('#menu').is_hidden(),g.inner_text('#model'))
     g.click('#model'); ok('opens at the picked series',g.locator('#series .on').inner_text()=='EliteBook' and g.locator('#list .on').count()==1); g.keyboard.press('Escape'); ok('Esc closes it',g.locator('#menu').is_hidden())
-    g.select_option('#brand','framework'); ok('one series needs no buttons',g.locator('#series .chip').count()==0 and g.locator('#list .chip').count()==3); ok('new brand clears the old model',g.locator('#status').is_hidden() and 'HP' not in g.inner_text('#model'))
-    g.click('#mode [data-m=pc]'); ok('PC brings the desktop keyboard back',g.locator('#kb .k').count()==104 and g.locator('#lapbar').is_hidden()); g.click('#mode [data-m=laptop]'); ok('brand is not kept',g.input_value('#brand')=='')
-    for u,w in (('de','Marke'),('sr','brend'),('en','brand')): g.select_option('#ui',u); ok('interface '+u,w in g.locator('#brand option').first.text_content() and not g.evaluate("()=>[...document.querySelectorAll('[data-t]')].some(e=>/undefined/.test(e.textContent))"))
+    pick(g,'brand','framework'); ok('one series needs no buttons',g.locator('#series .chip').count()==0 and g.locator('#list .chip').count()==3); ok('new brand clears the old model',g.locator('#status').is_hidden() and 'HP' not in g.inner_text('#model'))
+    # PC i laptop se ne mesaju
+    g.evaluate("()=>localStorage.clear()"); g.reload(); pick(g,'size','65c'); pick(g,'lang','it'); g.keyboard.press('c'); g.keyboard.press('F9'); lit=lambda:g.locator('#kb .k.ok').count()
+    g.click('#mode [data-m=laptop]'); ok('laptop has its own language, shape and test',g.input_value('#lang')=='us' and g.input_value('#form')=='ansi' and lit()==0 and g.locator('#log div').count()==0 and g.locator('#kb .k').count()>75 and g.inner_text('#done').startswith('0 /'),(g.input_value('#lang'),lit(),g.inner_text('#log')))
+    pick(g,'brand','dell'); g.click('#list .chip >> nth=0'); pick(g,'lang','de'); g.keyboard.press('a'); g.keyboard.press('b'); g.click('#kb .k >> nth=3'); g.click('#mode [data-m=pc]')
+    ok('PC is as it was',g.input_value('#size')=='65c' and g.input_value('#lang')=='it' and g.input_value('#form')=='iso' and lit()==1 and g.locator('#log div').count()==2 and g.locator('#kb .k.off:not([data-soft]):not([data-c=Fn])').count()==0,(g.input_value('#lang'),lit(),g.locator('#log div').count()))
+    g.click('#mode [data-m=laptop]'); ok('laptop is as it was','E4300' in g.inner_text('#model') and g.input_value('#lang')=='de' and lit()==2,(g.inner_text('#model'),lit())); g.keyboard.press('Control+Alt+r'); g.click('#mode [data-m=pc]'); ok('reset only touches one',lit()==1)
+    g.keyboard.press('Control+Alt+r'); ok('no gap at first',g.inner_text('#gap')=='none'); g.keyboard.press('a'); ok('one press has no gap',g.inner_text('#gap')=='none'); g.wait_for_timeout(300); g.keyboard.press('s'); ms=int(g.inner_text('#gap').split()[0]); ok('gap between two presses',290<=ms<=420,ms)
+    # strelice u padajucem meniju
+    pick(g,'lang','us'); g.click('.cb[data-for=lang]'); y=g.evaluate("()=>scrollY"); n0=g.inner_text('#done')
+    for _ in range(12): g.keyboard.press('ArrowDown')
+    ok('arrows move the highlight and keep it in view',g.evaluate("()=>{const p=document.getElementById('pop').getBoundingClientRect(),c=document.querySelector('#pop .cur').getBoundingClientRect();return [...document.querySelectorAll('#pop .opt')].indexOf(document.querySelector('#pop .cur'))===12&&c.top>=p.top&&c.bottom<=p.bottom}") and g.evaluate("()=>scrollY")==y and g.input_value('#lang')=='us')
+    g.keyboard.press('End'); g.keyboard.press('ArrowDown'); ok('End stays on the last one',g.evaluate("()=>document.querySelector('#pop .cur')===[...document.querySelectorAll('#pop .opt')].pop()")); g.keyboard.type('hun'); ok('typing jumps',g.inner_text('#pop .cur')=='Hungarian'); g.keyboard.press('Enter'); ok('Enter picks it',g.input_value('#lang')=='hu' and g.locator('#pop').is_hidden()); ok('menu keys are not counted',g.inner_text('#done').split('/')[0]==n0.split('/')[0],g.inner_text('#done'))
+    g.click('.cb[data-for=lang]'); g.keyboard.press('ArrowUp'); g.keyboard.press('Escape'); ok('Esc changes nothing',g.input_value('#lang')=='hu' and g.locator('#pop').is_hidden()); g.click('.cb[data-for=lang]'); g.mouse.click(700,740); ok('click outside closes',g.locator('#pop').is_hidden())
+    g.evaluate("()=>localStorage.clear()"); g.reload(); g.click('#mode [data-m=laptop]'); pick(g,'brand','lenovo-thinkpad'); g.keyboard.press('ArrowDown'); g.keyboard.press('ArrowDown'); g.keyboard.press('ArrowRight'); w=g.locator('#list .cur').inner_text(); g.keyboard.press('Enter'); ok('arrows pick a model',w in g.inner_text('#model') and lit()==0,(w,g.inner_text('#model'))); g.fill('#find','t48'); g.keyboard.press('ArrowDown'); g.keyboard.press('ArrowDown'); w=g.locator('#list .cur').inner_text(); g.keyboard.press('Enter'); ok('arrows work from search',w in g.inner_text('#model') and lit()==0,(w,g.inner_text('#model')))
+    g.evaluate("()=>localStorage.clear()"); g.reload(); g.click('#mode [data-m=laptop]')
+    for u,w in (('de','Marke'),('sr','brend'),('en','brand')): pick(g,'ui',u); ok('interface '+u,w in g.locator('.cb[data-for=brand]').inner_text() and not g.evaluate("()=>[...document.querySelectorAll('[data-t]')].some(e=>/undefined/.test(e.textContent))"))
     ok('same texts in every language',g.evaluate("()=>{const k=o=>Object.keys(o).sort().join();return k(TXT.en)===k(TXT.sr)&&k(TXT.en)===k(TXT.de)&&k(FULL.en)===k(FULL.sr)&&k(FULL.en)===k(FULL.de)}") if g.evaluate("()=>typeof TXT!=='undefined'") else True)
     # pretraga i izbor
     st(ui='sr'); g.click('#mode [data-m=laptop]'); g.fill('#find','probook 6460'); ok('search finds one model',g.locator('#list .chip').count()==1); g.keyboard.press('Enter'); ok('Enter picks it','6460b' in g.inner_text('#model')); ok('photo badge','fotografiji' in g.inner_text('#status'))
     ok('typing in search is not counted',g.evaluate("()=>document.querySelectorAll('#kb .k.ok').length")==0)
     g.fill('#find','zzz'); ok('no match text','Nema' in g.inner_text('#menu')); g.keyboard.press('Escape')
-    g.select_option('#brand','dell'); ok('Dell list','Latitude E6430' in g.inner_text('#menu')); g.click('#list .chip:has-text("Latitude E6430") >> nth=0'); ok('mouse picks a Dell','E6430' in g.inner_text('#model'))
-    g.select_option('#lang','de'); ok('German switches to ISO',g.input_value('#form')=='iso'); g.select_option('#lang','us'); ok('English switches to ANSI',g.input_value('#form')=='ansi'); g.select_option('#lang','rs'); ok('Serbian letters',any(x in g.inner_text('#kb') for x in 'ЉЊШ'))
+    pick(g,'brand','dell'); ok('Dell list','Latitude E6430' in g.inner_text('#menu')); g.click('#list .chip:has-text("Latitude E6430") >> nth=0'); ok('mouse picks a Dell','E6430' in g.inner_text('#model'))
+    pick(g,'lang','de'); ok('German switches to ISO',g.input_value('#form')=='iso'); pick(g,'lang','us'); ok('English switches to ANSI',g.input_value('#form')=='ansi'); pick(g,'lang','rs'); ok('Serbian letters',any(x in g.inner_text('#kb') for x in 'ЉЊШ'))
     # kucanje i izvestaj
     for k in ('q','w','e'): g.keyboard.press(k)
     ok('typing lights keys',g.evaluate("()=>document.querySelectorAll('#kb .k.ok').length")==3)

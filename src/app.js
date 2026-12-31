@@ -3,36 +3,65 @@ const $ = id => document.getElementById(id);
 const store = { get(){ try{ return JSON.parse(localStorage.getItem('kbtest')) || {} }catch(e){ return {} } }, set(v){ try{ localStorage.setItem('kbtest', JSON.stringify(v)) }catch(e){} } };
 
 /* ---------- natpisi ---------- */
+/* ---------- padajuci meniji ----------
+   Pravi <select> ostaje skriven i cuva vrednost, a lista je nasa, da strelice uvek pomeraju izbor.
+   Slusaoci su prvi na prozoru, pa tasteri iz otvorenog menija ne ulaze u test. */
+const pop={sel:null,i:-1,q:'',t:0,ate:new Set()};
+const popOpts=()=>[...$('pop').querySelectorAll('.opt')];
+function combo(sel){ const b=document.createElement('button'); b.type='button'; b.tabIndex=-1; b.className='cb'; b.dataset.for=sel.id; b.setAttribute('aria-haspopup','listbox'); b.innerHTML='<span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.500-4.500"/></svg>'; sel.hidden=true; sel.before(b); sel.cb=b;
+  b.addEventListener('click',e=>{ e.preventDefault(); b.blur(); pop.sel===sel?popClose():popOpen(sel); }); }
+function sync(){ document.querySelectorAll('select').forEach(x=>{ if(!x.cb) return; const o=x.selectedOptions[0], l=x.closest('label'); x.cb.firstElementChild.textContent=o?o.textContent:''; x.cb.disabled=x.disabled; x.cb.setAttribute('aria-expanded',pop.sel===x); x.cb.setAttribute('aria-label',((x.getAttribute('aria-label')||(l?l.querySelector('span[data-t]').textContent:''))+' '+x.cb.firstElementChild.textContent).trim()); }); }
+function popOpen(sel){ popClose(); pop.sel=sel; pop.q=''; const p=$('pop'); p.textContent='';
+  const add=o=>{ if(o.hidden) return; const d=document.createElement('div'); d.className='opt'; d.id='opt'+popOpts().length; d.setAttribute('role','option'); d.dataset.v=o.value; d.textContent=o.textContent; d.setAttribute('aria-selected',o.selected); p.append(d); };
+  for(const c of sel.children){ if(c.tagName==='OPTGROUP'){ const h=document.createElement('h4'); h.textContent=c.label; p.append(h); [...c.children].forEach(add); } else add(c); }
+  p.hidden=false; const q=sel.cb.getBoundingClientRect(), under=innerHeight-q.bottom-12, up=under<220&&q.top>under; p.style.minWidth=q.width+'px'; p.style.maxHeight=Math.min(460,up?q.top-12:under)+'px'; p.style.left=Math.max(6,Math.min(q.left,innerWidth-p.offsetWidth-6))+'px'; p.style.top=(up?q.top-4-p.offsetHeight:q.bottom+4)+'px';
+  popMove(Math.max(0,popOpts().findIndex(d=>d.dataset.v===sel.value)),true); sync(); }
+function popClose(){ if(!pop.sel) return; pop.sel=null; $('pop').hidden=true; sync(); }
+function popMove(i,mid){ const o=popOpts(); if(!o.length) return; pop.i=Math.max(0,Math.min(o.length-1,i)); o.forEach((d,j)=>d.classList.toggle('cur',j===pop.i)); const d=o[pop.i], p=$('pop'); $('pop').setAttribute('aria-activedescendant',d.id);
+  if(mid) p.scrollTop=d.offsetTop-p.clientHeight/2; else if(pop.i===0) p.scrollTop=0; else if(d.offsetTop<p.scrollTop) p.scrollTop=d.offsetTop-4; else if(d.offsetTop+d.offsetHeight>p.scrollTop+p.clientHeight) p.scrollTop=d.offsetTop+d.offsetHeight-p.clientHeight+4; }
+function popPick(i){ const d=popOpts()[i], x=pop.sel; if(!d||!x) return; popClose(); if(x.value!==d.dataset.v){ x.value=d.dataset.v; x.dispatchEvent(new Event('change',{bubbles:true})); } sync(); }
+addEventListener('keydown',e=>{ if(!pop.sel||e.ctrlKey||e.altKey||e.metaKey) return; e.preventDefault(); e.stopImmediatePropagation(); pop.ate.add(e.code); const n=popOpts().length, k=e.key;
+  if(k==='ArrowDown') popMove(pop.i+1); else if(k==='ArrowUp') popMove(pop.i-1); else if(k==='PageDown') popMove(pop.i+10); else if(k==='PageUp') popMove(pop.i-10); else if(k==='Home') popMove(0); else if(k==='End') popMove(n-1);
+  else if(k==='Enter'||k===' '&&!pop.q) popPick(pop.i); else if(k==='Escape'||k==='Tab') popClose();
+  else if(k.length===1){ const now=performance.now(), f=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); pop.q=now-pop.t>900?k:pop.q+k; pop.t=now; const o=popOpts().map(d=>f(d.textContent)), q=f(pop.q); let j=-1; for(let a=q.length>1?0:1;a<=n&&j<0;a++){ const x=(pop.i+a)%n; if(o[x].startsWith(q)) j=x; } if(j>=0) popMove(j); } },true);
+addEventListener('keydown',e=>{ if(menuKey(e)){ e.preventDefault(); e.stopImmediatePropagation(); pop.ate.add(e.code); } },true);
+addEventListener('keyup',e=>{ if(pop.ate.delete(e.code)){ e.preventDefault(); e.stopImmediatePropagation(); } },true);
+addEventListener('mousedown',e=>{ if(!pop.sel) return; const d=e.target.closest&&e.target.closest('#pop'); if(d){ e.preventDefault(); e.stopImmediatePropagation(); } else if(!(e.target.closest&&e.target.closest('.cb')===pop.sel.cb)) popClose(); },true);
+addEventListener('blur',()=>popClose()); addEventListener('resize',()=>popClose()); addEventListener('scroll',e=>{ if(e.target!==$('pop')) popClose(); },true);
+$('pop').addEventListener('click',e=>{ const d=e.target.closest('.opt'); if(d) popPick(popOpts().indexOf(d)); });
+$('pop').addEventListener('mousemove',e=>{ const d=e.target.closest('.opt'); if(d&&!d.classList.contains('cur')){ popOpts().forEach(x=>x.classList.toggle('cur',x===d)); pop.i=popOpts().indexOf(d); } });
+document.querySelectorAll('select').forEach(combo);
+
 const TXT = {
- sr:{title:'Tester tastature i miša',layout:'Raspored',letters:'Slova',device:'Uređaj',pickB:'Izaberi brend',pickM:'Izaberi model',brandL:'Brend',hintPick:'Izaberi gore brend i model. Dok ne izabereš, ovde stoji obična tastatura.',form:'Oblik',common:'Često',allL:'Svi jezici',stick:'Štapić',find:'Traži model',noFind:'Nema tog modela. Izaberi „Drugi laptop“ ili nacrtaj svoj raspored.',edit:'Izmeni raspored',report:'Sačuvaj izveštaj',st_device:'proveren na uređaju',st_photo:'proveren po fotografiji',st_source:'iz otvorenog projekta',st_estimate:'pretpostavka, nije proveren',st_mine:'tvoj raspored',mk_ok:'provereno',mk_src:'iz otvorenog projekta',mk_est:'pretpostavka po generaciji',rTitle:'Izveštaj o testu tastature',rDate:'Datum',rMiss:'Nije pritisnuto',rOff:'Izbačeno',rBtn:'Dugmad miša ili touchpada',edTitle:'Tvoj raspored',edName:'Naziv, na primer Dell Latitude 5420',edCodeL:'Kod',edW:'Širina',edH:'Visina',edX:'Levo',edY:'Gore',edSoftL:'Browser ga ne vidi, ne broji ga',edAdd:'Dodaj taster',edDel:'Obriši',edUndo:'Vrati',edSave:'Sačuvaj',edExport:'Izvezi JSON',edImport:'Uvezi JSON',edCancel:'Zatvori',edRemove:'Obriši raspored',edCount:n=>n+' tastera',edHint:'Klikni taster na slici, pa pritisni pravi taster da mu dodeliš kod. Prevuci ga mišem na mesto.',edNoCode:'Jedan taster još nema kod. Klikni ga i pritisni pravi taster.',edDup:n=>'Isti kod je na dva tastera: '+n+'.',edBadFile:'Ovaj fajl nije raspored tastature.',edSaved:'Raspored je sačuvan u ovom browseru.',uiLang:'Jezik',full:'Ceo ekran',unfull:'Izađi',
+ sr:{title:'Tester tastature i miša',layout:'Raspored',letters:'Slova',device:'Uređaj',pickB:'Izaberi brend',pickM:'Izaberi model',brandL:'Brend',anyLap:'Običan laptop',hintPick:'Ovo je običan laptop od 14 inča. Izaberi gore brend i model.',form:'Oblik',common:'Često',allL:'Svi jezici',stick:'Štapić',find:'Traži model',noFind:'Nema tog modela. Izaberi „Drugi laptop“ ili nacrtaj svoj raspored.',edit:'Izmeni raspored',report:'Sačuvaj izveštaj',st_device:'proveren na uređaju',st_photo:'proveren po fotografiji',st_source:'iz otvorenog projekta',st_estimate:'pretpostavka, nije proveren',st_mine:'tvoj raspored',mk_ok:'provereno',mk_src:'iz otvorenog projekta',mk_est:'pretpostavka po generaciji',rTitle:'Izveštaj o testu tastature',rDate:'Datum',rMiss:'Nije pritisnuto',rOff:'Izbačeno',rBtn:'Dugmad miša ili touchpada',edTitle:'Tvoj raspored',edName:'Naziv, na primer Dell Latitude 5420',edCodeL:'Kod',edW:'Širina',edH:'Visina',edX:'Levo',edY:'Gore',edSoftL:'Browser ga ne vidi, ne broji ga',edAdd:'Dodaj taster',edDel:'Obriši',edUndo:'Vrati',edSave:'Sačuvaj',edExport:'Izvezi JSON',edImport:'Uvezi JSON',edCancel:'Zatvori',edRemove:'Obriši raspored',edCount:n=>n+' tastera',edHint:'Klikni taster na slici, pa pritisni pravi taster da mu dodeliš kod. Prevuci ga mišem na mesto.',edNoCode:'Jedan taster još nema kod. Klikni ga i pritisni pravi taster.',edDup:n=>'Isti kod je na dva tastera: '+n+'.',edBadFile:'Ovaj fajl nije raspored tastature.',edSaved:'Raspored je sačuvan u ovom browseru.',uiLang:'Jezik',full:'Ceo ekran',unfull:'Izađi',
   hint:'Pritisni svaki taster dva-tri puta, normalnim tempom. Ako neki nemaš, klikni ga da ga izbaciš.',
   hintL:'Pritisni svaki taster dva-tri puta, normalnim tempom. Ako neki nemaš, klikni ga da ga izbaciš.',hintS:' Klikni tačku između G, H i B da proveriš štapić.',hintF:' Ako F1 do F12 menjaju zvuk ili osvetljenje umesto da se upale, pritisni <kbd>Fn + Esc</kbd>.',
   padL:'Klikći, skroluj sa dva prsta i pomeraj po touchpadu',padT:'Klikći tastere i guraj štapić',rateL:n=>'Touchpad šalje oko '+n+' puta u sekundi',rateT:n=>'Štapić šalje oko '+n+' puta u sekundi',
   tpPush:'Guraj štapić gore, dole, levo i desno dok sve četiri strelice ne pobele.',tpRest:'Skloni prst sa štapića i ne diraj ništa. Merim da li beži sam.',tpGood:'radi u sva četiri smera i stoji mirno.',tpDrift:n=>'pomerio se sam za '+n+' px dok ga ne diraš. Kratko bežanje posle pritiska je normalno, pa ponovi proveru.',
   started:'Novi test je počeo.',locked:'Sada se hvataju i Win, Alt+Tab i Esc. Za izlaz drži Esc dve sekunde.',nolock:'Ovaj browser ne ume da zadrži Win i Alt+Tab, pa oni i dalje rade svoje. Za izlaz pritisni Esc.',
-  press:'Pritisni nešto',code:'Kod',held:'Držan',times:'Pritisnut',nowL:'Odjednom',maxL:'najviše',doneL:'Probano',media:'Multimedija',none:'nema',never:'nijednom',taken:'nepoznato, drugi program ga je uzeo',still:'još ga držiš',extra:'Tasteri van rasporeda',issues:'Problemi',
+  press:'Pritisni nešto',code:'Kod',held:'Držan',times:'Pritisnut',gapL:'Razmak',gapT:'Od jednog pritiska do sledećeg',nowL:'Odjednom',maxL:'najviše',doneL:'Probano',media:'Multimedija',none:'nema',never:'nijednom',taken:'nepoznato, drugi program ga je uzeo',still:'još ga držiš',extra:'Tasteri van rasporeda',issues:'Problemi',
   stuck:n=>'pritisnut već '+n+' s. Ako ga ne držiš, zaglavljen je.',wheel:'skače na suprotnu stranu dok ga okrećeš: ',dblM:'dupli klik od jednog: ',dblK:'duplo kuca: ',gap:n=>'×, najkraći razmak '+n+' ms',
   noneYet:'Za sada nema.',empty:'Ovde se pojavljuju tasteri i klikovi koji se dupliraju ili su zaglavljeni.',sens:'Pritiskaj normalnim tempom. Brzo kliktanje i cackanje se ne računa kao kvar.',reset:'<kbd>Ctrl + Alt + R</kbd> resetuje test.',logEmpty:'Ovde se ređaju tasteri i kombinacije koje pritisneš.',onceK:'javio se duplo. Pritisni ga još nekoliko puta polako, da se vidi da li je kvar.',onceW:'skočio je na suprotnu stranu. Okreći ga još malo u istom smeru, da se vidi da li je kvar.',
   
   pad:'Klikći, okreći točkić i brzo pomeraj miša',free:'Klik zadržava kursor ovde',held2:'Esc vraća kursor, ili 5 s mirovanja',rate:n=>'Miš šalje oko '+n+' puta u sekundi'},
- en:{title:'Keyboard and mouse tester',layout:'Layout',letters:'Legends',device:'Device',pickB:'Choose a brand',pickM:'Choose a model',brandL:'Brand',hintPick:'Choose a brand and a model above. Until then, this is the regular keyboard.',form:'Shape',common:'Common',allL:'All languages',stick:'Stick',find:'Find a model',noFind:'Not listed. Pick “Other” or draw your own layout.',edit:'Edit layout',report:'Save report',st_device:'checked on the real laptop',st_photo:'checked against a photo',st_source:'from an open project',st_estimate:'assumed, not checked',st_mine:'your layout',mk_ok:'checked',mk_src:'from an open project',mk_est:'assumed from its generation',rTitle:'Keyboard test report',rDate:'Date',rMiss:'Not pressed',rOff:'Left out',rBtn:'Mouse or touchpad buttons',edTitle:'Your layout',edName:'Name, for example Dell Latitude 5420',edCodeL:'Code',edW:'Width',edH:'Height',edX:'Left',edY:'Top',edSoftL:'The browser cannot see it, do not count it',edAdd:'Add key',edDel:'Delete',edUndo:'Undo',edSave:'Save',edExport:'Export JSON',edImport:'Import JSON',edCancel:'Close',edRemove:'Delete layout',edCount:n=>n+' keys',edHint:'Click a key in the picture, then press the real key to give it a code. Drag it into place.',edNoCode:'One key still has no code. Click it and press the real key.',edDup:n=>'Two keys share the same code: '+n+'.',edBadFile:'This file is not a keyboard layout.',edSaved:'Layout saved in this browser.',uiLang:'Language',full:'Full screen',unfull:'Exit',
+ en:{title:'Keyboard and mouse tester',layout:'Layout',letters:'Legends',device:'Device',pickB:'Choose a brand',pickM:'Choose a model',brandL:'Brand',anyLap:'Generic laptop',hintPick:'This is a generic 14 inch laptop. Choose a brand and a model above.',form:'Shape',common:'Common',allL:'All languages',stick:'Stick',find:'Find a model',noFind:'Not listed. Pick “Other” or draw your own layout.',edit:'Edit layout',report:'Save report',st_device:'checked on the real laptop',st_photo:'checked against a photo',st_source:'from an open project',st_estimate:'assumed, not checked',st_mine:'your layout',mk_ok:'checked',mk_src:'from an open project',mk_est:'assumed from its generation',rTitle:'Keyboard test report',rDate:'Date',rMiss:'Not pressed',rOff:'Left out',rBtn:'Mouse or touchpad buttons',edTitle:'Your layout',edName:'Name, for example Dell Latitude 5420',edCodeL:'Code',edW:'Width',edH:'Height',edX:'Left',edY:'Top',edSoftL:'The browser cannot see it, do not count it',edAdd:'Add key',edDel:'Delete',edUndo:'Undo',edSave:'Save',edExport:'Export JSON',edImport:'Import JSON',edCancel:'Close',edRemove:'Delete layout',edCount:n=>n+' keys',edHint:'Click a key in the picture, then press the real key to give it a code. Drag it into place.',edNoCode:'One key still has no code. Click it and press the real key.',edDup:n=>'Two keys share the same code: '+n+'.',edBadFile:'This file is not a keyboard layout.',edSaved:'Layout saved in this browser.',uiLang:'Language',full:'Full screen',unfull:'Exit',
   hint:'Press each key two or three times at a normal pace. Key missing on yours? Click it to leave it out.',
   hintL:'Press each key two or three times at a normal pace. Key missing on yours? Click it to leave it out.',hintS:' Click the dot between G, H and B to check the pointing stick.',hintF:' If F1 to F12 change volume or brightness instead of lighting up, press <kbd>Fn + Esc</kbd>.',
   padL:'Click, scroll with two fingers and move around the touchpad',padT:'Click the buttons and push the stick',rateL:n=>'Touchpad reports about '+n+' times a second',rateT:n=>'Stick reports about '+n+' times a second',
   tpPush:'Push the stick up, down, left and right until all four arrows turn white.',tpRest:'Take your finger off the stick and touch nothing. Measuring whether it drifts.',tpGood:'works in all four directions and stays still.',tpDrift:n=>'moved '+n+' px on its own while untouched. A short drift after pressing is normal, so run the check again.',
   started:'New test started.',locked:'Win, Alt+Tab and Esc are now captured too. To exit, hold Esc for two seconds.',nolock:'This browser cannot capture Win and Alt+Tab, so they still do their usual job. Press Esc to exit.',
-  press:'Press something',code:'Code',held:'Held for',times:'Pressed',nowL:'At once',maxL:'most',doneL:'Tested',media:'Media keys',none:'none',never:'never',taken:'unknown, another program took it',still:'still holding',extra:'Keys outside this layout',issues:'Problems',
+  press:'Press something',code:'Code',held:'Held for',times:'Pressed',gapL:'Gap',gapT:'From one press to the next',nowL:'At once',maxL:'most',doneL:'Tested',media:'Media keys',none:'none',never:'never',taken:'unknown, another program took it',still:'still holding',extra:'Keys outside this layout',issues:'Problems',
   stuck:n=>'down for '+n+' s. If you are not holding it, it is stuck.',wheel:'jumps the wrong way while you scroll: ',dblM:'one click registers as two: ',dblK:'types twice: ',gap:n=>'×, shortest gap '+n+' ms',
   noneYet:'None so far.',empty:'Keys and clicks that register twice or get stuck show up here.',sens:'Press at a normal pace. Rapid clicking and mashing does not count as a fault.',reset:'<kbd>Ctrl + Alt + R</kbd> resets the test.',logEmpty:'Keys and combinations you press line up here.',onceK:'registered twice. Press it slowly a few more times to see if it is a fault.',onceW:'jumped the wrong way. Keep scrolling the same way to see if it is a fault.',
   
   pad:'Click, scroll and move the mouse quickly',free:'A click keeps the cursor in here',held2:'Esc frees the cursor, or 5 s without moving',rate:n=>'Mouse reports about '+n+' times a second'},
- de:{title:'Tastatur- und Maustester',layout:'Layout',letters:'Beschriftung',device:'Gerät',pickB:'Marke wählen',pickM:'Modell wählen',brandL:'Marke',hintPick:'Wähle oben eine Marke und ein Modell. Bis dahin steht hier die normale Tastatur.',form:'Form',common:'Häufig',allL:'Alle Sprachen',stick:'Trackstick',find:'Modell suchen',noFind:'Nicht in der Liste. Wähle „Anderer Laptop“ oder zeichne dein eigenes Layout.',edit:'Layout bearbeiten',report:'Bericht speichern',st_device:'am echten Laptop geprüft',st_photo:'mit einem Foto verglichen',st_source:'aus einem offenen Projekt',st_estimate:'angenommen, nicht geprüft',st_mine:'dein Layout',mk_ok:'geprüft',mk_src:'aus einem offenen Projekt',mk_est:'nach Generation angenommen',rTitle:'Bericht zum Tastaturtest',rDate:'Datum',rMiss:'Nicht gedrückt',rOff:'Ausgelassen',rBtn:'Maus- oder Touchpadtasten',edTitle:'Dein Layout',edName:'Name, zum Beispiel Dell Latitude 5420',edCodeL:'Code',edW:'Breite',edH:'Höhe',edX:'Links',edY:'Oben',edSoftL:'Der Browser sieht sie nicht, nicht mitzählen',edAdd:'Taste hinzufügen',edDel:'Löschen',edUndo:'Rückgängig',edSave:'Speichern',edExport:'JSON exportieren',edImport:'JSON importieren',edCancel:'Schließen',edRemove:'Layout löschen',edCount:n=>n+' Tasten',edHint:'Klicke im Bild auf eine Taste und drücke dann die echte Taste, um ihr einen Code zu geben. Ziehe sie an ihren Platz.',edNoCode:'Eine Taste hat noch keinen Code. Klicke sie an und drücke die echte Taste.',edDup:n=>'Zwei Tasten haben denselben Code: '+n+'.',edBadFile:'Diese Datei ist kein Tastaturlayout.',edSaved:'Layout in diesem Browser gespeichert.',uiLang:'Sprache',full:'Vollbild',unfull:'Beenden',
+ de:{title:'Tastatur- und Maustester',layout:'Layout',letters:'Beschriftung',device:'Gerät',pickB:'Marke wählen',pickM:'Modell wählen',brandL:'Marke',anyLap:'Allgemeiner Laptop',hintPick:'Das ist ein allgemeiner 14-Zoll-Laptop. Wähle oben eine Marke und ein Modell.',form:'Form',common:'Häufig',allL:'Alle Sprachen',stick:'Trackstick',find:'Modell suchen',noFind:'Nicht in der Liste. Wähle „Anderer Laptop“ oder zeichne dein eigenes Layout.',edit:'Layout bearbeiten',report:'Bericht speichern',st_device:'am echten Laptop geprüft',st_photo:'mit einem Foto verglichen',st_source:'aus einem offenen Projekt',st_estimate:'angenommen, nicht geprüft',st_mine:'dein Layout',mk_ok:'geprüft',mk_src:'aus einem offenen Projekt',mk_est:'nach Generation angenommen',rTitle:'Bericht zum Tastaturtest',rDate:'Datum',rMiss:'Nicht gedrückt',rOff:'Ausgelassen',rBtn:'Maus- oder Touchpadtasten',edTitle:'Dein Layout',edName:'Name, zum Beispiel Dell Latitude 5420',edCodeL:'Code',edW:'Breite',edH:'Höhe',edX:'Links',edY:'Oben',edSoftL:'Der Browser sieht sie nicht, nicht mitzählen',edAdd:'Taste hinzufügen',edDel:'Löschen',edUndo:'Rückgängig',edSave:'Speichern',edExport:'JSON exportieren',edImport:'JSON importieren',edCancel:'Schließen',edRemove:'Layout löschen',edCount:n=>n+' Tasten',edHint:'Klicke im Bild auf eine Taste und drücke dann die echte Taste, um ihr einen Code zu geben. Ziehe sie an ihren Platz.',edNoCode:'Eine Taste hat noch keinen Code. Klicke sie an und drücke die echte Taste.',edDup:n=>'Zwei Tasten haben denselben Code: '+n+'.',edBadFile:'Diese Datei ist kein Tastaturlayout.',edSaved:'Layout in diesem Browser gespeichert.',uiLang:'Sprache',full:'Vollbild',unfull:'Beenden',
   hint:'Drücke jede Taste zwei- bis dreimal in normalem Tempo. Fehlt dir eine Taste? Klicke sie an, um sie auszulassen.',
   hintL:'Drücke jede Taste zwei- bis dreimal in normalem Tempo. Fehlt dir eine Taste? Klicke sie an, um sie auszulassen.',hintS:' Klicke auf den Punkt zwischen G, H und B, um den Trackstick zu prüfen.',hintF:' Wenn F1 bis F12 die Lautstärke oder Helligkeit ändern, statt aufzuleuchten, drücke <kbd>Fn + Esc</kbd>.',
   padL:'Klicke, scrolle mit zwei Fingern und bewege dich auf dem Touchpad',padT:'Klicke die Tasten und drücke den Trackstick',rateL:n=>'Touchpad meldet sich etwa '+n+'-mal pro Sekunde',rateT:n=>'Trackstick meldet sich etwa '+n+'-mal pro Sekunde',
   tpPush:'Drücke den Trackstick nach oben, unten, links und rechts, bis alle vier Pfeile weiß sind.',tpRest:'Nimm den Finger vom Trackstick und berühre nichts. Es wird gemessen, ob er driftet.',tpGood:'funktioniert in alle vier Richtungen und bleibt ruhig.',tpDrift:n=>'hat sich unberührt um '+n+' px bewegt. Kurzes Driften nach dem Drücken ist normal, also prüfe noch einmal.',
   started:'Neuer Test gestartet.',locked:'Win, Alt+Tab und Esc werden jetzt auch erfasst. Zum Beenden Esc zwei Sekunden halten.',nolock:'Dieser Browser kann Win und Alt+Tab nicht abfangen, sie wirken also wie gewohnt. Zum Beenden Esc drücken.',
-  press:'Drücke etwas',code:'Code',held:'Gehalten',times:'Gedrückt',nowL:'Gleichzeitig',maxL:'höchstens',doneL:'Getestet',media:'Medientasten',none:'keine',never:'nie',taken:'unbekannt, ein anderes Programm hat sie übernommen',still:'wird noch gehalten',extra:'Tasten außerhalb des Layouts',issues:'Probleme',
+  press:'Drücke etwas',code:'Code',held:'Gehalten',times:'Gedrückt',gapL:'Abstand',gapT:'Von einem Druck bis zum nächsten',nowL:'Gleichzeitig',maxL:'höchstens',doneL:'Getestet',media:'Medientasten',none:'keine',never:'nie',taken:'unbekannt, ein anderes Programm hat sie übernommen',still:'wird noch gehalten',extra:'Tasten außerhalb des Layouts',issues:'Probleme',
   stuck:n=>'seit '+n+' s gedrückt. Wenn du sie nicht hältst, klemmt sie.',wheel:'springt beim Scrollen in die falsche Richtung: ',dblM:'ein Klick zählt doppelt: ',dblK:'schreibt doppelt: ',gap:n=>'×, kürzester Abstand '+n+' ms',
   noneYet:'Bisher keine.',empty:'Hier erscheinen Tasten und Klicks, die doppelt auslösen oder klemmen.',sens:'Drücke in normalem Tempo. Schnelles Klicken und Hämmern zählt nicht als Fehler.',reset:'<kbd>Strg + Alt + R</kbd> setzt den Test zurück.',logEmpty:'Hier stehen die Tasten und Kombinationen, die du drückst.',onceK:'hat doppelt ausgelöst. Drücke sie noch ein paarmal langsam, um zu sehen, ob es ein Fehler ist.',onceW:'ist in die falsche Richtung gesprungen. Scrolle weiter in dieselbe Richtung, um zu sehen, ob es ein Fehler ist.',
 
@@ -129,15 +158,16 @@ const isAlpha = c => /^(Key|Digit|Numpad(?!Enter)|Space|Back(quote|slash)|Minus|
 
 /* ---------- stanje ---------- */
 const saved = store.get(); if(saved.v!==2){ delete saved.ui; delete saved.lap; } /* v 2: pocinje se od PC 100% i engleskog */
-let ed=null, fakeCtrl = false, lost = new Set(), S = {}, down = new Map(), max = 0, last = null, off = new Set(saved.off||[]), L, leg, lab={}, snap = null, numAt = -1e9, lap = MODELS[saved.lap] ? saved.lap : MODELS['lenovo-thinkpad/'+saved.lap] ? 'lenovo-thinkpad/'+saved.lap : ''; /* lap = izabrani ThinkPad ili prazno */
+let ed=null, gapMs=null, prevT=0, fakeCtrl = false, lost = new Set(), S = {}, down = new Map(), max = 0, last = null, off = new Set(saved.off||[]), L, leg, lab={}, snap = null, numAt = -1e9, lap = MODELS[saved.lap] ? saved.lap : MODELS['lenovo-thinkpad/'+saved.lap] ? 'lenovo-thinkpad/'+saved.lap : ''; /* lap = izabrani ThinkPad ili prazno */
 const key = c => S[c] || (S[c]={n:0,up:-1e9,ch:0,weak:0,gap:Infinity,hold:0,seg:[]});
 const count = c => S[c]?S[c].ch+S[c].weak:0;
 const isBad = c => count(c)>=(/^Wheel/.test(c)?3:S[c]&&S[c].ch>=2?2:4); /* jedan slučaj nije dokaz */
 let media = !!saved.media, OLD={sr:'rs-latin',cy:'rs'}, okL=l=>LANGS[OLD[l]||l]?OLD[l]||l:'us', dlang = okL(saved.lang), llang = okL(saved.llang), dform = saved.dform||'', lform = saved.lform||''; /* prazan oblik = kakav je za taj jezik uobicajen */
 let size = DESK.some(l=>l[0]===saved.size) ? saved.size : '100';
-let mode = lap?'laptop':'pc';
+let mode = lap?'laptop':'pc', picked = !!lap; /* picked=false: laptop bez izabranog modela, tada stoji obican laptop od 14 inca */
+const GEN='other/14 inch, PgUp and PgDn next to the arrows';
 if(TXT[saved.ui]) ui = saved.ui; $('ui').value = ui;
-const save = () => store.set({v:2,size,ui,media,lang:dlang,llang,dform,lform,lap,off:[...off]});
+const save = () => store.set({v:2,size,ui,media,lang:dlang,llang,dform,lform,lap:picked?lap:'',off:mode==='laptop'&&!picked?[]:[...off]});
 const isMouse = c => /^(Mouse|Wheel)/.test(c), keysDown = () => [...down.keys()].filter(c=>!isMouse(c)).length;
 const label = c => FULL[ui][c] || lab[c] || c;
 
@@ -148,7 +178,7 @@ function sizes(){
   for(const [id,name,k] of DESK){ const n=KBS['desktop-'+id].keys.length, o=document.createElement('option'); o.value=id; o.textContent=name+(k?' '+KIND[ui][k]:'')+' ('+n+')'; box.append(o); }
   box.value=size;
 }
-const lapName = k => MODELS[k].full, stick = () => lap&&KBS[MODELS[lap].kb].stick, hintText = () => !lap ? t_(mode==='laptop'?'hintPick':'hint') : t_('hintL')+(stick()?t_('hintS'):'')+(/^thinkpad-(prec|2024|2026|fing|cop)/.test(MODELS[lap].kb)?t_('hintF'):''), padText = () => t_(!lap?'pad':MODELS[lap].pad==='tp'?'padT':'padL');
+const lapName = k => picked?MODELS[k].full:t_('anyLap'), stick = () => lap&&KBS[MODELS[lap].kb].stick, hintText = () => !lap ? t_('hint') : !picked ? t_('hintPick') : t_('hintL')+(stick()?t_('hintS'):'')+(/^thinkpad-(prec|2024|2026|fing|cop)/.test(MODELS[lap].kb)?t_('hintF'):''), padText = () => t_(!lap?'pad':MODELS[lap].pad==='tp'?'padT':'padL');
 function langs(){
   const b=$('lang'), cur=lap?llang:dlang, nm=l=>{ const s=LANGS[l][UIL[ui][0]]||LANGS[l].name; return s[0].toUpperCase()+s.slice(1); }; b.textContent='';
   const add=(g,ls)=>{ const o=document.createElement('optgroup'); o.label=g; for(const l of ls){ const p=document.createElement('option'); p.value=l; p.textContent=nm(l); o.append(p); } b.append(o); };
@@ -159,8 +189,8 @@ const form = () => lap ? lform||LANGS[llang].form : dform||LANGS[dlang].desktopF
 function language(){
   document.documentElement.lang = UIL[ui][1]; document.title=t_('title');
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t_(e.dataset.t)); document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t_(e.dataset.ph));
-  $('mode').setAttribute('aria-label',t_('device')); $('ui').setAttribute('aria-label',t_('uiLang')); $('ui').title=t_('uiLang'); $('reset').innerHTML=t_('reset'); $('hint').innerHTML=hintText(); $('full').textContent=t_(document.fullscreenElement?'unfull':'full');
-  $('mouse').setAttribute('aria-label',padText()); $('lock').textContent=t_(document.pointerLockElement?'held2':'free'); if(!$('log').querySelector('div')) clearShell(); showRate(hzNow);
+  $('mode').setAttribute('aria-label',t_('device')); $('ui').setAttribute('aria-label',t_('uiLang')); $('ui').title=t_('uiLang'); $('reset').innerHTML=t_('reset'); $('gap').title=t_('gapT'); $('hint').innerHTML=hintText(); $('full').textContent=t_(document.fullscreenElement?'unfull':'full');
+  $('mouse').setAttribute('aria-label',padText()); $('lock').textContent=t_(document.pointerLockElement?'held2':'free'); if(!$('log').querySelector('div')) clearShell(); showRate(hzNow); sync();
 }
 function build(){
   leg = legends(lap?llang:dlang); L = shape(kbNow(),ed?ed.form:form()); L.main=L.K; sizes(); tpEnd(); lapBar();
@@ -188,7 +218,7 @@ function build(){
   if(L.leds){ const d=document.createElement('div'); d.className='leds'; d.style.cssText='left:calc('+L.leds[0]+' * var(--u));top:calc('+(L.leds[1]+M)+' * var(--u))';
     d.innerHTML='<span data-l="NumLock">Num</span><span data-l="CapsLock">Caps</span><span data-l="ScrollLock">Scroll</span>'; kb.append(d); }
   document.querySelectorAll('#log div').forEach(paint);
-  draw();
+  draw(); sync();
 }
 
 
@@ -197,7 +227,7 @@ function draw(){
   document.querySelectorAll('.k').forEach(b=>{ const c=b.dataset.c,s=S[c]; b.classList.toggle('ok',!!(s&&s.n)); b.classList.toggle('down',down.has(c)); b.classList.toggle('off',c==='Fn'||b.dataset.soft?!(s&&s.n):off.has(c)); b.classList.toggle('bad',isBad(c)); if(isBad(c)) b.querySelector('b').textContent=count(c)+'×'; });
   if(last){ const s=key(last); $('last').textContent=label(last); $('code').textContent=last; $('hold').textContent=/^Wheel/.test(last)?t_('none'):down.has(last)?t_('still'):s.hold===null?t_('taken'):Math.round(s.hold)+' ms'; $('cnt').textContent=s.n+'×'; }
   else { $('last').textContent=t_('press'); $('code').textContent=$('hold').textContent=t_('none'); $('cnt').textContent=t_('never'); }
-  $('now').textContent=keysDown(); $('max').textContent=max;
+  $('gap').textContent=gapMs===null?t_('none'):gapMs<10000?Math.round(gapMs)+' ms':(gapMs/1000).toFixed(1)+' s'; $('now').textContent=keysDown(); $('max').textContent=max;
   const inn=L.main.filter(k=>k.c!=='Fn'&&!k.soft&&!off.has(k.c)); $('done').textContent=inn.filter(k=>S[k.c]&&S[k.c].n).length+' / '+inn.length;
   document.querySelectorAll('.m').forEach(b=>{ const c=b.dataset.m,s=S[c]; b.classList.toggle('ok',!!(s&&s.n)); b.classList.toggle('down',down.has(c)||(wheelOn===c)); b.classList.toggle('bad',isBad(c)); });
   const ul=$('issues'); ul.textContent=''; const li=(n,t,cl)=>{const e=document.createElement('li'); if(cl)e.className=cl; if(n){const s=document.createElement('strong');s.textContent=n;e.append(s)} e.append(t); ul.append(e)};
@@ -250,7 +280,7 @@ function judge(s){
 function released(c,t){ const s=key(c), d=down.get(c); s.hold=t-d; s.up=t; down.delete(c); if(!/^AudioVolume(Up|Down)$/.test(c)) s.seg.push([d,t]); clearTimeout(s.tm); s.tm=setTimeout(()=>{ if(judge(s)) draw(); },PAUSE); draw(); }
 function press(c,t){
   const s=key(c); clearTimeout(s.tm); if(t-s.up>PAUSE) judge(s);
-  snap={c,t,s:{...s},max,last,had:s.n>0};
+  snap={c,t,s:{...s},max,last,had:s.n>0,gapMs,prevT}; gapMs=prevT?t-prevT:null; prevT=t; /* od pritiska do pritiska */
   /* Windows sam pusti i vrati Shift oko numerike, to nije kvar */
   const fakeShift=/^Shift/.test(c) && numAt>=s.up-60;
   if(fakeShift) s.seg=[];
@@ -265,7 +295,7 @@ addEventListener('keydown',e=>{
   if(tp && e.code==='Escape') tpEnd();
   if(typing(e)) return; e.preventDefault(); leds(e); const c=codeOf(e), t=e.timeStamp; mute.delete(c); if(e.repeat){ repeat(c); return; } if(down.has(c)) return;
   /* desni Alt na srpskoj tastaturi šalje i lažan levi Ctrl */
-  if(c==='AltRight' && snap && snap.c==='ControlLeft' && down.has('ControlLeft') && t-snap.t<=8){ if(snap.had) S.ControlLeft=snap.s; else delete S.ControlLeft; down.delete('ControlLeft'); max=snap.max; last=snap.last; fakeCtrl=true;
+  if(c==='AltRight' && snap && snap.c==='ControlLeft' && down.has('ControlLeft') && t-snap.t<=8){ if(snap.had) S.ControlLeft=snap.s; else delete S.ControlLeft; down.delete('ControlLeft'); max=snap.max; gapMs=snap.gapMs; prevT=snap.prevT; last=snap.last; fakeCtrl=true;
     if(cur && cur.codes[cur.codes.length-1]==='ControlLeft'){ cur.codes=cur.codes.slice(0,-1); if(cur.codes.length) paint(cur); else { cur.remove(); cur=$('log').lastElementChild; } } } else if(c==='ControlLeft') fakeCtrl=false;
   if(/^Numpad/.test(c)) numAt=t;
   /* Copilot taster salje Win + Shift + F23; prva dva nisu stvarno pritisnuta */
@@ -338,18 +368,21 @@ $('size').addEventListener('change',e=>{ e.target.blur(); size=e.target.value; s
 let menuS=null, brand=lap?MODELS[lap].brand:'';
 const bName=b=>b[UIL[ui][0]]||b.brand, bNow=()=>BRANDS.find(b=>b.id===brand)||null, stickName=()=>lap&&MODELS[lap].brand==='lenovo-thinkpad'?'TrackPoint':t_('stick');
 const MARK={device:'v-ok',photo:'v-ok',source:'v-src',estimate:'v-est',mine:'v-ok'};
-function setLap(n){ lap=n; off.clear(); if(lap){ brand=MODELS[lap].brand; mode='laptop'; } langs(); save(); openMenu(null); language(); build(); }
-function setMode(m){ if(m===mode) return; mode=m; if(m==='pc') brand=''; setLap(''); if(document.fullscreenElement) $('hint').innerHTML=hintText(); }
+const held={}; /* svaki uredjaj ima svoj test: pritisnuti tasteri, ispis i izbaceni tasteri se ne mesaju */
+function swap(m){ tpEnd(); held[mode]={S,max,last,off:[...off],tpRes,log:[...$('log').childNodes],lap,picked,brand}; const h=held[m]||{S:{},max:0,last:null,off:[],tpRes:null};
+  mode=m; S=h.S; max=h.max; last=h.last; gapMs=null; prevT=0; off.clear(); h.off.forEach(c=>off.add(c)); tpRes=h.tpRes; down.clear(); cur=null; snap=null; win=null; ticks=[]; hzNow=0; if(h.log) $('log').replaceChildren(...h.log); else clearShell(); }
+function setLap(n,auto){ const m=n?'laptop':'pc', ch=m!==mode; if(ch) swap(m); else off.clear(); lap=n; picked=!!n&&!auto; if(picked) brand=MODELS[n].brand; else if(ch) brand=''; langs(); save(); openMenu(null); language(); build(); }
+function setMode(m){ if(m===mode) return; if(ed) edClose(); const h=held[m]; if(m==='pc') setLap(''); else if(h&&h.picked&&MODELS[h.lap]) setLap(h.lap); else setLap(GEN,true); }
 function lapBar(){
   const L1=mode==='laptop', s=$('brand'), box=$('series'), st=$('status'), opt=(v,t)=>{ const o=document.createElement('option'); o.value=v; o.textContent=t; s.append(o); }, md=$('model');
   for(const b of $('mode').children) b.setAttribute('aria-pressed',b.dataset.m===mode);
   $('pc').hidden=$('media').hidden=L1; $('lapbar').hidden=!L1; s.textContent=box.textContent=''; opt('',t_('pickB')); s.options[0].disabled=s.options[0].hidden=true;
   for(const b of BRANDS) opt(b.id,bName(b)); s.value=brand; s.setAttribute('aria-label',t_('brandL'));
-  md.hidden=!brand; md.firstElementChild.textContent=lap?lapName(lap):t_('pickM');
+  md.hidden=!brand; md.firstElementChild.textContent=picked?lapName(lap):t_('pickM');
   const all=brand?Object.keys(bNow().series):[]; if(all.length>1) for(const k of all){ const b=document.createElement('button'); b.type='button'; b.tabIndex=-1; b.className='chip'; b.dataset.s=k; b.textContent=k; box.append(b); }
-  st.hidden=!lap; if(lap){ const v=MODELS[lap].status; st.className='mark '+MARK[v]; st.textContent=t_('st_'+v); st.title=KBS[MODELS[lap].kb].source||''; } $('find').placeholder=t_('find'); }
-function setBrand(b){ if(lap){ setLap(''); } brand=b; lapBar(); $('hint').innerHTML=hintText(); openMenu(Object.keys(bNow().series)[0]); }
-function chip(k){ const m=MODELS[k], b=document.createElement('button'); b.type='button'; b.tabIndex=-1; b.className='chip '+MARK[m.status]+(k===lap?' on':''); b.dataset.k=k; b.textContent=menuS===null?m.full:m.name; b.title=t_('st_'+m.status); return b; }
+  st.hidden=!picked; if(picked){ const v=MODELS[lap].status; st.className='mark '+MARK[v]; st.textContent=t_('st_'+v); st.title=KBS[MODELS[lap].kb].source||''; } $('find').placeholder=t_('find'); }
+function setBrand(b){ setLap(GEN,true); brand=b; lapBar(); $('hint').innerHTML=hintText(); openMenu(Object.keys(bNow().series)[0]); }
+function chip(k){ const m=MODELS[k], b=document.createElement('button'); b.type='button'; b.tabIndex=-1; b.className='chip '+MARK[m.status]+(picked&&k===lap?' on':''); b.dataset.k=k; b.textContent=menuS===null?m.full:m.name; b.title=t_('st_'+m.status); return b; }
 function rows(list){ const m=$('list'); $('menu').hidden=false; $('series').hidden=menuS===null; m.textContent=''; $('menu').scrollTop=0;
   for(const [h,ks] of list){ const r=document.createElement('section'), t=document.createElement('h3'), d=document.createElement('div'); t.textContent=h; ks.forEach(k=>d.append(chip(k))); r.append(t,d); m.append(r); }
   const p=document.createElement('p'); p.innerHTML=['ok','src','est'].map(c=>'<span class="mark v-'+c+'">'+t_('mk_'+c)+'</span>').join(''); m.prepend(p); }
@@ -357,13 +390,20 @@ function openMenu(s){ menuS=s; $('series').querySelectorAll('.chip').forEach(b=>
   rows(bNow().series[s].map(g=>[g.years,g.models.map(n=>brand+'/'+n)])); }
 $('mode').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ b.blur(); setMode(b.dataset.m); } });
 $('brand').addEventListener('change',e=>{ e.target.blur(); setBrand(e.target.value); });
-$('model').addEventListener('click',e=>{ e.currentTarget.blur(); const open=menuS!==null; $('find').value=''; openMenu(open?null:lap&&MODELS[lap].brand===brand?MODELS[lap].series:Object.keys(bNow().series)[0]); });
+$('model').addEventListener('click',e=>{ e.currentTarget.blur(); const open=menuS!==null; $('find').value=''; openMenu(open?null:picked&&MODELS[lap].brand===brand?MODELS[lap].series:Object.keys(bNow().series)[0]); });
 $('series').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(b){ b.blur(); openMenu(b.dataset.s); } });
 /* pretraga kroz sve brendove; dok je kursor u polju, tasteri pisu i ne broje se */
 $('find').addEventListener('input',e=>{ const w=e.target.value.toLowerCase().split(/\s+/).filter(Boolean); if(!w.length){ openMenu(null); return; } menuS=null;
   const by={}; let n=0; for(const k in MODELS){ const m=MODELS[k], t=(m.full+' '+m.brand+' '+m.series).toLowerCase(); if(w.every(x=>t.includes(x))&&n++<120) (by[m.brand]=by[m.brand]||[]).push(k); }
   if(n) rows(Object.keys(by).map(b=>[bName(BRANDS.find(x=>x.id===b)),by[b]])); else { rows([]); $('list').textContent=t_('noFind'); } });
-$('find').addEventListener('keydown',e=>{ if(e.key==='Escape'){ openMenu(null); e.target.blur(); } if(e.key==='Enter'){ const b=$('list').querySelector('.chip'); if(!$('menu').hidden&&b){ lost.add('Enter'); e.target.blur(); setLap(b.dataset.k); } } });
+$('find').addEventListener('keydown',e=>{ if(e.key==='Escape'){ openMenu(null); e.target.blur(); } });
+/* strelice idu po modelima dok je meni otvoren, i iz polja za pretragu */
+function menuKey(e){ if($('menu').hidden||e.ctrlKey||e.altKey||e.metaKey) return false; const inF=e.target===$('find'), all=[...$('list').querySelectorAll('.chip')], c=$('list').querySelector('.cur'), i=all.indexOf(c), k=e.key; let n=null;
+  if(k==='Enter'){ const b=c||(inF?all[0]:null); if(!b) return false; if(inF) e.target.blur(); setLap(b.dataset.k); return true; }
+  if(!/^Arrow/.test(k)||inF&&/Left|Right/.test(k)&&!c) return false; if(!all.length) return true;
+  if(!c) n=$('list').querySelector('.on')||all[0]; else if(k==='ArrowLeft') n=all[i-1]; else if(k==='ArrowRight') n=all[i+1];
+  else { const d=k==='ArrowDown'?1:-1, q=c.getBoundingClientRect(), x=q.left+q.width/2; let best=1e9; for(const b of all){ const w=b.getBoundingClientRect(), dy=(w.top-q.top)*d; if(dy<4) continue; const v=dy*1000+Math.abs(w.left+w.width/2-x); if(v<best){ best=v; n=b; } } }
+  if(n){ if(c) c.classList.remove('cur'); n.classList.add('cur'); n.scrollIntoView({block:'nearest'}); } return true; }
 $('list').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(b) setLap(b.dataset.k); });
 addEventListener('mousedown',e=>{ if(!$('lapbar').contains(e.target)){ if(!$('menu').hidden) openMenu(null); $('find').blur(); } },true);
 
@@ -380,7 +420,7 @@ $('form').addEventListener('change',e=>{ if(lap) lform=e.target.value; else dfor
 $('ui').addEventListener('change',e=>{ ui=e.target.value; save(); langs(); language(); build(); e.target.blur(); });
 $('lang').addEventListener('change',e=>{ if(lap){ llang=e.target.value; lform=''; } else { dlang=e.target.value; dform=''; } $('form').value=form(); save(); build(); e.target.blur(); });
 let hintT; const say=(t,ms=2500)=>{ $('hint').textContent=t; clearTimeout(hintT); hintT=setTimeout(()=>{ if(!document.fullscreenElement) $('hint').innerHTML=hintText(); },ms); };
-function reset(){ tpEnd(); tpRes=null; if(document.pointerLockElement) document.exitPointerLock(); mute=new Set([...down.keys(),'KeyR','ControlLeft','ControlRight','AltLeft','AltRight']); S={}; win=null; ticks=[]; showRate(0); down.clear(); max=0; last=null; snap=null; off.clear(); clearShell(); save(); draw(); say(t_('started')); }
+function reset(){ tpEnd(); tpRes=null; if(document.pointerLockElement) document.exitPointerLock(); mute=new Set([...down.keys(),'KeyR','ControlLeft','ControlRight','AltLeft','AltRight']); S={}; win=null; ticks=[]; showRate(0); down.clear(); max=0; last=null; gapMs=null; prevT=0; snap=null; off.clear(); clearShell(); save(); draw(); say(t_('started')); }
 
 
 /* samo tastere koje bi inace uzeo sistem ili browser; sve ostalo (npr. F9 za screenshot) ide i drugim programima */
@@ -397,14 +437,14 @@ document.addEventListener('fullscreenchange',()=>{ const f=!!document.fullscreen
 const ALLC=[...new Set(['Fn','Power','Fingerprint','F23',...Object.values(KBS).flatMap(k=>k.keys.map(q=>q[0]))])].sort();
 const snapTo=v=>Math.round(v*20)/20;
 const edKeys=()=>ed.K.map(k=>[k.c,k.x,k.y,k.w,k.h,...(k.soft?['soft']:[])]);
-function edOpen(){ if(ed) return edClose(); tpEnd(); openMenu(null); const src=kbNow(); ed={K:L.main.map(k=>({c:k.c,x:snapTo(k.x*20)/20,y:k.y,w:k.w,h:k.h,soft:!!k.soft})),sel:-1,undo:[],form:form(),stick:src.stick,name:(lap?lapName(lap):'')};
+function edOpen(){ if(ed) return edClose(); tpEnd(); openMenu(null); const src=kbNow(); ed={K:L.main.map(k=>({c:k.c,x:snapTo(k.x*20)/20,y:k.y,w:k.w,h:k.h,soft:!!k.soft})),sel:-1,undo:[],form:form(),stick:src.stick,name:(picked?lapName(lap):'')};
   if(lap&&MODELS[lap].brand==='mine') ed.id=MODELS[lap].kb; $('page').classList.add('edit'); $('ed').hidden=false; $('edName').value=ed.name; edDraw(); $('hint').textContent=t_('edHint'); }
 function edClose(){ ed=null; $('page').classList.remove('edit'); $('ed').hidden=true; $('hint').innerHTML=hintText(); build(); }
 const edPush=()=>{ ed.undo.push(JSON.stringify(ed.K)); if(ed.undo.length>80) ed.undo.shift(); };
 function edDraw(){ KBS['~edit']={id:'~edit',form:ed.form,keys:edKeys(),stick:ed.stick}; build(); const k=ed.K[ed.sel];
   document.querySelectorAll('#kb .k').forEach((b,i)=>{ b.dataset.i=i; b.classList.toggle('sel',i===ed.sel); });
   $('edCode').value=k?k.c:''; for(const id of ['edCode','edDel','edSoft','edW','edH','edX','edY']) $(id).disabled=!k; $('edSoft').checked=!!(k&&k.soft);
-  for(const p of ['x','y','w','h']) $('ed'+p.toUpperCase()).value=k?Math.round(k[p]*100)/100:''; $('edUndo').disabled=!ed.undo.length; $('edN').textContent=t_('edCount',ed.K.filter(q=>!q.soft).length); }
+  for(const p of ['x','y','w','h']) $('ed'+p.toUpperCase()).value=k?Math.round(k[p]*100)/100:''; $('edUndo').disabled=!ed.undo.length; $('edN').textContent=t_('edCount',ed.K.filter(q=>!q.soft).length); sync(); }
 /* pritisak na pravi taster dodeljuje njegov kod izabranom tasteru na slici */
 function edKey(e){ if(typing(e)) return true; e.preventDefault(); if(e.repeat) return true; const c=codeOf(e), k=ed.K[ed.sel]; if(e.ctrlKey&&e.code==='KeyZ'&&!k){ edUndo(); return true; } if(!k) return true; edPush(); k.c=c; edDraw(); return true; }
 function edUndo(){ if(!ed||!ed.undo.length) return; ed.K=JSON.parse(ed.undo.pop()); if(ed.sel>=ed.K.length) ed.sel=-1; edDraw(); }
@@ -429,7 +469,7 @@ function edBad(f){ const c=f.keys.filter(k=>k[5]!=='soft').map(k=>k[0]), d=c.fil
 $('edSave').addEventListener('click',e=>{ e.currentTarget.blur(); const f=edFile(), bad=edBad(f); if(bad){ $('hint').textContent=bad; return; } const m=mine(); f.id='mine-'+f.id; if(ed.id&&ed.id!==f.id){ delete m[ed.id]; delete KBS[ed.id]; } m[f.id]=f; try{ localStorage.setItem('kbtest-mine',JSON.stringify(m)); }catch(x){} loadMine(); ed=null; $('page').classList.remove('edit'); $('ed').hidden=true; if(!MODELS['mine/'+f.name]){ KBS[f.id]=f; const b={id:'mine',brand:'My layouts',nameSr:'Moji rasporedi',nameDe:'Meine Layouts',series:{'':[{years:'',keyboard:f.id,pad:'none',status:'mine',models:[f.name]}]}}; BRANDS.push(b); addBrand(b); } setLap('mine/'+f.name); say(t_('edSaved'),4000); });
 const fmt=f=>JSON.stringify({...f,keys:0},null,2).replace('"keys": 0','"keys": [\n'+f.keys.map(k=>'    '+JSON.stringify(k)).join(',\n')+'\n  ]')+'\n';
 $('edExport').addEventListener('click',e=>{ e.currentTarget.blur(); const f=edFile(), bad=edBad(f); if(bad){ $('hint').textContent=bad; return; } saveFile(f.id+'.json',fmt(f),'application/json'); });
-$('edRemove').addEventListener('click',e=>{ e.currentTarget.blur(); if(!ed.id) return; const m=mine(); delete m[ed.id]; delete KBS[ed.id]; try{ localStorage.setItem('kbtest-mine',JSON.stringify(m)); }catch(x){} loadMine(); ed=null; $('page').classList.remove('edit'); $('ed').hidden=true; brand=''; mode='pc'; setLap(''); });
+$('edRemove').addEventListener('click',e=>{ e.currentTarget.blur(); if(!ed.id) return; const m=mine(); delete m[ed.id]; delete KBS[ed.id]; try{ localStorage.setItem('kbtest-mine',JSON.stringify(m)); }catch(x){} loadMine(); ed=null; $('page').classList.remove('edit'); $('ed').hidden=true; lap=GEN; picked=false; setLap(''); delete held.laptop; });
 /* uvoz: proveri sve pre nego sto se bilo sta promeni */
 function parseKb(t){ const j=JSON.parse(t); if(!j||!Array.isArray(j.keys)||!j.keys.length||j.keys.length>200) throw 0; const keys=j.keys.map(k=>{ if(!Array.isArray(k)||typeof k[0]!=='string'||!/^\w{1,40}$/.test(k[0])||![1,2,3,4].every(i=>typeof k[i]==='number'&&isFinite(k[i])&&k[i]>=0&&k[i]<=40)||k[3]<.2||k[4]<.2) throw 0; return [k[0],k[1],k[2],k[3],k[4],...(k[5]==='soft'?['soft']:[])]; });
   return {name:String(j.name||'').slice(0,80),form:['ansi','iso','jis','abnt2'].includes(j.form)?j.form:'ansi',keys,stick:Array.isArray(j.stick)&&j.stick.length===2&&j.stick.every(v=>typeof v==='number'&&isFinite(v))?j.stick:undefined}; }
