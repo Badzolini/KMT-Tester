@@ -165,4 +165,18 @@ input::placeholder{color:#a9a9a9}
 .opt[aria-selected=true]{font-weight:600;box-shadow:inset 3px 0 var(--done)}
 .opt.cur{background:var(--done);color:var(--ink)}
 #list .chip.cur{outline:2px solid var(--done);outline-offset:-1px}
-@media(max-width:1500px){[data-for=lang]{width:150px}[data-for=size]{width:142px}}
+@media(max-width:1500px){[data-for=lang]{width:134px}[data-for=size]{width:132px}[data-for=form]{width:82px}[data-for=ui]{width:98px}}
+
+.save{display:flex;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:4px;min-height:36px;overflow:hidden}
+.save span{align-self:center;padding:0 7px 0 9px;font-size:14px;color:var(--soft)}.save button{background:none;border:0;border-left:1px solid var(--line);padding:4px 9px;cursor:pointer}.save button:hover{background:var(--key)}.save button:focus-visible{outline-offset:-3px}
+@media(max-width:1500px){.save span{padding:0 6px 0 7px}.save button{padding:4px 7px}}
+
+/* slika testa (PNG) */
+main.shot{position:absolute;left:-99999px;top:0;margin:0;max-width:none;padding:22px 28px 26px;background:var(--page);color:var(--text);font:16px/1.45 Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",system-ui,sans-serif}
+svg main.shot{position:static}
+.shot header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:14px}
+.shot header h2{font-size:28px;line-height:1.2;margin:0}.shot header p{margin:0;color:var(--soft);font-variant-numeric:tabular-nums}.shot header>p{font-size:22px;color:var(--text);white-space:nowrap}
+.shot .shell{height:auto;align-items:stretch}.shot .log{flex-wrap:wrap;overflow:visible;padding:6px 10px}
+.shot .desk{flex-direction:row;margin-bottom:18px}.shot .scroll{flex:0 0 var(--kw);width:auto;overflow:visible}.shot .mouse{flex:0 0 var(--mw);width:auto}
+.shot .iss{list-style:none;margin:0;padding:0}.shot .iss li{padding:5px 0}.shot .iss strong{background:var(--bad);color:#fff;padding:1px 8px;border-radius:3px;margin-right:8px;font-weight:600}.shot .iss .held strong{background:var(--press)}
+.shot .extra{margin-top:16px}

@@ -12,7 +12,7 @@ One HTML file that tests a laptop or desktop keyboard, its touchpad or mouse, an
 - Finds keys that register twice or get stuck.
 - Tests touchpad and mouse buttons, scrolling and report rate.
 - Tests the pointing stick: four directions, then drift while untouched.
-- Saves a text report for the customer.
+- Saves the test as a PNG picture (keyboard, mouse, key history and problems, without the buttons) or as a TXT report.
 - Lets you draw a keyboard that is missing, by pressing its real keys, and export it as JSON.
 
 It starts with a full size PC keyboard in English. Switch to **Laptop** to pick a brand and a model. The interface is in English, Serbian and German.

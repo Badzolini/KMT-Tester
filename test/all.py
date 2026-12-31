@@ -84,6 +84,9 @@ with sync_playwright() as p:
     ok('typing lights keys',g.evaluate("()=>document.querySelectorAll('#kb .k.ok').length")==3)
     with g.expect_download() as d: g.click('#report')
     t=Path(d.value.path()).read_text(encoding='utf8'); ok('report',d.value.suggested_filename.startswith('Dell-Latitude-E6430') and '3 / ' in t,t); print(t)
+    with g.expect_download() as d: g.click('#png')
+    q=Path(d.value.path()).read_bytes(); ok('picture',d.value.suggested_filename.endswith('.png') and q[:4]==b'\x89PNG' and int.from_bytes(q[16:20],'big')>1600 and len(q)>40000,len(q)); ok('picture leaves nothing behind',g.locator('.shot').count()==0)
+    ok('key history in the report','Shell: ' in t and ' · ' in t.split('Shell: ')[1],t)
     for k in 'r':
         g.keyboard.press('q'); g.keyboard.press('Control+Alt+'+k); ok('Ctrl+Alt+'+k.upper()+' resets',g.evaluate("()=>document.querySelectorAll('#kb .k.ok').length")==0)
         g.keyboard.press('t'); ok('T still counts after it',g.evaluate("()=>document.querySelectorAll('#kb .k.ok').length")==1)
