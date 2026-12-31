@@ -23,7 +23,7 @@ It starts with a full size PC keyboard in English. Switch to **Laptop** to pick 
 |---|---|
 | Laptop models | 779 |
 | Brands | 11, plus generic laptops |
-| Physical keyboards | 94 |
+| Physical keyboards | 106 |
 | Key legends (languages) | 111 |
 | Shapes | ANSI, ISO, JIS, ABNT2 |
 
@@ -55,6 +55,8 @@ So a new language works on every laptop, and a new laptop is usually one line. E
 - A browser cannot read the laptop model. You have to pick it.
 - A browser cannot tell the pointing stick from the touchpad. Both move the same pointer.
 - Fn, power, fingerprint and some extra keys are often invisible to a browser. They are drawn hollow and not counted.
+- Windows 11 opens Snipping Tool on Print Screen before the browser sees the key. The app then asks if it opened, so you can mark the key as working. You can also turn that shortcut off in Windows keyboard settings.
+- Browsers report five mouse buttons. More than that usually need the mouse maker's software.
 - The browser sees key codes, not the hardware. A key remapped by the system or by firmware shows up as its new code.
 - It cannot measure how a key feels, or a bad contact that happens to work during the test.
 

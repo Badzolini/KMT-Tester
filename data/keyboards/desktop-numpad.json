@@ -1,0 +1,16 @@
+{
+  "id": "desktop-numpad",
+  "name": "Numpad",
+  "form": "ansi",
+  "source": "QMK firmware, layouts/default/numpad_5x4",
+  "license": "GPL-2.0-or-later",
+  "keys": [
+    ["NumLock", 0, 0, 1, 1], ["NumpadDivide", 1, 0, 1, 1], ["NumpadMultiply", 2, 0, 1, 1], ["NumpadSubtract", 3, 0, 1, 1],
+    ["Numpad7", 0, 1, 1, 1], ["Numpad8", 1, 1, 1, 1], ["Numpad9", 2, 1, 1, 1],
+    ["Numpad4", 0, 2, 1, 1], ["Numpad5", 1, 2, 1, 1], ["Numpad6", 2, 2, 1, 1],
+    ["NumpadAdd", 3, 1, 1, 2],
+    ["Numpad1", 0, 3, 1, 1], ["Numpad2", 1, 3, 1, 1], ["Numpad3", 2, 3, 1, 1],
+    ["Numpad0", 0, 4, 2, 1], ["NumpadDecimal", 2, 4, 1, 1],
+    ["NumpadEnter", 3, 3, 1, 2]
+  ]
+}

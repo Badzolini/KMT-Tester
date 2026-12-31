@@ -29,10 +29,15 @@ with sync_playwright() as p:
             if r: fails.append((k,f,r[:4]))
     ok(f'{n} keyboard and shape combinations draw cleanly',not fails,json.dumps(fails[:25]))
     fails=[]
-    for d in ('100','1800','96','80','75e','75c','65e','65c','60','50','40'):
+    for d in ('100','1800','1800f','96','80','70','75e','75c','f75','65e','65c','65s','60','60a','60h','50','40','1800s','alice','split','ortho4','ortho5','numpad'):
         for f in ('ansi','iso','jis','abnt2'):
             st(ui='en',size=d,dform=f); r=g.evaluate(SCAN)
             if r: fails.append((d,f,r[:4]))
+    st(ui='en',size='alice'); g.keyboard.press('b'); ok('both B keys light up and count once',g.locator('#kb .k.ok').count()==2 and g.inner_text('#done').startswith('1 / '),g.inner_text('#done'))
+    st(ui='en',size='70'); ok('70% has 71 keys and no F row',g.locator('#kb .k').count()==71 and g.locator('#kb .k[data-c=F1]').count()==0)
+    st(ui='en',size='100'); g.evaluate("()=>{dispatchEvent(new Event('blur'));dispatchEvent(new Event('focus'))}"); ok('asks about Print Screen after the page loses focus',g.locator('#prtOk').count()==1); g.click('#prtOk'); ok('Print Screen can be confirmed',g.locator('#kb .k.ok[data-c=PrintScreen]').count()==1 and g.locator('#prtOk').count()==0)
+    g.reload(); g.evaluate("()=>document.body.dispatchEvent(new KeyboardEvent('keyup',{code:'PrintScreen',key:'PrintScreen',bubbles:true}))"); ok('Print Screen counts from its release alone',g.locator('#kb .k.ok[data-c=PrintScreen]').count()==1)
+    g.evaluate("()=>{for(const n of [3,4,5]) for(const t of ['mousedown','mouseup']) document.body.dispatchEvent(new MouseEvent(t,{button:n,bubbles:true,cancelable:true}))}"); ok('side buttons count anywhere on the page',g.locator('.m.ok[data-m=MouseBack]').count()==1 and g.locator('.m.ok[data-m=MouseForward]').count()==1 and 'Mouse6' in g.inner_text('#extra'),g.inner_text('#extra'))
     ok('desktop sizes in every shape',not fails,json.dumps(fails[:20]))
     fails=[]; st(ui='sr',lap='lenovo-thinkpad/T14 Gen 5')
     for l in LA:

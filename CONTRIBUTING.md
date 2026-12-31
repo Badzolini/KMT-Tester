@@ -27,7 +27,7 @@ If an existing keyboard matches, add the model name to a group that uses it. If 
 
 The exported file lists which keys you pressed in `tested`. The `source` field should say what you compared it with.
 
-A key is `[code, x, y, width, height]`. The unit is the width of one letter key. Add `"soft"` at the end for a key the browser cannot see. Codes are the standard [`KeyboardEvent.code`](https://developer.mozilla.org/docs/Web/API/UI_Events/Keyboard_event_code_values) values.
+A key is `[code, x, y, width, height]`. The unit is the width of one letter key. Add `"soft"` at the end for a key the browser cannot see, or `"twin"` for a second key with the same code, like the second B on an Alice board. Codes are the standard [`KeyboardEvent.code`](https://developer.mozilla.org/docs/Web/API/UI_Events/Keyboard_event_code_values) values.
 
 `pad` draws the touchpad:
 

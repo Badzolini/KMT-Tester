@@ -11,7 +11,8 @@ export function check(){
     if(!Array.isArray(k.keys)||!k.keys.length){ errors.push(at+'no keys'); continue; }
     const seen=new Set();
     for(const q of k.keys){ if(typeof q[0]!=='string'||![1,2,3,4].every(i=>num(q[i]))||q[1]<0||q[2]<0||q[3]<.2||q[4]<.2){ errors.push(at+'bad key '+JSON.stringify(q)); continue; }
-      if(q[5]!=='soft'){ if(seen.has(q[0])) errors.push(at+'code used twice: '+q[0]); seen.add(q[0]); } }
+      if(q[5]==='twin'){ if(!seen.has(q[0])) errors.push(at+'twin without a first key: '+q[0]); }
+      else if(q[5]!=='soft'){ if(seen.has(q[0])) errors.push(at+'code used twice: '+q[0]); seen.add(q[0]); } }
     const r=k.keys; for(let a=0;a<r.length;a++) for(let b=a+1;b<r.length;b++){ const [,ax,ay,aw,ah]=r[a],[,bx,by,bw,bh]=r[b], ox=Math.min(ax+aw,bx+bw)-Math.max(ax,bx), oy=Math.min(ay+ah,by+bh)-Math.max(ay,by);
       if(ox>.12&&oy>.12){ const p=[r[a][0],r[b][0]].sort().join(); if(p==='Backslash,Enter'&&k.form!=='ansi') continue; errors.push(at+`${r[a][0]} and ${r[b][0]} overlap by ${ox.toFixed(2)} x ${oy.toFixed(2)}`); } } }
   for(const l of Object.values(la)) for(const f of ['name','nameSr','form','source','license','letters']) if(!l[f]) errors.push('languages/'+l.id+': missing "'+f+'"');
