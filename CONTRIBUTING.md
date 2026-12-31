@@ -45,7 +45,7 @@ A key is `[code, x, y, width, height]`. The unit is the width of one letter key.
 
 ## 3. Fix or add a language
 
-Files are in `data/languages/`. A letter is written once (`"KeyQ": "Q"`). A key with two signs is `[normal, with Shift]`. `form` is the shape sold with that language. Set `latin` to `true` if the keycaps also carry Latin letters. The first version comes from Linux layouts, so what is printed on real keys can differ.
+Files are in `data/languages/`. A letter is written once (`"KeyQ": "Q"`). A key with two signs is `[normal, with Shift]`. `form` is the shape sold with that language. `region` is the continent it is listed under: `europe`, `asia`, `africa`, `northamerica`, `southamerica`, `oceania` or `other`. Set `latin` to `true` if the keycaps also carry Latin letters. The first version comes from Linux layouts, so what is printed on real keys can differ.
 
 ## Rules
 

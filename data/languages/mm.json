@@ -3,6 +3,7 @@
   "name": "Burmese",
   "nameSr": "burmanski",
   "nameDe": "Birmanisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: mm",
   "license": "MIT",

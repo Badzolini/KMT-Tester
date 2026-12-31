@@ -3,6 +3,7 @@
   "name": "Czech",
   "nameSr": "češki",
   "nameDe": "Tschechisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: cz",
   "license": "MIT",

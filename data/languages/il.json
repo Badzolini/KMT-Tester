@@ -3,6 +3,7 @@
   "name": "Hebrew",
   "nameSr": "hebrejski",
   "nameDe": "Hebräisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: il",
   "license": "MIT",

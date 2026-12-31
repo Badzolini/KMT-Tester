@@ -3,6 +3,7 @@
   "name": "Nepali",
   "nameSr": "nepalski",
   "nameDe": "Nepalesisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: np",
   "license": "MIT",

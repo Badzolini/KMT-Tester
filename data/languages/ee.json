@@ -3,6 +3,7 @@
   "name": "Estonian",
   "nameSr": "estonski",
   "nameDe": "Estnisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: ee",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Bosnian",
   "nameSr": "bosanski",
   "nameDe": "Bosnisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: ba",
   "license": "MIT",

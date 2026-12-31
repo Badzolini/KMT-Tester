@@ -3,6 +3,7 @@
   "name": "Russian",
   "nameSr": "ruski",
   "nameDe": "Russisch",
+  "region": "europe",
   "form": "ansi",
   "source": "xkeyboard-config: ru",
   "license": "MIT",

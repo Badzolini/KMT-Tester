@@ -3,6 +3,7 @@
   "name": "German (Switzerland)",
   "nameSr": "nemački (Švajcarska)",
   "nameDe": "Deutsch (Schweiz)",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: ch",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Hungarian",
   "nameSr": "mađarski",
   "nameDe": "Ungarisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: hu",
   "license": "MIT",

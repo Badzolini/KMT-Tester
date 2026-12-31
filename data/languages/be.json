@@ -3,6 +3,7 @@
   "name": "Belgian",
   "nameSr": "belgijski",
   "nameDe": "Belgisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: be",
   "license": "MIT",

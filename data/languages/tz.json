@@ -3,6 +3,7 @@
   "name": "Swahili (Tanzania)",
   "nameSr": "svahili (Tanzanija)",
   "nameDe": "Swahili (Tansania)",
+  "region": "africa",
   "form": "ansi",
   "source": "xkeyboard-config: tz",
   "license": "MIT",

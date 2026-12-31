@@ -3,6 +3,7 @@
   "name": "Greek",
   "nameSr": "grčki",
   "nameDe": "Griechisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: gr",
   "license": "MIT",

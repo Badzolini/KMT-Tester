@@ -3,6 +3,7 @@
   "name": "Macedonian",
   "nameSr": "makedonski",
   "nameDe": "Mazedonisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: mk",
   "license": "MIT",

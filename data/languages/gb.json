@@ -3,6 +3,7 @@
   "name": "English (UK)",
   "nameSr": "engleski (Britanija)",
   "nameDe": "Englisch (UK)",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: gb",
   "license": "MIT",

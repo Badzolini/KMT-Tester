@@ -3,6 +3,7 @@
   "name": "Serbian, Cyrillic",
   "nameSr": "srpski, ćirilica",
   "nameDe": "Serbisch, kyrillisch",
+  "region": "europe",
   "form": "iso",
   "desktopForm": "ansi",
   "source": "xkeyboard-config: rs",

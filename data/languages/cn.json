@@ -3,6 +3,7 @@
   "name": "Chinese",
   "nameSr": "kineski",
   "nameDe": "Chinesisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: cn",
   "license": "MIT",

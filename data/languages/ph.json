@@ -3,6 +3,7 @@
   "name": "Filipino",
   "nameSr": "filipinski",
   "nameDe": "Filipino",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: ph",
   "license": "MIT",

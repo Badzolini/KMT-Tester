@@ -3,6 +3,7 @@
   "name": "French",
   "nameSr": "francuski",
   "nameDe": "Französisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: fr",
   "license": "MIT",

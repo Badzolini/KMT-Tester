@@ -3,6 +3,7 @@
   "name": "N'Ko (AZERTY)",
   "nameSr": "n’ko",
   "nameDe": "N’Ko",
+  "region": "africa",
   "form": "iso",
   "source": "xkeyboard-config: gn",
   "license": "MIT",

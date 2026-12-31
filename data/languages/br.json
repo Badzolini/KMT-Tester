@@ -3,6 +3,7 @@
   "name": "Portuguese (Brazil)",
   "nameSr": "portugalski (Brazil)",
   "nameDe": "Portugiesisch (Brasilien)",
+  "region": "southamerica",
   "form": "abnt2",
   "source": "xkeyboard-config: br",
   "license": "MIT",

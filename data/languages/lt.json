@@ -3,6 +3,7 @@
   "name": "Lithuanian",
   "nameSr": "litvanski",
   "nameDe": "Litauisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: lt",
   "license": "MIT",

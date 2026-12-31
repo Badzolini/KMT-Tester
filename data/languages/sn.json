@@ -3,6 +3,7 @@
   "name": "Wolof",
   "nameSr": "volof",
   "nameDe": "Wolof",
+  "region": "africa",
   "form": "iso",
   "source": "xkeyboard-config: sn",
   "license": "MIT",

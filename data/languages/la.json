@@ -3,6 +3,7 @@
   "name": "Lao",
   "nameSr": "laoski",
   "nameDe": "Laotisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: la",
   "license": "MIT",

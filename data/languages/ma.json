@@ -3,6 +3,7 @@
   "name": "Arabic (Morocco)",
   "nameSr": "arapski (Maroko)",
   "nameDe": "Arabisch (Marokko)",
+  "region": "africa",
   "form": "iso",
   "source": "xkeyboard-config: ma",
   "license": "MIT",

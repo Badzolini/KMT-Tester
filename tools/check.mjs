@@ -15,6 +15,7 @@ export function check(){
     const r=k.keys; for(let a=0;a<r.length;a++) for(let b=a+1;b<r.length;b++){ const [,ax,ay,aw,ah]=r[a],[,bx,by,bw,bh]=r[b], ox=Math.min(ax+aw,bx+bw)-Math.max(ax,bx), oy=Math.min(ay+ah,by+bh)-Math.max(ay,by);
       if(ox>.12&&oy>.12){ const p=[r[a][0],r[b][0]].sort().join(); if(p==='Backslash,Enter'&&k.form!=='ansi') continue; errors.push(at+`${r[a][0]} and ${r[b][0]} overlap by ${ox.toFixed(2)} x ${oy.toFixed(2)}`); } } }
   for(const l of Object.values(la)) for(const f of ['name','nameSr','form','source','license','letters']) if(!l[f]) errors.push('languages/'+l.id+': missing "'+f+'"');
+  const R=['europe','asia','africa','northamerica','southamerica','oceania','other']; for(const l of Object.values(la)) if(!R.includes(l.region)) errors.push('languages/'+l.id+': region must be one of '+R.join(', '));
   const used=new Set(), S=['device','photo','source','estimate']; let models=0; const by={};
   for(const b of Object.values(mo)){ const seen=new Set(); for(const s in b.series) for(const g of b.series[s]){ const at=`models/${b.id} / ${s}: `;
     if(!kb[g.keyboard]) errors.push(at+'unknown keyboard "'+g.keyboard+'"'); used.add(g.keyboard); if(!S.includes(g.status)) errors.push(at+'bad status "'+g.status+'"');

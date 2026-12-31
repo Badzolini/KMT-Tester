@@ -3,6 +3,7 @@
   "name": "English (US International)",
   "nameSr": "engleski (US International)",
   "nameDe": "Englisch (US International)",
+  "region": "northamerica",
   "form": "iso",
   "source": "xkeyboard-config: us(intl)",
   "license": "MIT",

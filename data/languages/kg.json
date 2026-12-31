@@ -3,6 +3,7 @@
   "name": "Kyrgyz",
   "nameSr": "kirgiski",
   "nameDe": "Kirgisisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: kg",
   "license": "MIT",

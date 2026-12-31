@@ -3,6 +3,7 @@
   "name": "Dari",
   "nameSr": "dari",
   "nameDe": "Dari",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: af",
   "license": "MIT",

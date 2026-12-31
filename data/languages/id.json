@@ -3,6 +3,7 @@
   "name": "Indonesian (Latin)",
   "nameSr": "indonežanski",
   "nameDe": "Indonesisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: id",
   "license": "MIT",

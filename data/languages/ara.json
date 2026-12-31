@@ -3,6 +3,7 @@
   "name": "Arabic",
   "nameSr": "arapski",
   "nameDe": "Arabisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: ara",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Dhivehi",
   "nameSr": "dhivehi",
   "nameDe": "Dhivehi",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: mv",
   "license": "MIT",

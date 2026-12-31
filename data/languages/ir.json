@@ -3,6 +3,7 @@
   "name": "Persian",
   "nameSr": "persijski",
   "nameDe": "Persisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: ir",
   "license": "MIT",

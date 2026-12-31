@@ -3,6 +3,7 @@
   "name": "Vietnamese",
   "nameSr": "vijetnamski",
   "nameDe": "Vietnamesisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: vn",
   "license": "MIT",

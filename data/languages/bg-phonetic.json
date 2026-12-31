@@ -3,6 +3,7 @@
   "name": "Bulgarian, phonetic",
   "nameSr": "bugarski, fonetski",
   "nameDe": "Bulgarisch, phonetisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: bg(phonetic)",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Korean",
   "nameSr": "korejski",
   "nameDe": "Koreanisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: kr",
   "license": "MIT",

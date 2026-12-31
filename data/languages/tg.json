@@ -3,6 +3,7 @@
   "name": "French (Togo)",
   "nameSr": "francuski (Togo)",
   "nameDe": "Französisch (Togo)",
+  "region": "africa",
   "form": "iso",
   "source": "xkeyboard-config: tg",
   "license": "MIT",

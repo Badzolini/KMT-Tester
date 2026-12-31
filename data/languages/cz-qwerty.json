@@ -3,6 +3,7 @@
   "name": "Czech, QWERTY",
   "nameSr": "češki, QWERTY",
   "nameDe": "Tschechisch, QWERTY",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: cz(qwerty)",
   "license": "MIT",

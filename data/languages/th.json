@@ -3,6 +3,7 @@
   "name": "Thai",
   "nameSr": "tajlandski",
   "nameDe": "Thailändisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: th",
   "license": "MIT",

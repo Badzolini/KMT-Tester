@@ -3,6 +3,7 @@
   "name": "Urdu (Pakistan)",
   "nameSr": "urdu",
   "nameDe": "Urdu",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: pk",
   "license": "MIT",

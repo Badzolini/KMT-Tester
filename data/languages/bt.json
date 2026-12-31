@@ -3,6 +3,7 @@
   "name": "Dzongkha",
   "nameSr": "dzongkha",
   "nameDe": "Dzongkha",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: bt",
   "license": "MIT",

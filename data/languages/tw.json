@@ -3,6 +3,7 @@
   "name": "Taiwanese",
   "nameSr": "tajvanski",
   "nameDe": "Taiwanisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: tw",
   "license": "MIT",

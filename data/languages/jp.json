@@ -3,6 +3,7 @@
   "name": "Japanese",
   "nameSr": "japanski",
   "nameDe": "Japanisch",
+  "region": "asia",
   "form": "jis",
   "source": "xkeyboard-config: jp",
   "license": "MIT",

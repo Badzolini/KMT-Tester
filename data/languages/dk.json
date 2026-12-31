@@ -3,6 +3,7 @@
   "name": "Danish",
   "nameSr": "danski",
   "nameDe": "Dänisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: dk",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Dutch",
   "nameSr": "holandski",
   "nameDe": "Niederländisch",
+  "region": "europe",
   "form": "ansi",
   "source": "xkeyboard-config: nl",
   "license": "MIT",

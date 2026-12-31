@@ -3,6 +3,7 @@
   "name": "Arabic (Egypt)",
   "nameSr": "arapski (Egipat)",
   "nameDe": "Arabisch (Ägypten)",
+  "region": "africa",
   "form": "ansi",
   "source": "xkeyboard-config: eg",
   "license": "MIT",

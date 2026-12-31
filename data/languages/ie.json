@@ -3,6 +3,7 @@
   "name": "Irish",
   "nameSr": "irski",
   "nameDe": "Irisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: ie",
   "license": "MIT",

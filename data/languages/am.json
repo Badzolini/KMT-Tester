@@ -3,6 +3,7 @@
   "name": "Armenian",
   "nameSr": "jermenski",
   "nameDe": "Armenisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: am",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Portuguese",
   "nameSr": "portugalski",
   "nameDe": "Portugiesisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: pt",
   "license": "MIT",

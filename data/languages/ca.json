@@ -3,6 +3,7 @@
   "name": "French (Canada)",
   "nameSr": "francuski (Kanada)",
   "nameDe": "Französisch (Kanada)",
+  "region": "northamerica",
   "form": "iso",
   "source": "xkeyboard-config: ca",
   "license": "MIT",

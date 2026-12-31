@@ -3,6 +3,7 @@
   "name": "Kazakh",
   "nameSr": "kazaški",
   "nameDe": "Kasachisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: kz",
   "license": "MIT",

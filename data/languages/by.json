@@ -3,6 +3,7 @@
   "name": "Belarusian",
   "nameSr": "beloruski",
   "nameDe": "Belarussisch",
+  "region": "europe",
   "form": "ansi",
   "source": "xkeyboard-config: by",
   "license": "MIT",

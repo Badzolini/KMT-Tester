@@ -3,6 +3,7 @@
   "name": "Moldavian",
   "nameSr": "moldavski",
   "nameDe": "Moldauisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: md",
   "license": "MIT",

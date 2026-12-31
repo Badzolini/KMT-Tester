@@ -3,6 +3,7 @@
   "name": "Berber (Algeria, Latin)",
   "nameSr": "berberski (Alžir)",
   "nameDe": "Berberisch (Algerien)",
+  "region": "africa",
   "form": "iso",
   "source": "xkeyboard-config: dz",
   "license": "MIT",

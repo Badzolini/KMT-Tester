@@ -3,6 +3,7 @@
   "name": "Amharic",
   "nameSr": "amharski",
   "nameDe": "Amharisch",
+  "region": "africa",
   "form": "ansi",
   "source": "xkeyboard-config: et",
   "license": "MIT",

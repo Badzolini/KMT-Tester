@@ -3,6 +3,7 @@
   "name": "Uzbek",
   "nameSr": "uzbečki",
   "nameDe": "Usbekisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: uz",
   "license": "MIT",

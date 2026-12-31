@@ -3,6 +3,7 @@
   "name": "Mongolian",
   "nameSr": "mongolski",
   "nameDe": "Mongolisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: mn",
   "license": "MIT",

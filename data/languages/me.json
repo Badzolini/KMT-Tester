@@ -3,6 +3,7 @@
   "name": "Montenegrin",
   "nameSr": "crnogorski",
   "nameDe": "Montenegrinisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: me",
   "license": "MIT",

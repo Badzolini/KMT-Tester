@@ -3,6 +3,7 @@
   "name": "Norwegian",
   "nameSr": "norveški",
   "nameDe": "Norwegisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: no",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Esperanto",
   "nameSr": "esperanto",
   "nameDe": "Esperanto",
+  "region": "other",
   "form": "ansi",
   "source": "xkeyboard-config: epo",
   "license": "MIT",

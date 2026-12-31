@@ -3,6 +3,7 @@
   "name": "Sinhala (phonetic)",
   "nameSr": "sinhala",
   "nameDe": "Singhalesisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: lk",
   "license": "MIT",

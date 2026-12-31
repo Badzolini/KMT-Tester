@@ -3,6 +3,7 @@
   "name": "Latvian",
   "nameSr": "letonski",
   "nameDe": "Lettisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: lv",
   "license": "MIT",

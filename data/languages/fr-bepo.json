@@ -3,6 +3,7 @@
   "name": "French, BÉPO",
   "nameSr": "francuski, BÉPO",
   "nameDe": "Französisch, BÉPO",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: fr(bepo)",
   "license": "MIT",

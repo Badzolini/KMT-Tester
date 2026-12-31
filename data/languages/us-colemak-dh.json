@@ -3,6 +3,7 @@
   "name": "English, Colemak-DH",
   "nameSr": "engleski, Colemak-DH",
   "nameDe": "Englisch, Colemak-DH",
+  "region": "other",
   "form": "ansi",
   "source": "xkeyboard-config: us(colemak_dh)",
   "license": "MIT",

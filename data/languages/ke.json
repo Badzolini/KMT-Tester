@@ -3,6 +3,7 @@
   "name": "Swahili (Kenya)",
   "nameSr": "svahili (Kenija)",
   "nameDe": "Swahili (Kenia)",
+  "region": "africa",
   "form": "ansi",
   "source": "xkeyboard-config: ke",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "German (Austria)",
   "nameSr": "nemački (Austrija)",
   "nameDe": "Deutsch (Österreich)",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: at",
   "license": "MIT",

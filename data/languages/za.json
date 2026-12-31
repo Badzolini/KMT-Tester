@@ -3,6 +3,7 @@
   "name": "English (South Africa)",
   "nameSr": "engleski (Južna Afrika)",
   "nameDe": "Englisch (Südafrika)",
+  "region": "africa",
   "form": "ansi",
   "source": "xkeyboard-config: za",
   "license": "MIT",

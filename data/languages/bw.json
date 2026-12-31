@@ -3,6 +3,7 @@
   "name": "Tswana",
   "nameSr": "cvana",
   "nameDe": "Tswana",
+  "region": "africa",
   "form": "ansi",
   "source": "xkeyboard-config: bw",
   "license": "MIT",

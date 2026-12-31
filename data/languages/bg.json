@@ -3,6 +3,7 @@
   "name": "Bulgarian",
   "nameSr": "bugarski",
   "nameDe": "Bulgarisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: bg",
   "license": "MIT",

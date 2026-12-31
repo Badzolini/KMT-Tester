@@ -3,6 +3,7 @@
   "name": "Ukrainian",
   "nameSr": "ukrajinski",
   "nameDe": "Ukrainisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: ua",
   "license": "MIT",

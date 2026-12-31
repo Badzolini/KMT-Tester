@@ -3,6 +3,7 @@
   "name": "German, Neo 2",
   "nameSr": "nemački, Neo 2",
   "nameDe": "Deutsch, Neo 2",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: de(neo)",
   "license": "MIT",

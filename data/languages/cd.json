@@ -3,6 +3,7 @@
   "name": "French (Democratic Republic of the Congo)",
   "nameSr": "francuski (Kongo)",
   "nameDe": "Französisch (Kongo)",
+  "region": "africa",
   "form": "iso",
   "source": "xkeyboard-config: cd",
   "license": "MIT",

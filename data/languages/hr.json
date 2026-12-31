@@ -3,6 +3,7 @@
   "name": "Croatian",
   "nameSr": "hrvatski",
   "nameDe": "Kroatisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: hr",
   "license": "MIT",

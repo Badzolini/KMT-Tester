@@ -3,6 +3,7 @@
   "name": "Polish",
   "nameSr": "poljski",
   "nameDe": "Polnisch",
+  "region": "europe",
   "form": "ansi",
   "source": "xkeyboard-config: pl",
   "license": "MIT",

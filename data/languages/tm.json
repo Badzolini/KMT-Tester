@@ -3,6 +3,7 @@
   "name": "Turkmen",
   "nameSr": "turkmenski",
   "nameDe": "Turkmenisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: tm",
   "license": "MIT",

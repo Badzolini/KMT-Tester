@@ -3,6 +3,7 @@
   "name": "Tajik",
   "nameSr": "tadžički",
   "nameDe": "Tadschikisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: tj",
   "license": "MIT",

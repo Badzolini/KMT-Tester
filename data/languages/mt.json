@@ -3,6 +3,7 @@
   "name": "Maltese",
   "nameSr": "malteški",
   "nameDe": "Maltesisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: mt",
   "license": "MIT",

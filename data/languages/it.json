@@ -3,6 +3,7 @@
   "name": "Italian",
   "nameSr": "italijanski",
   "nameDe": "Italienisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: it",
   "license": "MIT",

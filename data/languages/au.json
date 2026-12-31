@@ -3,6 +3,7 @@
   "name": "English (Australia)",
   "nameSr": "engleski (Australija)",
   "nameDe": "Englisch (Australien)",
+  "region": "oceania",
   "form": "ansi",
   "source": "xkeyboard-config: au",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Malay (Jawi, Arabic Keyboard)",
   "nameSr": "malajski (džavi)",
   "nameDe": "Malaiisch (Jawi)",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: my",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Bambara",
   "nameSr": "bambara",
   "nameDe": "Bambara",
+  "region": "africa",
   "form": "iso",
   "source": "xkeyboard-config: ml",
   "license": "MIT",

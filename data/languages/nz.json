@@ -3,6 +3,7 @@
   "name": "English (New Zealand)",
   "nameSr": "engleski (Novi Zeland)",
   "nameDe": "Englisch (Neuseeland)",
+  "region": "oceania",
   "form": "ansi",
   "source": "xkeyboard-config: nz",
   "license": "MIT",

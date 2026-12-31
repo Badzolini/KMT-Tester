@@ -3,6 +3,7 @@
   "name": "Arabic (Iraq)",
   "nameSr": "arapski (Irak)",
   "nameDe": "Arabisch (Irak)",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: iq",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Spanish (Latin American)",
   "nameSr": "španski (Latinska Amerika)",
   "nameDe": "Spanisch (Lateinamerika)",
+  "region": "southamerica",
   "form": "iso",
   "source": "xkeyboard-config: latam",
   "license": "MIT",

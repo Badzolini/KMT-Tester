@@ -3,6 +3,7 @@
   "name": "Serbian, Latin",
   "nameSr": "srpski, latinica",
   "nameDe": "Serbisch, lateinisch",
+  "region": "europe",
   "form": "iso",
   "desktopForm": "ansi",
   "source": "xkeyboard-config: rs(latin)",

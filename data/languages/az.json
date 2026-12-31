@@ -3,6 +3,7 @@
   "name": "Azerbaijani",
   "nameSr": "azerbejdžanski",
   "nameDe": "Aserbaidschanisch",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: az",
   "license": "MIT",

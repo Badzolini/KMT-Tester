@@ -3,6 +3,7 @@
   "name": "Albanian",
   "nameSr": "albanski",
   "nameDe": "Albanisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: al",
   "license": "MIT",

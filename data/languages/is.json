@@ -3,6 +3,7 @@
   "name": "Icelandic",
   "nameSr": "islandski",
   "nameDe": "Isländisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: is",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Turkish F",
   "nameSr": "turski F",
   "nameDe": "Türkisch F",
+  "region": "asia",
   "form": "iso",
   "source": "xkeyboard-config: tr(f)",
   "license": "MIT",

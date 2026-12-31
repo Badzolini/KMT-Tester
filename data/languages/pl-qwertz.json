@@ -3,6 +3,7 @@
   "name": "Polish, QWERTZ",
   "nameSr": "poljski, QWERTZ",
   "nameDe": "Polnisch, QWERTZ",
+  "region": "europe",
   "form": "ansi",
   "source": "xkeyboard-config: pl(qwertz)",
   "license": "MIT",

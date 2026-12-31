@@ -3,6 +3,7 @@
   "name": "Slovenian",
   "nameSr": "slovenački",
   "nameDe": "Slowenisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: si",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Finnish",
   "nameSr": "finski",
   "nameDe": "Finnisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: fi",
   "license": "MIT",

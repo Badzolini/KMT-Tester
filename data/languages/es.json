@@ -3,6 +3,7 @@
   "name": "Spanish",
   "nameSr": "španski",
   "nameDe": "Spanisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: es",
   "license": "MIT",

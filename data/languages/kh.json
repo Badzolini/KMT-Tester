@@ -3,6 +3,7 @@
   "name": "Khmer (Cambodia)",
   "nameSr": "kmerski",
   "nameDe": "Khmer",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: kh",
   "license": "MIT",

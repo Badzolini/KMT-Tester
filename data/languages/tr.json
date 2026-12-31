@@ -3,6 +3,7 @@
   "name": "Turkish",
   "nameSr": "turski",
   "nameDe": "Türkisch",
+  "region": "asia",
   "form": "iso",
   "source": "xkeyboard-config: tr",
   "license": "MIT",

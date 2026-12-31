@@ -3,6 +3,7 @@
   "name": "Romanian",
   "nameSr": "rumunski",
   "nameDe": "Rumänisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: ro",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "Swedish",
   "nameSr": "švedski",
   "nameDe": "Schwedisch",
+  "region": "europe",
   "form": "iso",
   "source": "xkeyboard-config: se",
   "license": "MIT",

@@ -3,6 +3,7 @@
   "name": "English (Ghana)",
   "nameSr": "engleski (Gana)",
   "nameDe": "Englisch (Ghana)",
+  "region": "africa",
   "form": "ansi",
   "source": "xkeyboard-config: gh",
   "license": "MIT",

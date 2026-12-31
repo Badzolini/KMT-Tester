@@ -3,6 +3,7 @@
   "name": "Indian",
   "nameSr": "hindi",
   "nameDe": "Hindi",
+  "region": "asia",
   "form": "ansi",
   "source": "xkeyboard-config: in",
   "license": "MIT",
